@@ -104,6 +104,14 @@ details summary{list-style:none;cursor:pointer}details summary::-webkit-details-
 .toast{position:fixed;top:calc(env(safe-area-inset-top) + 12px);left:50%;transform:translateX(-50%);background:var(--grad);color:#0d1017;padding:9px 16px;border-radius:10px;font-weight:700;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 .lnk{border:0;background:none;color:var(--grn);font:inherit;font-size:13px;font-weight:600;padding:4px 0}
+@media (min-width:600px){
+ html{background:#07090d}
+ body{max-width:430px;margin:0 auto;min-height:100vh;border-left:1px solid var(--bd);border-right:1px solid var(--bd);position:relative}
+ nav{width:430px;left:50%;right:auto;transform:translateX(-50%);border-left:1px solid var(--bd);border-right:1px solid var(--bd)}
+ .timer{width:406px;left:50%;right:auto;transform:translateX(-50%)}
+ .sheet .in{max-width:430px;margin:0 auto}
+ .toast{max-width:400px}
+}
 </style>
 </head>
 <body>
