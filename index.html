@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FitLab">
+<meta name="theme-color" content="#0d1017">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>FitLab</title>
+<style>
+:root{--lime:#b5f723;--grn:#58eba5;--cyan:#01e9f7;--grad:linear-gradient(90deg,#b5f723,#58eba5 55%,#01e9f7);--acc:#7ff07a;--acc2:#1a2a26;--or:#ffb347;--tx:#f2f5f7;--mu:#8e99a8;--bd:#262d38;--bg:#0d1017;--card:#151a22;--red:#ff6b6b;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif}
+header{position:sticky;top:0;z-index:5;background:rgba(13,16,23,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:calc(env(safe-area-inset-top) + 8px) 16px 10px;border-bottom:1px solid var(--bd);display:flex;gap:12px;align-items:center}
+header img{width:38px;height:auto;flex:none}
+.brand{font-weight:800;font-size:13px;letter-spacing:.02em;line-height:1}
+.brand b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+header .eb{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);font-weight:700;margin-top:3px}
+header h1{margin:2px 0 0;font-size:20px;letter-spacing:-.01em}
+main{padding:12px 14px calc(env(safe-area-inset-bottom) + 90px)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{flex:1;border:0;background:none;padding:10px 0 8px;font-size:11px;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+nav button.on{color:var(--cyan);font-weight:600}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.row{display:flex;gap:8px;align-items:center}
+.sp{flex:1}
+.seg{display:flex;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:3px;gap:3px;margin-bottom:10px}
+.seg button{flex:1;border:0;border-radius:8px;padding:8px 0;font-weight:800;font-size:15px;background:none;color:var(--mu)}
+.seg button.on{background:var(--grad);color:#0d1017}
+select,input,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:9px;padding:8px 10px;width:100%}
+input[type=number]{text-align:center;padding:9px 4px;font-size:17px;font-variant-numeric:tabular-nums}
+textarea{min-height:60px;resize:vertical}
+input::placeholder,textarea::placeholder{color:var(--mu);opacity:.55}
+.btn{border:0;border-radius:11px;padding:12px 14px;font:inherit;font-weight:700;background:var(--grad);color:#0d1017;width:100%}
+.btn.sec{background:var(--acc2);color:var(--grn)}
+.btn.dng{background:none;color:var(--red);border:1px solid var(--bd)}
+.lnk{border:0;background:none;color:var(--grn);font:inherit;font-size:13px;padding:4px 0;font-weight:600}
+.ex h3{margin:0;font-size:16px}
+.ex .meta{font-size:13px;color:var(--mu);margin:2px 0 8px}
+.ex .last{font-size:12.5px;color:var(--mu);margin-bottom:6px}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:2px 7px;background:rgba(181,247,35,.14);color:var(--lime);margin-left:4px;vertical-align:2px}
+.badge.alt{background:rgba(1,233,247,.12);color:var(--cyan)}
+.sets{display:grid;grid-template-columns:28px 1fr 1fr;gap:6px 8px;align-items:center}
+.sets .h{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;text-align:center}
+.sets .n{font-size:13px;color:var(--mu);text-align:center;font-weight:600}
+.cue{font-size:13px;color:var(--mu);background:var(--bg);border-radius:8px;padding:7px 9px;margin:8px 0 0}
+.muted{color:var(--mu);font-size:13px}
+details summary{list-style:none;cursor:pointer;font-weight:700;color:var(--grn)}
+details summary::-webkit-details-marker{display:none}
+details ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+details li{margin:3px 0}
+.timer{position:fixed;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 66px);background:#1f2733;color:var(--tx);border:1px solid var(--cyan);border-radius:14px;padding:12px 16px;display:none;align-items:center;gap:10px;z-index:7;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.timer.on{display:flex}
+.timer .t{font-size:24px;font-variant-numeric:tabular-nums}
+.timer button{border:0;background:rgba(255,255,255,.15);color:inherit;border-radius:8px;padding:6px 10px;font:inherit}
+.timer.done{background:var(--grad);color:#0d1017;border-color:transparent}
+.hist .d{font-weight:700}
+.hist table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+.hist td{padding:4px 0;border-top:1px solid var(--bd);vertical-align:top}
+.hist td:last-child{text-align:right;color:var(--mu)}
+.chart svg{width:100%;height:auto;display:block}
+.toast{position:fixed;top:calc(env(safe-area-inset-top) + 12px);left:50%;transform:translateX(-50%);background:var(--grad);color:#0d1017;padding:9px 16px;border-radius:10px;font-weight:600;z-index:9;opacity:0;transition:opacity .2s}
+.toast.on{opacity:1}
+.scale{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.scale button{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:7px;padding:7px 0;font:inherit;font-size:13px}
+.scale button.on{background:var(--grad);color:#0d1017;border-color:transparent;font-weight:700}
+label.l{display:block;font-size:12px;color:var(--mu);margin:8px 0 4px;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+</style>
+</head>
+<body>
+<header><img src="logo.png" alt="FitLab"><div><div class="brand">Fit<b>Lab</b></div><h1 id="hTitle"></h1><div class="eb" id="hEb"></div></div></header>
+<main id="main"></main>
+<div class="timer" id="timer"><span>Recupero</span><span class="t" id="tVal">0:00</span><span class="sp"></span><button id="tAdd">+15″</button><button id="tStop">Chiudi</button></div>
+<div class="toast" id="toast"></div>
+<nav id="nav">
+ <button data-v="train"><svg viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Allena</button>
+ <button data-v="hist"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg>Storico</button>
+ <button data-v="prog"><svg viewBox="0 0 24 24"><path d="M4 19l5-6 4 3 7-9"/></svg>Progressi</button>
+ <button data-v="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Impostazioni</button>
+</nav>
+<script>
+const DATA = {"phases": [{"mesi": "Mesi 1–2", "titolo": "Ripartenza e adattamento", "lead": "Tecnica, fiducia e recupero. Carichi facili: 3–4 ripetizioni ancora possibili a fine serie.", "avv": "1–2 serie leggere (×10) del primo esercizio di ogni seduta.", "rot": "Mese 2 — se recuperi bene, 3 serie per i primi due esercizi di ogni seduta (margine 3). Ruota solo le righe con *.", "sedute": {"A": [{"n": "Chest press", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Panca piana con manubri", "cue": "Impugnature a metà petto; piedi stabili, discesa controllata."}, {"n": "Rematore alla macchina", "s": "2 × 10–12", "p": "90″", "r": true, "alt": "Rematore ai cavi", "cue": "Tira verso il busto; non alzare le spalle né dondolare."}, {"n": "Shoulder press macchina", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Shoulder press manubri seduto", "cue": "Spingi verso l’alto; non inarcare la schiena."}, {"n": "Alzate laterali con manubri", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Alzate laterali ai cavi", "cue": "Braccia morbide; fino a un’altezza confortevole."}, {"n": "Push-down ai cavi", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Push-down con corda", "cue": "Gomiti vicini al busto; estendi gli avambracci."}, {"n": "Dead bug", "s": "2 × 8/lato", "p": "45″", "r": false, "alt": "Bird dog", "cue": "Braccio e gamba opposti; schiena stabile."}], "B": [{"n": "Leg press", "s": "2 × 10–12", "p": "120″", "r": false, "alt": "Leg press orizzontale", "cue": "Bacino appoggiato; ginocchia seguono i piedi, senza bloccarle."}, {"n": "Stacco rumeno con manubri", "s": "2 × 10", "p": "90″", "r": false, "alt": "Stacco rumeno al cavo", "cue": "Anche indietro; schiena neutra, pesi vicini alle gambe."}, {"n": "Lat machine avanti", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Lat machine presa neutra", "cue": "Tira verso il petto, mai dietro la nuca; niente slanci."}, {"n": "Leg curl seduto", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Leg curl sdraiato", "cue": "Piega le ginocchia con controllo; bacino fermo."}, {"n": "Calf raise in piedi", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Calf raise alla pressa", "cue": "Sali sulle punte, scendi lentamente, senza rimbalzi."}, {"n": "Plank", "s": "2 × 20–30″", "p": "45″", "r": false, "alt": "Plank sulle ginocchia", "cue": "Allinea busto e bacino; respira, fermati se cedi."}], "C": [{"n": "Panca inclinata con manubri", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Chest press inclinata", "cue": "Inclinazione moderata; bacino sulla panca."}, {"n": "Rematore manubrio con appoggio", "s": "2 × 10/lato", "p": "90″", "r": true, "alt": "Rematore macchina a un braccio", "cue": "Appoggia mano o petto; evita rotazioni del busto."}, {"n": "Hip thrust macchina", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Ponte glutei a terra", "cue": "Spingi con i talloni; in alto non inarcare la zona lombare."}, {"n": "Leg press", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Leg press orizzontale", "cue": "Bacino appoggiato; ginocchia seguono i piedi."}, {"n": "Reverse fly macchina", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Aperture posteriori ai cavi", "cue": "Apri con controllo; non sollevare le spalle."}, {"n": "Curl manubri", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Curl bilanciere EZ", "cue": "Piega i gomiti senza oscillare né piegare i polsi."}, {"n": "Pallof press al cavo", "s": "2 × 10/lato", "p": "45″", "r": false, "alt": "Pallof press con elastico", "cue": "Spingi le mani avanti senza ruotare il busto."}]}}, {"mesi": "Mesi 3–4", "titolo": "Crescita muscolare I", "lead": "Più volume per la parte superiore. Margine: 2–3 ripetizioni.", "avv": "2 serie sul primo esercizio di ogni gruppo: ~50% × 10, ~70% × 6.", "rot": "Mese 4 — ruota le righe con * solo se la tecnica è stabile; riparti con un peso facile sulla nuova variante.", "sedute": {"A": [{"n": "Panca piana con manubri", "s": "3 × 8–10", "p": "120″", "r": false, "alt": "Chest press convergente", "cue": "Polsi sopra i gomiti; piedi a terra, non forzare la discesa."}, {"n": "Rematore ai cavi (pulley)", "s": "3 × 8–12", "p": "120″", "r": false, "alt": "Rematore alla macchina", "cue": "Maniglia verso la pancia; ritorno lento."}, {"n": "Shoulder press manubri seduto", "s": "3 × 8–12", "p": "90″", "r": false, "alt": "Shoulder press macchina", "cue": "Polsi stabili, schiena non inarcata."}, {"n": "Alzate laterali ai cavi", "s": "3 × 12–15", "p": "60″", "r": true, "alt": "Alzate laterali alla macchina", "cue": "Niente slancio; collo rilassato."}, {"n": "Push-down con corda", "s": "2 × 10–15", "p": "60″", "r": false, "alt": "Push-down con barra", "cue": "Gomiti fermi; non spingere con il busto."}, {"n": "Crunch al cavo", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Crunch a terra", "cue": "Espira, costole verso il bacino; collo neutro."}], "B": [{"n": "Leg press", "s": "3 × 8–12", "p": "120″", "r": false, "alt": "Leg press orizzontale", "cue": "Bacino appoggiato; ginocchia seguono i piedi."}, {"n": "Stacco rumeno con manubri", "s": "3 × 8–10", "p": "120″", "r": false, "alt": "Stacco rumeno al cavo", "cue": "Anche indietro; schiena neutra, pesi vicini alle gambe."}, {"n": "Lat machine avanti", "s": "3 × 8–12", "p": "90″", "r": false, "alt": "Lat machine presa neutra", "cue": "Tira verso il petto; niente slanci."}, {"n": "Leg curl seduto", "s": "2 × 10–15", "p": "60″", "r": true, "alt": "Leg curl sdraiato", "cue": "Piega con controllo; bacino fermo."}, {"n": "Calf raise in piedi", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Calf raise alla pressa", "cue": "Sali sulle punte, scendi lentamente."}, {"n": "Plank laterale", "s": "2 × 20–30″/lato", "p": "45″", "r": false, "alt": "Plank laterale sulle ginocchia", "cue": "Gomito sotto la spalla, bacino in linea."}], "C": [{"n": "Panca inclinata con manubri", "s": "3 × 8–12", "p": "120″", "r": false, "alt": "Chest press inclinata", "cue": "Inclinazione moderata; bacino sulla panca."}, {"n": "Rematore con petto appoggiato", "s": "3 × 8–12", "p": "90″", "r": false, "alt": "Rematore macchina supportata", "cue": "Petto appoggiato; gomiti indietro senza slanci."}, {"n": "Squat con manubrio al petto", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Leg press leggera", "cue": "Scendi tra le anche; ginocchia in linea con i piedi."}, {"n": "Hip thrust macchina", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Ponte glutei a terra", "cue": "Spingi con i talloni; non inarcare in alto."}, {"n": "Pullover ai cavi", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Pullover alla macchina", "cue": "Braccia verso i fianchi; busto fermo, gomiti morbidi."}, {"n": "Curl bilanciere EZ", "s": "3 × 10–12", "p": "60″", "r": true, "alt": "Curl alternato con manubri", "cue": "Gomiti vicino al corpo; niente slancio."}, {"n": "Face pull ai cavi", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Reverse fly macchina", "cue": "Corda verso il viso; spalle comode."}]}}, {"mesi": "Mesi 5–6", "titolo": "Forza e massa I", "lead": "Esercizi principali più impegnativi, senza massimali. Margine: 2 ripetizioni.", "avv": "Sui principali (prime 2 righe di A e B): ~40% × 10, ~60% × 6, ~80% × 3.", "rot": "Mese 6 — panca, rematore e pressa restano riferimenti fissi; ruota solo gli accessori con *.", "sedute": {"A": [{"n": "Panca piana con manubri", "s": "3 × 5–7", "p": "150″", "r": false, "alt": "Chest press convergente", "cue": "Polsi sopra i gomiti; piedi a terra."}, {"n": "Rematore con petto appoggiato", "s": "4 × 6–10", "p": "120″", "r": false, "alt": "Rematore macchina supportata", "cue": "Petto appoggiato; gomiti indietro senza slanci."}, {"n": "Shoulder press macchina", "s": "3 × 8–10", "p": "90″", "r": false, "alt": "Shoulder press manubri seduto", "cue": "Spingi verso l’alto; non inarcare la schiena."}, {"n": "Alzate laterali con manubri", "s": "3 × 12–15", "p": "60″", "r": true, "alt": "Alzate laterali ai cavi", "cue": "Braccia morbide; altezza confortevole."}, {"n": "Push-down ai cavi", "s": "3 × 10–12", "p": "60″", "r": false, "alt": "Push-down con corda", "cue": "Gomiti vicini al busto."}, {"n": "Pallof press al cavo", "s": "2 × 12/lato", "p": "45″", "r": false, "alt": "Pallof press con elastico", "cue": "Mani avanti senza ruotare il busto."}], "B": [{"n": "Leg press", "s": "3 × 6–10", "p": "150″", "r": false, "alt": "Leg press orizzontale", "cue": "Bacino appoggiato; ginocchia seguono i piedi."}, {"n": "Stacco rumeno con manubri", "s": "3 × 6–8", "p": "150″", "r": false, "alt": "Stacco rumeno al cavo", "cue": "Anche indietro; schiena neutra."}, {"n": "Lat machine avanti", "s": "3 × 8–10", "p": "90″", "r": false, "alt": "Lat machine presa neutra", "cue": "Tira verso il petto; niente slanci."}, {"n": "Leg curl seduto", "s": "2 × 10–12", "p": "60″", "r": false, "alt": "Leg curl sdraiato", "cue": "Piega con controllo; bacino fermo."}, {"n": "Calf raise in piedi", "s": "2 × 12–15", "p": "60″", "r": true, "alt": "Calf raise alla pressa", "cue": "Sali sulle punte, scendi lentamente."}, {"n": "Dead bug", "s": "2 × 10/lato", "p": "45″", "r": false, "alt": "Bird dog", "cue": "Braccio e gamba opposti; schiena stabile."}], "C": [{"n": "Panca inclinata con manubri", "s": "3 × 6–10", "p": "120″", "r": false, "alt": "Chest press inclinata", "cue": "Inclinazione moderata; bacino sulla panca."}, {"n": "Rematore ai cavi (pulley)", "s": "3 × 8–10", "p": "120″", "r": false, "alt": "Rematore alla macchina", "cue": "Maniglia verso la pancia; ritorno lento."}, {"n": "Chest press", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Panca piana con manubri", "cue": "Impugnature a metà petto; discesa controllata."}, {"n": "Lat machine presa neutra", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Lat machine presa media", "cue": "Gomiti verso i fianchi; non oscillare."}, {"n": "Squat con manubrio al petto", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Leg press leggera", "cue": "Scendi tra le anche; ginocchia in linea."}, {"n": "Hip thrust macchina", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Ponte glutei a terra", "cue": "Spingi con i talloni; non inarcare in alto."}, {"n": "Curl bilanciere EZ", "s": "2 × 8–12", "p": "60″", "r": true, "alt": "Curl alternato con manubri", "cue": "Gomiti vicino al corpo; niente slancio."}]}}, {"mesi": "Mesi 7–8", "titolo": "Crescita muscolare II", "lead": "Nuove macchine e angolazioni, stesso controllo. Margine: 2–3 ripetizioni.", "avv": "2 serie sul primo esercizio di ogni gruppo: ~50% × 10, ~70% × 6. Macchina nuova: 1 serie di prova per regolarla.", "rot": "Mese 8 — cambia gli accessori con *. Una sola novità per seduta se la macchina è poco familiare.", "sedute": {"A": [{"n": "Chest press", "s": "3 × 8–12", "p": "120″", "r": false, "alt": "Panca piana con manubri", "cue": "Impugnature a metà petto; discesa controllata."}, {"n": "Rematore con petto appoggiato", "s": "3 × 8–12", "p": "120″", "r": false, "alt": "Rematore macchina supportata", "cue": "Petto appoggiato; gomiti indietro senza slanci."}, {"n": "Shoulder press manubri seduto", "s": "3 × 8–10", "p": "90″", "r": false, "alt": "Shoulder press macchina", "cue": "Polsi stabili, schiena non inarcata."}, {"n": "Alzate laterali alla macchina", "s": "3 × 12–20", "p": "60″", "r": true, "alt": "Alzate laterali con manubri", "cue": "Discesa controllata; traiettoria confortevole."}, {"n": "Tricipiti sopra testa ai cavi", "s": "2 × 10–15", "p": "60″", "r": false, "alt": "Push-down ai cavi", "cue": "Gomiti stabili, spalle comode."}, {"n": "Crunch al cavo", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Crunch a terra", "cue": "Espira, costole verso il bacino; collo neutro."}], "B": [{"n": "Hack squat macchina", "s": "3 × 8–10", "p": "120″", "r": false, "alt": "Leg press", "cue": "Schiena appoggiata, piedi stabili; profondità confortevole."}, {"n": "Stacco rumeno con manubri", "s": "3 × 8–10", "p": "120″", "r": false, "alt": "Stacco rumeno al cavo", "cue": "Anche indietro; schiena neutra."}, {"n": "Lat machine presa neutra", "s": "3 × 8–12", "p": "90″", "r": false, "alt": "Lat machine presa media", "cue": "Gomiti verso i fianchi; non oscillare."}, {"n": "Leg curl sdraiato", "s": "2 × 10–15", "p": "60″", "r": true, "alt": "Leg curl seduto", "cue": "Bacino fermo; ritorno lento."}, {"n": "Calf raise seduto", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Calf raise in piedi", "cue": "Breve pausa in alto."}, {"n": "Plank", "s": "2 × 30–40″", "p": "45″", "r": false, "alt": "Plank sulle ginocchia", "cue": "Allinea busto e bacino; respira."}], "C": [{"n": "Chest press inclinata", "s": "3 × 8–12", "p": "120″", "r": false, "alt": "Panca inclinata con manubri", "cue": "Regola la seduta; busto stabile."}, {"n": "Rematore ai cavi (pulley)", "s": "3 × 8–12", "p": "120″", "r": false, "alt": "Rematore alla macchina", "cue": "Maniglia verso la pancia; ritorno lento."}, {"n": "Squat con manubrio al petto", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Leg press leggera", "cue": "Scendi tra le anche; ginocchia in linea."}, {"n": "Hip thrust macchina", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Ponte glutei a terra", "cue": "Spingi con i talloni; non inarcare in alto."}, {"n": "Croci ai cavi", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Pec deck (macchina croci)", "cue": "Gomiti leggermente piegati; spalle non forzate."}, {"n": "Curl su panca inclinata", "s": "3 × 10–12", "p": "60″", "r": true, "alt": "Curl manubri in piedi", "cue": "Carico leggero; non forzare la spalla."}, {"n": "Reverse fly macchina", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Aperture posteriori ai cavi", "cue": "Apri con controllo; spalle basse."}]}}, {"mesi": "Mesi 9–10", "titolo": "Forza e massa II", "lead": "Ritrovi i movimenti dei mesi 5–6: confronta i carichi, non cercare record. Margine: 2 ripetizioni.", "avv": "Sui principali (prime 2 righe di A e B): ~40% × 10, ~60% × 6, ~80% × 3.", "rot": "Mese 10 — conserva i riferimenti di forza; scambia solo gli accessori con *. Se il corso è intenso, riduci gli accessori.", "sedute": {"A": [{"n": "Panca piana con manubri", "s": "3 × 5–7", "p": "150″", "r": false, "alt": "Chest press convergente", "cue": "Polsi sopra i gomiti; piedi a terra."}, {"n": "Rematore con petto appoggiato", "s": "4 × 6–10", "p": "120″", "r": false, "alt": "Rematore macchina supportata", "cue": "Petto appoggiato; gomiti indietro senza slanci."}, {"n": "Shoulder press manubri seduto", "s": "3 × 6–10", "p": "120″", "r": false, "alt": "Shoulder press macchina", "cue": "Polsi stabili, schiena non inarcata."}, {"n": "Alzate laterali con manubri", "s": "3 × 12–15", "p": "60″", "r": true, "alt": "Alzate laterali ai cavi", "cue": "Braccia morbide; altezza confortevole."}, {"n": "Push-down ai cavi", "s": "2 × 10–12", "p": "60″", "r": false, "alt": "Push-down con corda", "cue": "Gomiti vicini al busto."}, {"n": "Pallof press al cavo", "s": "2 × 12/lato", "p": "45″", "r": false, "alt": "Pallof press con elastico", "cue": "Mani avanti senza ruotare il busto."}], "B": [{"n": "Leg press", "s": "3 × 6–10", "p": "150″", "r": false, "alt": "Leg press orizzontale", "cue": "Bacino appoggiato; ginocchia seguono i piedi."}, {"n": "Stacco rumeno con manubri", "s": "3 × 6–8", "p": "150″", "r": false, "alt": "Stacco rumeno al cavo", "cue": "Anche indietro; schiena neutra."}, {"n": "Trazioni assistite", "s": "3 × 8–10", "p": "90″", "r": false, "alt": "Lat machine presa neutra", "cue": "Assistenza sufficiente; sali senza slanci, scendi piano."}, {"n": "Leg curl seduto", "s": "2 × 10–12", "p": "60″", "r": true, "alt": "Leg curl sdraiato", "cue": "Piega con controllo; bacino fermo."}, {"n": "Calf raise in piedi", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Calf raise alla pressa", "cue": "Sali sulle punte, scendi lentamente."}, {"n": "Plank laterale", "s": "2 × 30″/lato", "p": "45″", "r": false, "alt": "Plank laterale sulle ginocchia", "cue": "Gomito sotto la spalla, bacino in linea."}], "C": [{"n": "Panca inclinata con manubri", "s": "3 × 8–10", "p": "120″", "r": false, "alt": "Chest press inclinata", "cue": "Inclinazione moderata; bacino sulla panca."}, {"n": "Rematore ai cavi (pulley)", "s": "3 × 8–10", "p": "120″", "r": false, "alt": "Rematore alla macchina", "cue": "Maniglia verso la pancia; ritorno lento."}, {"n": "Chest press", "s": "2 × 8–12", "p": "90″", "r": false, "alt": "Panca piana con manubri", "cue": "Impugnature a metà petto; discesa controllata."}, {"n": "Lat machine presa neutra", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Lat machine presa media", "cue": "Gomiti verso i fianchi; non oscillare."}, {"n": "Squat con manubrio al petto", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Leg press leggera", "cue": "Scendi tra le anche; ginocchia in linea."}, {"n": "Hip thrust macchina", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Ponte glutei a terra", "cue": "Spingi con i talloni; non inarcare in alto."}, {"n": "Curl bilanciere EZ", "s": "2 × 8–12", "p": "60″", "r": true, "alt": "Curl alternato con manubri", "cue": "Gomiti vicino al corpo; niente slancio."}]}}, {"mesi": "Mesi 11–12", "titolo": "Consolidamento", "lead": "Conserva i risultati con varianti sicure e confortevoli. Margine: 2–3 ripetizioni.", "avv": "2 serie sul primo esercizio di ogni gruppo: ~50% × 10, ~70% × 6.", "rot": "Mese 12 — ruota le righe con * se vuoi varietà. Ultima settimana: confronta tecnica, carichi, mobilità e recupero, senza massimali.", "sedute": {"A": [{"n": "Panca piana con manubri", "s": "3 × 6–8", "p": "120″", "r": false, "alt": "Chest press convergente", "cue": "Polsi sopra i gomiti; piedi a terra."}, {"n": "Rematore con petto appoggiato", "s": "3 × 8–12", "p": "120″", "r": false, "alt": "Rematore macchina supportata", "cue": "Petto appoggiato; gomiti indietro senza slanci."}, {"n": "Shoulder press macchina", "s": "2 × 8–10", "p": "90″", "r": false, "alt": "Shoulder press manubri seduto", "cue": "Spingi verso l’alto; non inarcare la schiena."}, {"n": "Alzate laterali con manubri", "s": "3 × 12–15", "p": "60″", "r": true, "alt": "Alzate laterali ai cavi", "cue": "Braccia morbide; altezza confortevole."}, {"n": "Push-down ai cavi", "s": "2 × 10–12", "p": "60″", "r": false, "alt": "Push-down con corda", "cue": "Gomiti vicini al busto."}, {"n": "Dead bug", "s": "2 × 10/lato", "p": "45″", "r": false, "alt": "Bird dog", "cue": "Braccio e gamba opposti; schiena stabile."}], "B": [{"n": "Leg press", "s": "3 × 8–10", "p": "120″", "r": false, "alt": "Leg press orizzontale", "cue": "Bacino appoggiato; ginocchia seguono i piedi."}, {"n": "Stacco rumeno con manubri", "s": "2 × 8–10", "p": "120″", "r": false, "alt": "Stacco rumeno al cavo", "cue": "Anche indietro; schiena neutra."}, {"n": "Lat machine avanti", "s": "3 × 8–12", "p": "90″", "r": false, "alt": "Lat machine presa neutra", "cue": "Tira verso il petto; niente slanci."}, {"n": "Leg curl seduto", "s": "2 × 10–12", "p": "60″", "r": true, "alt": "Leg curl sdraiato", "cue": "Piega con controllo; bacino fermo."}, {"n": "Calf raise in piedi", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Calf raise alla pressa", "cue": "Sali sulle punte, scendi lentamente."}, {"n": "Plank", "s": "2 × 30–45″", "p": "45″", "r": false, "alt": "Plank sulle ginocchia", "cue": "Allinea busto e bacino; respira."}], "C": [{"n": "Panca inclinata con manubri", "s": "3 × 8–10", "p": "120″", "r": false, "alt": "Chest press inclinata", "cue": "Inclinazione moderata; bacino sulla panca."}, {"n": "Rematore ai cavi (pulley)", "s": "3 × 8–12", "p": "120″", "r": false, "alt": "Rematore alla macchina", "cue": "Maniglia verso la pancia; ritorno lento."}, {"n": "Chest press", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Panca piana con manubri", "cue": "Impugnature a metà petto; discesa controllata."}, {"n": "Squat con manubrio al petto", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Leg press leggera", "cue": "Scendi tra le anche; ginocchia in linea."}, {"n": "Hip thrust macchina", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Ponte glutei a terra", "cue": "Spingi con i talloni; non inarcare in alto."}, {"n": "Reverse fly macchina", "s": "2 × 12–15", "p": "60″", "r": true, "alt": "Aperture posteriori ai cavi", "cue": "Apri con controllo; spalle basse."}, {"n": "Curl manubri", "s": "2 × 10–12", "p": "60″", "r": false, "alt": "Curl bilanciere EZ", "cue": "Gomiti fermi; niente oscillazioni."}]}}], "sedute": {"A": "Petto, schiena, spalle e core", "B": "Gambe, dorsali e core", "C": "Parte superiore e richiamo gambe"}};
+const KEY = "allenamento.v1";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// ---------- storage
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
+let S = Object.assign({settings:{start:"", phase:null}, log:[], draft:null}, load());
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast("Spazio pieno: esporta i dati"); } }
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+
+// ---------- helpers
+function today(){ const d=new Date(); return d.toISOString().slice(0,10); }
+function fmtDate(s){ const d=new Date(s+"T12:00"); return d.toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"short"}); }
+function monthIndex(){ // 1..12 from start date
+  if(!S.settings.start) return null;
+  const a=new Date(S.settings.start+"T12:00"), b=new Date();
+  let m=(b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth())+(b.getDate()>=a.getDate()?0:-1);
+  return Math.min(12,Math.max(1,m+1));
+}
+function curPhase(){
+  if(S.settings.phase!=null) return S.settings.phase;
+  const m=monthIndex(); return m? Math.floor((m-1)/2) : 0;
+}
+function parseScheme(s){ // "3 × 8–12" / "2 × 20–30″" / "2 × 8/lato"
+  const m=s.match(/^(\d+)\s*×\s*(.+)$/); if(!m) return {sets:2,txt:s,top:null,time:false};
+  const nums=(m[2].match(/\d+/g)||[]).map(Number);
+  return {sets:+m[1], txt:m[2], top:nums.length?nums[nums.length-1]:null, time:/″/.test(m[2])};
+}
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); setTimeout(()=>el.classList.remove("on"),1800); }
+function exHistory(name){ // newest first
+  const out=[]; for(let i=S.log.length-1;i>=0;i--){ const s=S.log[i]; for(const e of s.ex){ if(e.name===name && e.sets.some(x=>x.kg!==""||x.reps!=="")) out.push({date:s.date,...e}); } }
+  return out;
+}
+function setsTxt(e){ return e.sets.filter(x=>x.reps!==""||x.kg!=="").map(x=>x.reps||"–").join("/"); }
+function topKg(e){ return Math.max(0,...e.sets.map(x=>parseFloat(x.kg)||0)); }
+function hint(name, sc){
+  if(!sc.top||sc.time) return null;
+  const h=exHistory(name).slice(0,2); if(h.length<2) return null;
+  const ok=h.every(e=>{ const f=e.sets.filter(x=>x.reps!==""); return f.length>=sc.sets && f.every(x=>+x.reps>=sc.top) && topKg(e)===topKg(h[0]); });
+  return ok? "↑ aumenta il peso" : null;
+}
+function nextSession(phase){
+  const last=[...S.log].reverse().find(s=>s.phase===phase); if(!last) return "A";
+  return {A:"B",B:"C",C:"A"}[last.session]||"A";
+}
+
+// ---------- draft
+function newDraft(phase, session){
+  const rows=DATA.phases[phase].sedute[session];
+  return {date:today(), phase, session, energy:null, recovery:null, note:"",
+    ex: rows.map(r=>({base:r.n, name:r.n, alt:false, sets:Array.from({length:parseScheme(r.s).sets},()=>({kg:"",reps:""})), note:""}))};
+}
+function ensureDraft(){
+  const p=curPhase();
+  if(!S.draft) { S.draft=newDraft(p,nextSession(p)); save(); }
+  return S.draft;
+}
+
+// ---------- views
+let view="train";
+function setView(v){ view=v; document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v)); render(); window.scrollTo(0,0); }
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>setView(b.dataset.v));
+
+function render(){
+  const ph=DATA.phases[S.draft?S.draft.phase:curPhase()];
+  $("#hEb").textContent=ph.mesi+(monthIndex()?` · mese ${monthIndex()}`:"");
+  ({train:renderTrain,hist:renderHist,prog:renderProg,set:renderSet})[view]();
+}
+
+function renderTrain(){
+  const d=ensureDraft(), ph=DATA.phases[d.phase], rows=ph.sedute[d.session];
+  $("#hTitle").textContent=ph.titolo;
+  let h=`<div class="seg">${["A","B","C"].map(k=>`<button data-s="${k}" class="${k===d.session?"on":""}">${k}</button>`).join("")}</div>
+  <p class="muted" style="margin:-4px 2px 10px">${esc(DATA.sedute[d.session])} · ${esc(ph.lead)}</p>
+  <div class="card"><details><summary>Prima · riscaldamento 8–10′</summary><ul>
+   <li><b>5′ cardio facile</b>: bici (o ellittica, vogatore, camminata in pendenza)</li>
+   <li><b>Mobilità</b>: ${d.session==="B"?"oscillazioni gamba ×10/lato, ponte glutei ×10, affondo con rotazione ×5/lato":"circonduzioni braccia ×10, aperture con elastico ×15, cat-cow ×8"}</li>
+   <li><b>Avvicinamento</b>: ${esc(ph.avv)}</li></ul></details></div>`;
+  rows.forEach((r,i)=>{
+    const e=d.ex[i], sc=parseScheme(r.s), last=exHistory(e.name)[0], hn=hint(e.name,sc);
+    h+=`<div class="card ex" data-i="${i}">
+      <div class="row"><h3>${esc(e.name)}${e.alt?'<span class="badge alt">alternativa</span>':""}${r.r?'<span class="badge alt">*</span>':""}</h3></div>
+      <div class="meta">${esc(r.s)} · pausa ${esc(r.p)}${hn?`<span class="badge">${hn}</span>`:""}</div>
+      ${last?`<div class="last">Ultima (${fmtDate(last.date)}): ${topKg(last)||"–"} kg · ${setsTxt(last)}</div>`:""}
+      <div class="sets"><div></div><div class="h">kg</div><div class="h">${sc.time?"secondi":"rip."}</div>
+      ${e.sets.map((x,j)=>`<div class="n">${j+1}</div>
+        <input type="number" inputmode="decimal" step="0.5" data-f="kg" data-j="${j}" value="${esc(x.kg)}" placeholder="${last&&last.sets[j]?esc(last.sets[j].kg):""}">
+        <input type="number" inputmode="numeric" data-f="reps" data-j="${j}" value="${esc(x.reps)}" placeholder="${last&&last.sets[j]?esc(last.sets[j].reps):""}">`).join("")}
+      </div>
+      <div class="row" style="margin-top:6px">
+        <button class="lnk" data-a="addset">+ serie</button>
+        <button class="lnk" data-a="timer" data-sec="${parseInt(r.p)||60}">⏱ ${esc(r.p)}</button>
+        <span class="sp"></span>
+        ${r.alt?`<button class="lnk" data-a="swap">↔ ${e.alt?"originale":"alternativa"}</button>`:""}
+        <button class="lnk" data-a="cue">tecnica</button>
+      </div>
+      <div class="cue" data-cue hidden>${esc(r.cue)}${r.alt?`<br><b>Alternativa:</b> ${esc(r.alt)}`:""}</div>
+      <textarea data-f="note" placeholder="Note: fastidi, regolazioni macchina…" style="margin-top:8px;min-height:40px">${esc(e.note)}</textarea>
+    </div>`;
+  });
+  h+=`<div class="card"><details><summary>Dopo · defaticamento 5–8′</summary><ul>
+   <li><b>3–5′</b> camminata o bici lenta (alt.: 5 respiri diaframmatici da supino)</li>
+   <li><b>Allungamenti 20–30″/lato</b>: ${d.session==="A"?"petto alla parete, spalla davanti al petto":d.session==="B"?"flessori dell’anca, posteriori coscia, polpaccio":"petto alla parete, flessori dell’anca"}</li></ul></details></div>
+  <div class="card">
+   <label class="l">Data</label><input type="date" id="dDate" value="${d.date}">
+   <label class="l">Energia</label><div class="scale" data-k="energy">${[...Array(10)].map((_,i)=>`<button class="${d.energy===i+1?"on":""}">${i+1}</button>`).join("")}</div>
+   <label class="l">Recupero</label><div class="scale" data-k="recovery">${[...Array(10)].map((_,i)=>`<button class="${d.recovery===i+1?"on":""}">${i+1}</button>`).join("")}</div>
+   <label class="l">Note della seduta</label><textarea id="dNote" placeholder="Come è andata, dolori, sonno…">${esc(d.note)}</textarea>
+  </div>
+  <button class="btn" id="saveS">Salva seduta</button>
+  <button class="lnk" id="discard" style="display:block;margin:12px auto 0;color:var(--red)">Scarta bozza</button>`;
+  $("#main").innerHTML=h;
+
+  document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{
+    if(b.dataset.s===d.session) return;
+    if(d.ex.some(e=>e.sets.some(x=>x.kg!==""||x.reps!==""))&&!confirm("Cambiare seduta? I dati inseriti nella bozza andranno persi.")) return;
+    S.draft=newDraft(d.phase,b.dataset.s); save(); render();
+  });
+  document.querySelectorAll(".ex").forEach(card=>{
+    const i=+card.dataset.i, e=d.ex[i], r=rows[i];
+    card.querySelectorAll("input").forEach(inp=>inp.oninput=()=>{ e.sets[+inp.dataset.j][inp.dataset.f]=inp.value; save(); });
+    card.querySelector("textarea").oninput=ev=>{ e.note=ev.target.value; save(); };
+    card.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{
+      const a=b.dataset.a;
+      if(a==="addset"){ e.sets.push({kg:"",reps:""}); save(); render(); }
+      if(a==="timer") startTimer(+b.dataset.sec);
+      if(a==="swap"){ e.alt=!e.alt; e.name=e.alt?r.alt:r.n; save(); render(); }
+      if(a==="cue"){ const c=card.querySelector("[data-cue]"); c.hidden=!c.hidden; }
+    });
+  });
+  document.querySelectorAll(".scale").forEach(sc=>sc.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{ d[sc.dataset.k]=i+1; save(); render(); }));
+  $("#dDate").onchange=ev=>{ d.date=ev.target.value; save(); };
+  $("#dNote").oninput=ev=>{ d.note=ev.target.value; save(); };
+  $("#saveS").onclick=()=>{
+    if(!d.ex.some(e=>e.sets.some(x=>x.kg!==""||x.reps!==""))&&!d.note){ toast("Niente da salvare"); return; }
+    d.ex.forEach(e=>e.sets=e.sets.filter(x=>x.kg!==""||x.reps!==""));
+    S.log.push(Object.assign({id:Date.now()},d)); S.log.sort((a,b)=>a.date.localeCompare(b.date));
+    const p=curPhase(); S.draft=newDraft(p,nextSession(p)); save(); toast("Seduta salvata"); render(); window.scrollTo(0,0);
+  };
+  $("#discard").onclick=()=>{ if(confirm("Scartare la bozza?")){ const p=curPhase(); S.draft=newDraft(p,d.session); save(); render(); } };
+}
+
+function renderHist(){
+  $("#hTitle").textContent="Storico";
+  if(!S.log.length){ $("#main").innerHTML=`<p class="muted">Nessuna seduta salvata.</p>`; return; }
+  $("#main").innerHTML=[...S.log].reverse().map(s=>`<div class="card hist">
+    <details><summary><span class="d">${fmtDate(s.date)}</span> · Seduta ${s.session} <span class="muted">· ${DATA.phases[s.phase].mesi}</span></summary>
+    <table>${s.ex.filter(e=>e.sets.length||e.note).map(e=>`<tr><td><b>${esc(e.name)}</b>${e.note?`<br><span class="muted">${esc(e.note)}</span>`:""}</td><td>${e.sets.map(x=>`${x.kg||"–"}×${x.reps||"–"}`).join(" · ")}</td></tr>`).join("")}</table>
+    ${s.energy||s.recovery?`<p class="muted" style="margin:6px 0 0">Energia ${s.energy??"–"} · Recupero ${s.recovery??"–"}</p>`:""}
+    ${s.note?`<p style="margin:6px 0 0">${esc(s.note)}</p>`:""}
+    <button class="lnk" data-del="${s.id}" style="color:var(--red)">Elimina</button></details></div>`).join("");
+  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{ if(confirm("Eliminare questa seduta?")){ S.log=S.log.filter(s=>String(s.id)!==b.dataset.del); save(); render(); } });
+}
+
+let progEx=null;
+function renderProg(){
+  $("#hTitle").textContent="Progressi";
+  const names=[...new Set(S.log.flatMap(s=>s.ex.filter(e=>e.sets.length).map(e=>e.name)))].sort((a,b)=>a.localeCompare(b,"it"));
+  if(!names.length){ $("#main").innerHTML=`<p class="muted">I grafici compaiono dopo la prima seduta salvata.</p>`; return; }
+  if(!names.includes(progEx)){ const ls=S.log[S.log.length-1]; const f=ls&&ls.ex.find(e=>e.sets.length); progEx=f?f.name:names[0]; }
+  const pts=exHistory(progEx).reverse().map(e=>({d:e.date,kg:topKg(e),reps:setsTxt(e)}));
+  let chart="";
+  if(pts.length){
+    const W=320,H=170,P=28, ys=pts.map(p=>p.kg), mn=Math.min(...ys), mx=Math.max(...ys), rng=(mx-mn)||1;
+    const X=i=>P+(pts.length===1?(W-2*P)/2:i*(W-2*P)/(pts.length-1)), Y=v=>H-P-(v-mn)/rng*(H-2*P);
+    chart=`<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="0"><stop offset="0" stop-color="#b5f723"/><stop offset="1" stop-color="#01e9f7"/></linearGradient></defs><line x1="${P}" y1="${H-P}" x2="${W-P}" y2="${H-P}" stroke="var(--bd)"/>
+      <polyline fill="none" stroke="url(#g)" stroke-width="2.5" stroke-linejoin="round" points="${pts.map((p,i)=>X(i)+","+Y(p.kg)).join(" ")}"/>
+      ${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.kg)}" r="3.5" fill="var(--cyan)"/>`).join("")}
+      <text x="${P}" y="14" font-size="11" fill="var(--mu)">${mx} kg</text><text x="${P}" y="${H-8}" font-size="11" fill="var(--mu)">${fmtDate(pts[0].d)}</text>
+      <text x="${W-P}" y="${H-8}" font-size="11" fill="var(--mu)" text-anchor="end">${fmtDate(pts[pts.length-1].d)}</text></svg>`;
+  }
+  $("#main").innerHTML=`<select id="pSel">${names.map(n=>`<option ${n===progEx?"selected":""}>${esc(n)}</option>`).join("")}</select>
+   <div class="card chart" style="margin-top:10px">${chart}<p class="muted" style="margin:4px 0 0">Carico massimo per seduta</p></div>
+   <div class="card hist"><table>${[...pts].reverse().map(p=>`<tr><td>${fmtDate(p.d)}</td><td>${p.kg} kg · ${p.reps}</td></tr>`).join("")}</table></div>`;
+  $("#pSel").onchange=ev=>{ progEx=ev.target.value; render(); };
+}
+
+function renderSet(){
+  $("#hTitle").textContent="Impostazioni";
+  const m=monthIndex();
+  $("#main").innerHTML=`<div class="card">
+    <label class="l">Data di inizio del percorso</label><input type="date" id="sStart" value="${S.settings.start}">
+    <p class="muted">${m?`Oggi sei al mese ${m}.`:"Imposta la data per avere la fase giusta in automatico."}</p>
+    <label class="l">Fase</label><select id="sPhase"><option value="">Automatica</option>${DATA.phases.map((p,i)=>`<option value="${i}" ${S.settings.phase===i?"selected":""}>${p.mesi} · ${p.titolo}</option>`).join("")}</select>
+    <p class="muted">${esc(DATA.phases[curPhase()].rot)}</p></div>
+  <div class="card"><b>Backup</b><p class="muted">I dati sono salvati solo su questo telefono. Esporta ogni settimana e salva il file su iCloud Drive.</p>
+    <button class="btn" id="exJ">Esporta backup (JSON)</button><div style="height:8px"></div>
+    <button class="btn sec" id="exC">Esporta per Excel (CSV)</button><div style="height:8px"></div>
+    <label class="btn sec" style="display:block;text-align:center">Importa backup<input type="file" id="imJ" accept=".json,application/json" hidden></label></div>
+  <div class="card"><p class="muted">${S.log.length} sedute salvate.</p><button class="btn dng" id="reset">Cancella tutti i dati</button></div>`;
+  $("#sStart").onchange=ev=>{ S.settings.start=ev.target.value; if(S.draft && !S.draft.ex.some(e=>e.sets.some(x=>x.kg||x.reps))) S.draft=null; save(); render(); };
+  $("#sPhase").onchange=ev=>{ S.settings.phase=ev.target.value===""?null:+ev.target.value; if(S.draft && !S.draft.ex.some(e=>e.sets.some(x=>x.kg||x.reps))) S.draft=null; save(); render(); };
+  $("#exJ").onclick=()=>download(`fitlab-backup-${today()}.json`,JSON.stringify({version:1,...S},null,1),"application/json");
+  $("#exC").onclick=()=>{
+    const rows=[["data","fase","seduta","esercizio","serie","kg","rip","nota esercizio","energia","recupero","nota seduta"]];
+    S.log.forEach(s=>s.ex.forEach(e=>e.sets.forEach((x,j)=>rows.push([s.date,DATA.phases[s.phase].mesi,s.session,e.name,j+1,x.kg,x.reps,j===0?e.note:"",s.energy??"",s.recovery??"",s.note]))));
+    download(`fitlab-${today()}.csv`,"\ufeff"+rows.map(r=>r.map(c=>`"${String(c??"").replace(/"/g,'""')}"`).join(";")).join("\n"),"text/csv");
+  };
+  $("#imJ").onchange=async ev=>{
+    const f=ev.target.files[0]; if(!f) return;
+    try{ const o=JSON.parse(await f.text()); if(!Array.isArray(o.log)) throw 0;
+      if(!confirm(`Importare ${o.log.length} sedute? I dati attuali verranno sostituiti.`)) return;
+      S={settings:o.settings||S.settings,log:o.log,draft:o.draft||null}; save(); toast("Backup importato"); render();
+    }catch(e){ toast("File non valido"); }
+  };
+  $("#reset").onclick=()=>{ if(confirm("Cancellare TUTTI i dati? Esporta prima un backup.")&&confirm("Sicuro?")){ S={settings:S.settings,log:[],draft:null}; save(); render(); } };
+}
+
+async function download(name,text,type){
+  const file=new File([text],name,{type});
+  if(navigator.canShare && navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file],title:name}); return; }catch(e){ if(e.name==="AbortError") return; } }
+  const a=document.createElement("a"); a.href=URL.createObjectURL(file); a.download=name; document.body.appendChild(a); a.click(); a.remove();
+}
+
+// ---------- rest timer
+let tEnd=0, tInt=null;
+function startTimer(sec){ tEnd=Date.now()+sec*1000; $("#timer").classList.add("on"); $("#timer").classList.remove("done"); clearInterval(tInt); tInt=setInterval(tick,250); tick(); }
+function tick(){ const r=Math.round((tEnd-Date.now())/1000); const t=$("#tVal");
+  if(r<=0){ t.textContent="Via!"; $("#timer").classList.add("done"); if(navigator.vibrate) navigator.vibrate(300); clearInterval(tInt); return; }
+  t.textContent=Math.floor(r/60)+":"+String(r%60).padStart(2,"0"); }
+$("#tAdd").onclick=()=>{ tEnd=Math.max(tEnd,Date.now())+15000; $("#timer").classList.remove("done"); clearInterval(tInt); tInt=setInterval(tick,250); tick(); };
+$("#tStop").onclick=()=>{ clearInterval(tInt); $("#timer").classList.remove("on"); };
+
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+if(!S.settings.start) view="set";
+setView(view);
+</script>
+</body>
+</html>
