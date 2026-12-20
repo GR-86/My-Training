@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -12,10 +12,12 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>FitLab</title>
 <style>
-:root{--lime:#b5f723;--grn:#58eba5;--cyan:#01e9f7;--grad:linear-gradient(90deg,#b5f723,#58eba5 55%,#01e9f7);--acc2:#1a2a26;--tx:#f2f5f7;--mu:#8e99a8;--bd:#262d38;--bg:#0d1017;--card:#151a22;--card2:#1c222c;--red:#ff6b6b;--amb:#ffb347;color-scheme:dark}
+:root{--lime:#b5f723;--grn:#58eba5;--cyan:#01e9f7;--grad:linear-gradient(90deg,#b5f723,#58eba5 55%,#01e9f7);--tx:#f2f5f7;--mu:#8e99a8;--bd:#262d38;--bg:#0d1017;--card:#151a22;--card2:#1c222c;--red:#ff6b6b;--amb:#ffb347;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif;-webkit-user-select:none;user-select:none}
-input,textarea{-webkit-user-select:text;user-select:text}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",sans-serif;-webkit-user-select:none;user-select:none}
+button,input,select,textarea,a,label{touch-action:manipulation}
+input,textarea,select{font-size:16px!important;-webkit-user-select:text;user-select:text}
 #splash{position:fixed;inset:0;z-index:50;background:#13171b;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s}
 #splash img{width:min(72vw,340px);-webkit-mask-image:radial-gradient(ellipse 70% 72% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 70% 72% at 50% 50%,#000 72%,transparent 100%)}
 #splash .bar{width:120px;height:3px;border-radius:2px;background:var(--bd);margin-top:28px;overflow:hidden}
@@ -23,122 +25,164 @@ input,textarea{-webkit-user-select:text;user-select:text}
 #splash .skip{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 28px);color:var(--mu);font-size:13px}
 @keyframes load{to{width:100%}}
 #splash.out{opacity:0;pointer-events:none}
-header{position:sticky;top:0;z-index:5;background:rgba(13,16,23,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:calc(env(safe-area-inset-top) + 8px) 16px 10px;border-bottom:1px solid var(--bd);display:flex;gap:12px;align-items:center}
-header img{width:34px;height:auto;flex:none}
-.brand{font-weight:800;font-size:13px;letter-spacing:.02em;line-height:1}
+header{position:sticky;top:0;z-index:5;background:rgba(13,16,23,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:calc(env(safe-area-inset-top) + 8px) 16px 8px;border-bottom:1px solid var(--bd);display:flex;gap:10px;align-items:stretch}
+header .lg{height:46px;width:auto;flex:none;align-self:center;display:block}
+header .tx{display:flex;flex-direction:column;justify-content:center;height:46px;min-width:0}
+.brand{font-weight:800;font-size:12px;letter-spacing:.02em;line-height:1.1}
 .brand b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-header h1{margin:2px 0 0;font-size:19px;letter-spacing:-.01em}
-header .eb{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);font-weight:700;margin-top:2px}
-main{padding:12px 14px calc(env(safe-area-inset-bottom) + 150px)}
+header h1{margin:1px 0;font-size:18px;line-height:1.15;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .eb{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);font-weight:700;line-height:1.1}
+main{padding:10px 14px calc(env(safe-area-inset-bottom) + 96px)}
+main.timerpad{padding-bottom:calc(env(safe-area-inset-bottom) + 160px)}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom);z-index:6}
-nav button{flex:1;border:0;background:none;padding:10px 0 8px;font-size:11px;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px}
-nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+nav button{flex:1;border:0;background:none;padding:9px 0 7px;font-size:10.5px;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px;font-family:inherit}
+nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav button.on{color:var(--cyan);font-weight:600}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:0 0 10px}
 .row{display:flex;gap:8px;align-items:center}.sp{flex:1}
 .muted{color:var(--mu);font-size:13px}
-.seg{display:flex;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:3px;gap:3px}
-.seg button{flex:1;border:0;border-radius:8px;padding:7px 0;font-weight:800;font-size:15px;background:none;color:var(--mu)}
-.seg button.on{background:var(--grad);color:#0d1017}
-.prog{display:flex;gap:3px;margin:10px 0 4px}.prog i{flex:1;height:4px;border-radius:2px;background:var(--bd)}
-.prog i.d{background:var(--lime)}.prog i.c{background:var(--cyan)}
-.exname{font-size:24px;font-weight:800;letter-spacing:-.01em;margin:8px 0 2px;line-height:1.15}
-.sub{color:var(--mu);font-size:14px}
-.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;background:rgba(181,247,35,.14);color:var(--lime);margin:6px 6px 0 0}
+.wk{display:block;width:100%;text-align:left;font:inherit;color:inherit;padding:10px 12px}
+.wk .bars{display:flex;gap:4px;margin:7px 0 5px}.wk .bars i{flex:1;height:5px;border-radius:3px;background:var(--bd)}
+.wk .bars i.d{background:var(--lime)}.wk .bars i.c{background:var(--cyan)}
+.cy{color:var(--cyan)}.lm{color:var(--lime)}
+.exhead{display:flex;align-items:flex-start;gap:10px;margin:4px 0 2px}
+.exname{font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.serie{display:flex;gap:4px;flex:none;padding-top:3px;flex-wrap:wrap;justify-content:flex-end;max-width:45%}
+.serie span{border:1px solid var(--bd);border-radius:7px;padding:2px 7px;font-size:12px;font-weight:700;color:var(--mu)}
+.serie span.d{border-color:rgba(181,247,35,.5);color:var(--lime)}.serie span.c{border-color:var(--cyan);color:var(--tx);background:rgba(1,233,247,.1)}
+.sub{color:var(--mu);font-size:13.5px}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;background:rgba(181,247,35,.14);color:var(--lime);margin:5px 6px 0 0}
 .badge.cy{background:rgba(1,233,247,.12);color:var(--cyan)}.badge.am{background:rgba(255,179,71,.14);color:var(--amb)}
-.stepper{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.stepper button{width:64px;height:64px;border-radius:16px;border:1px solid var(--bd);background:var(--card2);color:var(--tx);font-size:30px;font-weight:300}
-.stepper button:active{background:var(--bd)}
-.stepper input{flex:1;min-width:0;background:none;border:0;color:var(--tx);text-align:center;font-size:44px;font-weight:800;font-variant-numeric:tabular-nums;padding:0}
-.lbl{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;font-weight:700;text-align:center;margin-bottom:4px}
-.setdots{display:flex;gap:6px;justify-content:center;margin:10px 0 0;flex-wrap:wrap}
-.setdots span{min-width:52px;padding:5px 8px;border-radius:9px;border:1px solid var(--bd);font-size:13px;text-align:center;color:var(--mu)}
-.setdots span.d{border-color:rgba(181,247,35,.4);color:var(--lime)}.setdots span.c{border-color:var(--cyan);color:var(--tx)}
-.btn{border:0;border-radius:14px;padding:16px;font:inherit;font-size:17px;font-weight:800;background:var(--grad);color:#0d1017;width:100%}
+.kgbox{display:flex;align-items:baseline;justify-content:center;gap:6px;background:var(--card);border:1.5px solid var(--cyan);border-radius:14px;padding:6px 10px;margin-top:10px}
+.kgbox input{width:60%;background:none;border:0;color:var(--tx);text-align:center;font-size:40px!important;font-weight:800;font-variant-numeric:tabular-nums;padding:0;outline:none}
+.kgbox span{color:var(--mu);font-size:15px;font-weight:700}
+.kglbl{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;font-weight:700;text-align:center;margin-top:8px}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.chips button{border:1px solid var(--bd);background:var(--card2);color:var(--tx);border-radius:11px;padding:11px 0;font:inherit;font-size:16px;font-weight:700}
+.chips button.on{background:var(--grad);color:#0d1017;border-color:transparent}
+.btn{border:0;border-radius:14px;padding:15px;font:inherit;font-size:18px;font-weight:800;background:var(--grad);color:#0d1017;width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
 .btn:active{opacity:.85}
+.btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4}
 .btn.sec{background:var(--card2);color:var(--tx);border:1px solid var(--bd);font-weight:700;font-size:15px;padding:13px}
 .btn.dng{background:none;color:var(--red);border:1px solid var(--bd);font-size:15px;padding:12px}
-.acts{display:flex;justify-content:center;gap:8px;margin:12px 0}
+.acts{display:flex;justify-content:center;gap:8px;margin:10px 0 6px}
 .acts button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;display:flex;gap:6px;align-items:center}
 .acts button.on{border-color:var(--cyan);color:var(--cyan)}
 .acts svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
-.feel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.feel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
 .feel button{border:1px solid var(--bd);background:var(--card2);color:var(--tx);border-radius:12px;padding:12px 0;font:inherit;font-weight:700}
 .feel button.on{background:var(--grad);color:#0d1017;border-color:transparent}
-.nextc{display:flex;align-items:center;gap:10px}
-.nav2{display:flex;gap:8px;margin-top:10px}
+.nav2{display:flex;gap:8px}
 .nav2 button{flex:1;border:1px solid var(--bd);background:none;color:var(--mu);border-radius:10px;padding:9px;font:inherit;font-size:13px}
+.last{color:var(--mu);font-size:12.5px;text-align:center;margin:8px 0}
 textarea,select,input.f{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:9px 11px;width:100%}
 textarea{min-height:70px;resize:vertical}
 ::placeholder{color:var(--mu);opacity:.6}
 label.l{display:block;font-size:12px;color:var(--mu);margin:10px 0 5px;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
 .scale{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
-.scale button{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:7px;padding:8px 0;font:inherit;font-size:13px}
+.scale button{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:7px;padding:9px 0;font:inherit;font-size:13px}
 .scale button.on{background:var(--grad);color:#0d1017;border-color:transparent;font-weight:700}
-ul.chk{margin:6px 0 0;padding-left:18px}ul.chk li{margin:6px 0}
-.timer{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 64px);background:#1f2733;color:var(--tx);border:1px solid var(--cyan);border-radius:16px;padding:10px 14px;display:none;align-items:center;gap:12px;z-index:7;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+ul.chk{margin:4px 0 0;padding-left:18px}ul.chk li{margin:6px 0}
+.timer{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 62px);background:#1f2733;color:var(--tx);border:1px solid var(--cyan);border-radius:16px;padding:8px 14px;display:none;align-items:center;gap:12px;z-index:7;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .timer.on{display:flex}
-.timer .t{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--cyan)}
+.timer .t{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--cyan);line-height:1.1}
 .timer.ready{border-color:var(--lime)}.timer.ready .t{color:var(--lime)}
-.timer button{border:0;background:rgba(255,255,255,.1);color:inherit;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700}
+.timer button{border:0;background:rgba(255,255,255,.1);color:inherit;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;display:none;align-items:flex-end}
 .sheet.on{display:flex}
-.sheet .in{background:var(--card);border-top:1px solid var(--bd);border-radius:18px 18px 0 0;width:100%;max-height:80vh;overflow:auto;padding:16px 16px calc(env(safe-area-inset-bottom) + 16px)}
+.sheet .in{background:var(--card);border-top:1px solid var(--bd);border-radius:18px 18px 0 0;width:100%;max-height:82vh;overflow:auto;padding:10px 16px calc(env(safe-area-inset-bottom) + 16px)}
+.sheet .grip{width:38px;height:4px;border-radius:2px;background:var(--bd);margin:0 auto 10px}
 .sheet h3{margin:0 0 8px}
-.li{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--bd)}
+.sheet .hint{font-size:12px;color:var(--mu);text-align:center;margin-top:10px}
+.li{display:flex;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid var(--bd)}
 .li .ic{width:22px;height:22px;border-radius:50%;border:2px solid var(--bd);flex:none}
 .li .ic.d{background:var(--lime);border-color:var(--lime)}.li .ic.c{border-color:var(--cyan)}
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:11px;color:var(--mu)}
-.week b{display:block;margin:3px auto 0;width:26px;height:26px;line-height:26px;border-radius:8px;background:var(--card2);color:var(--mu);font-size:12px}
+.week b{display:block;margin:3px auto 0;width:28px;height:28px;line-height:28px;border-radius:8px;background:var(--card2);color:var(--mu);font-size:12px}
 .week b.on{background:var(--grad);color:#0d1017}.week b.td{outline:1px solid var(--cyan)}
 .hrow{display:flex;justify-content:space-between;gap:8px}
 .hist table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
 .hist td{padding:5px 0;border-top:1px solid var(--bd);vertical-align:top}
 .hist td:last-child{text-align:right;color:var(--mu)}
 details summary{list-style:none;cursor:pointer}details summary::-webkit-details-marker{display:none}
-.kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+details.sec{background:var(--card);border:1px solid var(--bd);border-radius:14px;margin:0 0 10px}
+details.sec>summary{padding:13px 14px;font-weight:700;display:flex;align-items:center;gap:10px}
+details.sec>summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--mu);border-bottom:2px solid var(--mu);transform:rotate(45deg);transition:transform .2s}
+details.sec[open]>summary::after{transform:rotate(-135deg)}
+details.sec>.bd{padding:0 14px 12px}
+details.sec svg.ic{width:20px;height:20px;stroke:var(--grn);fill:none;stroke-width:2;flex:none}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl td{padding:7px 0;border-top:1px solid var(--bd);vertical-align:top}
+.tbl td:first-child{font-weight:700;padding-right:10px;white-space:nowrap}
+.seg2{display:flex;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:3px;gap:3px;margin-bottom:10px}
+.seg2 button{flex:1;border:0;border-radius:8px;padding:8px 0;font:inherit;font-weight:700;font-size:14px;background:none;color:var(--mu)}
+.seg2 button.on{background:var(--grad);color:#0d1017}
+.kpi{display:grid;gap:8px;margin-bottom:10px}
 .kpi div{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px}
-.kpi b{display:block;font-size:22px;margin-top:2px}
+.kpi b{display:block;font-size:20px;margin-top:2px;white-space:nowrap}
+.kpi.k3 b{font-size:15px}
 .up{color:var(--lime)}.dn{color:var(--amb)}
 .chart svg{width:100%;height:auto;display:block}
+.fig{background:#11151b;border-radius:12px;margin:8px 0 4px}
+.fig svg{width:100%;height:auto;display:block}
+.exrow{padding:9px 0;border-top:1px solid var(--bd)}
+.exrow b{font-size:14px}.exrow .muted{font-size:12.5px}
+.tag{display:inline-block;font-size:11px;font-weight:700;color:var(--amb);margin-left:4px}
+.meal .opts{display:flex;gap:4px;margin:6px 0}
+.meal .opts button{border:1px solid var(--bd);background:var(--card2);color:var(--mu);border-radius:8px;padding:5px 10px;font:inherit;font-size:12.5px;font-weight:700}
+.meal .opts button.on{border-color:var(--cyan);color:var(--cyan)}
 .toast{position:fixed;top:calc(env(safe-area-inset-top) + 12px);left:50%;transform:translateX(-50%);background:var(--grad);color:#0d1017;padding:9px 16px;border-radius:10px;font-weight:700;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 .lnk{border:0;background:none;color:var(--grn);font:inherit;font-size:13px;font-weight:600;padding:4px 0}
+.warn{border-left:3px solid var(--red);border-radius:0;padding-left:10px}
 @media (min-width:600px){
  html{background:#07090d}
  body{max-width:430px;margin:0 auto;min-height:100vh;border-left:1px solid var(--bd);border-right:1px solid var(--bd);position:relative}
  nav{width:430px;left:50%;right:auto;transform:translateX(-50%);border-left:1px solid var(--bd);border-right:1px solid var(--bd)}
  .timer{width:406px;left:50%;right:auto;transform:translateX(-50%)}
  .sheet .in{max-width:430px;margin:0 auto}
- .toast{max-width:400px}
 }
 </style>
 </head>
 <body>
 <div id="splash"><img src="splash.png" alt="FitLab"><div class="bar"><i></i></div><div class="skip">tocca per entrare</div></div>
-<header><img src="logo.png" alt=""><div><div class="brand">Fit<b>Lab</b></div><h1 id="hTitle"></h1><div class="eb" id="hEb"></div></div></header>
+<header><img class="lg" src="logo.png" alt=""><div class="tx"><div class="brand">Fit<b>Lab</b></div><h1 id="hTitle"></h1><div class="eb" id="hEb"></div></div></header>
 <main id="main"></main>
 <div class="timer" id="timer"><div><div class="muted" id="tLbl">Pausa</div><div class="t" id="tVal">0:00</div></div><span class="sp"></span><button id="tStop">Stop</button></div>
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div class="toast" id="toast"></div>
 <nav id="nav">
  <button data-v="train"><svg viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Allena</button>
- <button data-v="hist"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Storico</button>
- <button data-v="prog"><svg viewBox="0 0 24 24"><path d="M4 19l5-6 4 3 7-9"/></svg>Progressi</button>
- <button data-v="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Impostazioni</button>
+ <button data-v="food"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0zM12 11c0-4 2-6 5-7M9 7c1 1 1 3 0 4"/></svg>Cibo</button>
+ <button data-v="guide"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg>Guida</button>
+ <button data-v="diary"><svg viewBox="0 0 24 24"><path d="M4 19l5-6 4 3 7-9M4 4v15h16"/></svg>Diario</button>
+ <button data-v="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Opzioni</button>
 </nav>
 <script>
-const VERSION = "1.3 · 20/12/2026";
+const VERSION = "1.4 · 20/12/2026";
 const DATA = {"phases": [{"mesi": "Mesi 1–2", "titolo": "Ripartenza e adattamento", "lead": "Tecnica, fiducia e recupero. Carichi facili: 3–4 ripetizioni ancora possibili a fine serie.", "avv": "1–2 serie leggere (×10) del primo esercizio di ogni seduta.", "rot": "Mese 2 — se recuperi bene, 3 serie per i primi due esercizi di ogni seduta (margine 3). Ruota solo le righe con *.", "sedute": {"A": [{"n": "Chest press", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Panca piana con manubri", "cue": "Impugnature a metà petto; piedi stabili, discesa controllata."}, {"n": "Rematore alla macchina", "s": "2 × 10–12", "p": "90″", "r": true, "alt": "Rematore ai cavi", "cue": "Tira verso il busto; non alzare le spalle né dondolare."}, {"n": "Shoulder press macchina", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Shoulder press manubri seduto", "cue": "Spingi verso l’alto; non inarcare la schiena."}, {"n": "Alzate laterali con manubri", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Alzate laterali ai cavi", "cue": "Braccia morbide; fino a un’altezza confortevole."}, {"n": "Push-down ai cavi", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Push-down con corda", "cue": "Gomiti vicini al busto; estendi gli avambracci."}, {"n": "Dead bug", "s": "2 × 8/lato", "p": "45″", "r": false, "alt": "Bird dog", "cue": "Braccio e gamba opposti; schiena stabile."}], "B": [{"n": "Leg press", "s": "2 × 10–12", "p": "120″", "r": false, "alt": "Leg press orizzontale", "cue": "Bacino appoggiato; ginocchia seguono i piedi, senza bloccarle."}, {"n": "Stacco rumeno con manubri", "s": "2 × 10", "p": "90″", "r": false, "alt": "Stacco rumeno al cavo", "cue": "Anche indietro; schiena neutra, pesi vicini alle gambe."}, {"n": "Lat machine avanti", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Lat machine presa neutra", "cue": "Tira verso il petto, mai dietro la nuca; niente slanci."}, {"n": "Leg curl seduto", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Leg curl sdraiato", "cue": "Piega le ginocchia con controllo; bacino fermo."}, {"n": "Calf raise in piedi", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Calf raise alla pressa", "cue": "Sali sulle punte, scendi lentamente, senza rimbalzi."}, {"n": "Plank", "s": "2 × 20–30″", "p": "45″", "r": false, "alt": "Plank sulle ginocchia", "cue": "Allinea busto e bacino; respira, fermati se cedi."}], "C": [{"n": "Panca inclinata con manubri", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Chest press inclinata", "cue": "Inclinazione moderata; bacino sulla panca."}, {"n": "Rematore manubrio con appoggio", "s": "2 × 10/lato", "p": "90″", "r": true, "alt": "Rematore macchina a un braccio", "cue": "Appoggia mano o petto; evita rotazioni del busto."}, {"n": "Hip thrust macchina", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Ponte glutei a terra", "cue": "Spingi con i talloni; in alto non inarcare la zona lombare."}, {"n": "Leg press", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Leg press orizzontale", "cue": "Bacino appoggiato; ginocchia seguono i piedi."}, {"n": "Reverse fly macchina", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Aperture posteriori ai cavi", "cue": "Apri con controllo; non sollevare le spalle."}, {"n": "Curl manubri", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Curl bilanciere EZ", "cue": "Piega i gomiti senza oscillare né piegare i polsi."}, {"n": "Pallof press al cavo", "s": "2 × 10/lato", "p": "45″", "r": false, "alt": "Pallof press con elastico", "cue": "Spingi le mani avanti senza ruotare il busto."}]}}, {"mesi": "Mesi 3–4", "titolo": "Crescita muscolare I", "lead": "Più volume per la parte superiore. Margine: 2–3 ripetizioni.", "avv": "2 serie sul primo esercizio di ogni gruppo: ~50% × 10, ~70% × 6.", "rot": "Mese 4 — ruota le righe con * solo se la tecnica è stabile; riparti con un peso facile sulla nuova variante.", "sedute": {"A": [{"n": "Panca piana con manubri", "s": "3 × 8–10", "p": "120″", "r": false, "alt": "Chest press convergente", "cue": "Polsi sopra i gomiti; piedi a terra, non forzare la discesa."}, {"n": "Rematore ai cavi (pulley)", "s": "3 × 8–12", "p": "120″", "r": false, "alt": "Rematore alla macchina", "cue": "Maniglia verso la pancia; ritorno lento."}, {"n": "Shoulder press manubri seduto", "s": "3 × 8–12", "p": "90″", "r": false, "alt": "Shoulder press macchina", "cue": "Polsi stabili, schiena non inarcata."}, {"n": "Alzate laterali ai cavi", "s": "3 × 12–15", "p": "60″", "r": true, "alt": "Alzate laterali alla macchina", "cue": "Niente slancio; collo rilassato."}, {"n": "Push-down con corda", "s": "2 × 10–15", "p": "60″", "r": false, "alt": "Push-down con barra", "cue": "Gomiti fermi; non spingere con il busto."}, {"n": "Crunch al cavo", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Crunch a terra", "cue": "Espira, costole verso il bacino; collo neutro."}], "B": [{"n": "Leg press", "s": "3 × 8–12", "p": "120″", "r": false, "alt": "Leg press orizzontale", "cue": "Bacino appoggiato; ginocchia seguono i piedi."}, {"n": "Stacco rumeno con manubri", "s": "3 × 8–10", "p": "120″", "r": false, "alt": "Stacco rumeno al cavo", "cue": "Anche indietro; schiena neutra, pesi vicini alle gambe."}, {"n": "Lat machine avanti", "s": "3 × 8–12", "p": "90″", "r": false, "alt": "Lat machine presa neutra", "cue": "Tira verso il petto; niente slanci."}, {"n": "Leg curl seduto", "s": "2 × 10–15", "p": "60″", "r": true, "alt": "Leg curl sdraiato", "cue": "Piega con controllo; bacino fermo."}, {"n": "Calf raise in piedi", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Calf raise alla pressa", "cue": "Sali sulle punte, scendi lentamente."}, {"n": "Plank laterale", "s": "2 × 20–30″/lato", "p": "45″", "r": false, "alt": "Plank laterale sulle ginocchia", "cue": "Gomito sotto la spalla, bacino in linea."}], "C": [{"n": "Panca inclinata con manubri", "s": "3 × 8–12", "p": "120″", "r": false, "alt": "Chest press inclinata", "cue": "Inclinazione moderata; bacino sulla panca."}, {"n": "Rematore con petto appoggiato", "s": "3 × 8–12", "p": "90″", "r": false, "alt": "Rematore macchina supportata", "cue": "Petto appoggiato; gomiti indietro senza slanci."}, {"n": "Squat con manubrio al petto", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Leg press leggera", "cue": "Scendi tra le anche; ginocchia in linea con i piedi."}, {"n": "Hip thrust macchina", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Ponte glutei a terra", "cue": "Spingi con i talloni; non inarcare in alto."}, {"n": "Pullover ai cavi", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Pullover alla macchina", "cue": "Braccia verso i fianchi; busto fermo, gomiti morbidi."}, {"n": "Curl bilanciere EZ", "s": "3 × 10–12", "p": "60″", "r": true, "alt": "Curl alternato con manubri", "cue": "Gomiti vicino al corpo; niente slancio."}, {"n": "Face pull ai cavi", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Reverse fly macchina", "cue": "Corda verso il viso; spalle comode."}]}}, {"mesi": "Mesi 5–6", "titolo": "Forza e massa I", "lead": "Esercizi principali più impegnativi, senza massimali. Margine: 2 ripetizioni.", "avv": "Sui principali (prime 2 righe di A e B): ~40% × 10, ~60% × 6, ~80% × 3.", "rot": "Mese 6 — panca, rematore e pressa restano riferimenti fissi; ruota solo gli accessori con *.", "sedute": {"A": [{"n": "Panca piana con manubri", "s": "3 × 5–7", "p": "150″", "r": false, "alt": "Chest press convergente", "cue": "Polsi sopra i gomiti; piedi a terra."}, {"n": "Rematore con petto appoggiato", "s": "4 × 6–10", "p": "120″", "r": false, "alt": "Rematore macchina supportata", "cue": "Petto appoggiato; gomiti indietro senza slanci."}, {"n": "Shoulder press macchina", "s": "3 × 8–10", "p": "90″", "r": false, "alt": "Shoulder press manubri seduto", "cue": "Spingi verso l’alto; non inarcare la schiena."}, {"n": "Alzate laterali con manubri", "s": "3 × 12–15", "p": "60″", "r": true, "alt": "Alzate laterali ai cavi", "cue": "Braccia morbide; altezza confortevole."}, {"n": "Push-down ai cavi", "s": "3 × 10–12", "p": "60″", "r": false, "alt": "Push-down con corda", "cue": "Gomiti vicini al busto."}, {"n": "Pallof press al cavo", "s": "2 × 12/lato", "p": "45″", "r": false, "alt": "Pallof press con elastico", "cue": "Mani avanti senza ruotare il busto."}], "B": [{"n": "Leg press", "s": "3 × 6–10", "p": "150″", "r": false, "alt": "Leg press orizzontale", "cue": "Bacino appoggiato; ginocchia seguono i piedi."}, {"n": "Stacco rumeno con manubri", "s": "3 × 6–8", "p": "150″", "r": false, "alt": "Stacco rumeno al cavo", "cue": "Anche indietro; schiena neutra."}, {"n": "Lat machine avanti", "s": "3 × 8–10", "p": "90″", "r": false, "alt": "Lat machine presa neutra", "cue": "Tira verso il petto; niente slanci."}, {"n": "Leg curl seduto", "s": "2 × 10–12", "p": "60″", "r": false, "alt": "Leg curl sdraiato", "cue": "Piega con controllo; bacino fermo."}, {"n": "Calf raise in piedi", "s": "2 × 12–15", "p": "60″", "r": true, "alt": "Calf raise alla pressa", "cue": "Sali sulle punte, scendi lentamente."}, {"n": "Dead bug", "s": "2 × 10/lato", "p": "45″", "r": false, "alt": "Bird dog", "cue": "Braccio e gamba opposti; schiena stabile."}], "C": [{"n": "Panca inclinata con manubri", "s": "3 × 6–10", "p": "120″", "r": false, "alt": "Chest press inclinata", "cue": "Inclinazione moderata; bacino sulla panca."}, {"n": "Rematore ai cavi (pulley)", "s": "3 × 8–10", "p": "120″", "r": false, "alt": "Rematore alla macchina", "cue": "Maniglia verso la pancia; ritorno lento."}, {"n": "Chest press", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Panca piana con manubri", "cue": "Impugnature a metà petto; discesa controllata."}, {"n": "Lat machine presa neutra", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Lat machine presa media", "cue": "Gomiti verso i fianchi; non oscillare."}, {"n": "Squat con manubrio al petto", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Leg press leggera", "cue": "Scendi tra le anche; ginocchia in linea."}, {"n": "Hip thrust macchina", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Ponte glutei a terra", "cue": "Spingi con i talloni; non inarcare in alto."}, {"n": "Curl bilanciere EZ", "s": "2 × 8–12", "p": "60″", "r": true, "alt": "Curl alternato con manubri", "cue": "Gomiti vicino al corpo; niente slancio."}]}}, {"mesi": "Mesi 7–8", "titolo": "Crescita muscolare II", "lead": "Nuove macchine e angolazioni, stesso controllo. Margine: 2–3 ripetizioni.", "avv": "2 serie sul primo esercizio di ogni gruppo: ~50% × 10, ~70% × 6. Macchina nuova: 1 serie di prova per regolarla.", "rot": "Mese 8 — cambia gli accessori con *. Una sola novità per seduta se la macchina è poco familiare.", "sedute": {"A": [{"n": "Chest press", "s": "3 × 8–12", "p": "120″", "r": false, "alt": "Panca piana con manubri", "cue": "Impugnature a metà petto; discesa controllata."}, {"n": "Rematore con petto appoggiato", "s": "3 × 8–12", "p": "120″", "r": false, "alt": "Rematore macchina supportata", "cue": "Petto appoggiato; gomiti indietro senza slanci."}, {"n": "Shoulder press manubri seduto", "s": "3 × 8–10", "p": "90″", "r": false, "alt": "Shoulder press macchina", "cue": "Polsi stabili, schiena non inarcata."}, {"n": "Alzate laterali alla macchina", "s": "3 × 12–20", "p": "60″", "r": true, "alt": "Alzate laterali con manubri", "cue": "Discesa controllata; traiettoria confortevole."}, {"n": "Tricipiti sopra testa ai cavi", "s": "2 × 10–15", "p": "60″", "r": false, "alt": "Push-down ai cavi", "cue": "Gomiti stabili, spalle comode."}, {"n": "Crunch al cavo", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Crunch a terra", "cue": "Espira, costole verso il bacino; collo neutro."}], "B": [{"n": "Hack squat macchina", "s": "3 × 8–10", "p": "120″", "r": false, "alt": "Leg press", "cue": "Schiena appoggiata, piedi stabili; profondità confortevole."}, {"n": "Stacco rumeno con manubri", "s": "3 × 8–10", "p": "120″", "r": false, "alt": "Stacco rumeno al cavo", "cue": "Anche indietro; schiena neutra."}, {"n": "Lat machine presa neutra", "s": "3 × 8–12", "p": "90″", "r": false, "alt": "Lat machine presa media", "cue": "Gomiti verso i fianchi; non oscillare."}, {"n": "Leg curl sdraiato", "s": "2 × 10–15", "p": "60″", "r": true, "alt": "Leg curl seduto", "cue": "Bacino fermo; ritorno lento."}, {"n": "Calf raise seduto", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Calf raise in piedi", "cue": "Breve pausa in alto."}, {"n": "Plank", "s": "2 × 30–40″", "p": "45″", "r": false, "alt": "Plank sulle ginocchia", "cue": "Allinea busto e bacino; respira."}], "C": [{"n": "Chest press inclinata", "s": "3 × 8–12", "p": "120″", "r": false, "alt": "Panca inclinata con manubri", "cue": "Regola la seduta; busto stabile."}, {"n": "Rematore ai cavi (pulley)", "s": "3 × 8–12", "p": "120″", "r": false, "alt": "Rematore alla macchina", "cue": "Maniglia verso la pancia; ritorno lento."}, {"n": "Squat con manubrio al petto", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Leg press leggera", "cue": "Scendi tra le anche; ginocchia in linea."}, {"n": "Hip thrust macchina", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Ponte glutei a terra", "cue": "Spingi con i talloni; non inarcare in alto."}, {"n": "Croci ai cavi", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Pec deck (macchina croci)", "cue": "Gomiti leggermente piegati; spalle non forzate."}, {"n": "Curl su panca inclinata", "s": "3 × 10–12", "p": "60″", "r": true, "alt": "Curl manubri in piedi", "cue": "Carico leggero; non forzare la spalla."}, {"n": "Reverse fly macchina", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Aperture posteriori ai cavi", "cue": "Apri con controllo; spalle basse."}]}}, {"mesi": "Mesi 9–10", "titolo": "Forza e massa II", "lead": "Ritrovi i movimenti dei mesi 5–6: confronta i carichi, non cercare record. Margine: 2 ripetizioni.", "avv": "Sui principali (prime 2 righe di A e B): ~40% × 10, ~60% × 6, ~80% × 3.", "rot": "Mese 10 — conserva i riferimenti di forza; scambia solo gli accessori con *. Se il corso è intenso, riduci gli accessori.", "sedute": {"A": [{"n": "Panca piana con manubri", "s": "3 × 5–7", "p": "150″", "r": false, "alt": "Chest press convergente", "cue": "Polsi sopra i gomiti; piedi a terra."}, {"n": "Rematore con petto appoggiato", "s": "4 × 6–10", "p": "120″", "r": false, "alt": "Rematore macchina supportata", "cue": "Petto appoggiato; gomiti indietro senza slanci."}, {"n": "Shoulder press manubri seduto", "s": "3 × 6–10", "p": "120″", "r": false, "alt": "Shoulder press macchina", "cue": "Polsi stabili, schiena non inarcata."}, {"n": "Alzate laterali con manubri", "s": "3 × 12–15", "p": "60″", "r": true, "alt": "Alzate laterali ai cavi", "cue": "Braccia morbide; altezza confortevole."}, {"n": "Push-down ai cavi", "s": "2 × 10–12", "p": "60″", "r": false, "alt": "Push-down con corda", "cue": "Gomiti vicini al busto."}, {"n": "Pallof press al cavo", "s": "2 × 12/lato", "p": "45″", "r": false, "alt": "Pallof press con elastico", "cue": "Mani avanti senza ruotare il busto."}], "B": [{"n": "Leg press", "s": "3 × 6–10", "p": "150″", "r": false, "alt": "Leg press orizzontale", "cue": "Bacino appoggiato; ginocchia seguono i piedi."}, {"n": "Stacco rumeno con manubri", "s": "3 × 6–8", "p": "150″", "r": false, "alt": "Stacco rumeno al cavo", "cue": "Anche indietro; schiena neutra."}, {"n": "Trazioni assistite", "s": "3 × 8–10", "p": "90″", "r": false, "alt": "Lat machine presa neutra", "cue": "Assistenza sufficiente; sali senza slanci, scendi piano."}, {"n": "Leg curl seduto", "s": "2 × 10–12", "p": "60″", "r": true, "alt": "Leg curl sdraiato", "cue": "Piega con controllo; bacino fermo."}, {"n": "Calf raise in piedi", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Calf raise alla pressa", "cue": "Sali sulle punte, scendi lentamente."}, {"n": "Plank laterale", "s": "2 × 30″/lato", "p": "45″", "r": false, "alt": "Plank laterale sulle ginocchia", "cue": "Gomito sotto la spalla, bacino in linea."}], "C": [{"n": "Panca inclinata con manubri", "s": "3 × 8–10", "p": "120″", "r": false, "alt": "Chest press inclinata", "cue": "Inclinazione moderata; bacino sulla panca."}, {"n": "Rematore ai cavi (pulley)", "s": "3 × 8–10", "p": "120″", "r": false, "alt": "Rematore alla macchina", "cue": "Maniglia verso la pancia; ritorno lento."}, {"n": "Chest press", "s": "2 × 8–12", "p": "90″", "r": false, "alt": "Panca piana con manubri", "cue": "Impugnature a metà petto; discesa controllata."}, {"n": "Lat machine presa neutra", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Lat machine presa media", "cue": "Gomiti verso i fianchi; non oscillare."}, {"n": "Squat con manubrio al petto", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Leg press leggera", "cue": "Scendi tra le anche; ginocchia in linea."}, {"n": "Hip thrust macchina", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Ponte glutei a terra", "cue": "Spingi con i talloni; non inarcare in alto."}, {"n": "Curl bilanciere EZ", "s": "2 × 8–12", "p": "60″", "r": true, "alt": "Curl alternato con manubri", "cue": "Gomiti vicino al corpo; niente slancio."}]}}, {"mesi": "Mesi 11–12", "titolo": "Consolidamento", "lead": "Conserva i risultati con varianti sicure e confortevoli. Margine: 2–3 ripetizioni.", "avv": "2 serie sul primo esercizio di ogni gruppo: ~50% × 10, ~70% × 6.", "rot": "Mese 12 — ruota le righe con * se vuoi varietà. Ultima settimana: confronta tecnica, carichi, mobilità e recupero, senza massimali.", "sedute": {"A": [{"n": "Panca piana con manubri", "s": "3 × 6–8", "p": "120″", "r": false, "alt": "Chest press convergente", "cue": "Polsi sopra i gomiti; piedi a terra."}, {"n": "Rematore con petto appoggiato", "s": "3 × 8–12", "p": "120″", "r": false, "alt": "Rematore macchina supportata", "cue": "Petto appoggiato; gomiti indietro senza slanci."}, {"n": "Shoulder press macchina", "s": "2 × 8–10", "p": "90″", "r": false, "alt": "Shoulder press manubri seduto", "cue": "Spingi verso l’alto; non inarcare la schiena."}, {"n": "Alzate laterali con manubri", "s": "3 × 12–15", "p": "60″", "r": true, "alt": "Alzate laterali ai cavi", "cue": "Braccia morbide; altezza confortevole."}, {"n": "Push-down ai cavi", "s": "2 × 10–12", "p": "60″", "r": false, "alt": "Push-down con corda", "cue": "Gomiti vicini al busto."}, {"n": "Dead bug", "s": "2 × 10/lato", "p": "45″", "r": false, "alt": "Bird dog", "cue": "Braccio e gamba opposti; schiena stabile."}], "B": [{"n": "Leg press", "s": "3 × 8–10", "p": "120″", "r": false, "alt": "Leg press orizzontale", "cue": "Bacino appoggiato; ginocchia seguono i piedi."}, {"n": "Stacco rumeno con manubri", "s": "2 × 8–10", "p": "120″", "r": false, "alt": "Stacco rumeno al cavo", "cue": "Anche indietro; schiena neutra."}, {"n": "Lat machine avanti", "s": "3 × 8–12", "p": "90″", "r": false, "alt": "Lat machine presa neutra", "cue": "Tira verso il petto; niente slanci."}, {"n": "Leg curl seduto", "s": "2 × 10–12", "p": "60″", "r": true, "alt": "Leg curl sdraiato", "cue": "Piega con controllo; bacino fermo."}, {"n": "Calf raise in piedi", "s": "2 × 12–15", "p": "60″", "r": false, "alt": "Calf raise alla pressa", "cue": "Sali sulle punte, scendi lentamente."}, {"n": "Plank", "s": "2 × 30–45″", "p": "45″", "r": false, "alt": "Plank sulle ginocchia", "cue": "Allinea busto e bacino; respira."}], "C": [{"n": "Panca inclinata con manubri", "s": "3 × 8–10", "p": "120″", "r": false, "alt": "Chest press inclinata", "cue": "Inclinazione moderata; bacino sulla panca."}, {"n": "Rematore ai cavi (pulley)", "s": "3 × 8–12", "p": "120″", "r": false, "alt": "Rematore alla macchina", "cue": "Maniglia verso la pancia; ritorno lento."}, {"n": "Chest press", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Panca piana con manubri", "cue": "Impugnature a metà petto; discesa controllata."}, {"n": "Squat con manubrio al petto", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Leg press leggera", "cue": "Scendi tra le anche; ginocchia in linea."}, {"n": "Hip thrust macchina", "s": "2 × 10–12", "p": "90″", "r": false, "alt": "Ponte glutei a terra", "cue": "Spingi con i talloni; non inarcare in alto."}, {"n": "Reverse fly macchina", "s": "2 × 12–15", "p": "60″", "r": true, "alt": "Aperture posteriori ai cavi", "cue": "Apri con controllo; spalle basse."}, {"n": "Curl manubri", "s": "2 × 10–12", "p": "60″", "r": false, "alt": "Curl bilanciere EZ", "cue": "Gomiti fermi; niente oscillazioni."}]}}], "sedute": {"A": "Petto, schiena, spalle e core", "B": "Gambe, dorsali e core", "C": "Parte superiore e richiamo gambe"}};
+const GUIDE = {"figs": {"dead_bug": "<svg viewBox=\"0 2 200 126\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"8.0\" y1=\"115.0\" x2=\"192.0\" y2=\"115.0\" stroke=\"#262d38\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"172.0\" y1=\"98.0\" x2=\"171.2\" y2=\"89.0\" stroke=\"#2e6b5d\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"146.3\" y1=\"94.2\" x2=\"172.0\" y2=\"98.0\" stroke=\"#2e6b5d\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"122.0\" y1=\"106.0\" x2=\"146.3\" y2=\"94.2\" stroke=\"#2e6b5d\" stroke-width=\"7.5\" stroke-linecap=\"round\"/><line x1=\"86.4\" y1=\"85.0\" x2=\"86.0\" y2=\"66.0\" stroke=\"#2e6b5d\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"106.0\" x2=\"86.4\" y2=\"85.0\" stroke=\"#2e6b5d\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><circle cx=\"86.0\" cy=\"66.0\" r=\"3\" fill=\"#2e6b5d\"/><line x1=\"122.0\" y1=\"106.0\" x2=\"86.0\" y2=\"106.0\" stroke=\"#58eba5\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"73.5\" cy=\"106.0\" r=\"7.5\" fill=\"#58eba5\"/><line x1=\"148.0\" y1=\"80.0\" x2=\"148.0\" y2=\"71.0\" stroke=\"#58eba5\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"122.0\" y1=\"79.0\" x2=\"148.0\" y2=\"80.0\" stroke=\"#58eba5\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"122.0\" y1=\"106.0\" x2=\"122.0\" y2=\"79.0\" stroke=\"#58eba5\" stroke-width=\"7.5\" stroke-linecap=\"round\"/><line x1=\"66.6\" y1=\"98.0\" x2=\"48.0\" y2=\"102.0\" stroke=\"#58eba5\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"106.0\" x2=\"66.6\" y2=\"98.0\" stroke=\"#58eba5\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><circle cx=\"48.0\" cy=\"102.0\" r=\"3\" fill=\"#58eba5\"/><path d=\"M80.0,62.0 Q57.0,70.5 50.0,94.0\" fill=\"none\" stroke=\"#ffb347\" stroke-width=\"2\" stroke-dasharray=\"3 3\"/><polyline points=\"49.0,88.1 50.0,94.0 54.0,89.6\" fill=\"none\" stroke=\"#ffb347\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M150.0,74.0 Q164.8,76.0 170.0,90.0\" fill=\"none\" stroke=\"#ffb347\" stroke-width=\"2\" stroke-dasharray=\"3 3\"/><polyline points=\"165.7,85.8 170.0,90.0 170.6,84.0\" fill=\"none\" stroke=\"#ffb347\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"100\" y=\"46\" font-size=\"8.5\" fill=\"#ffb347\" font-family=\"Inter\" font-weight=\"600\" text-anchor=\"middle\">braccio e gamba opposti</text></svg>", "bird_dog": "<svg viewBox=\"0 2 200 126\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"8.0\" y1=\"123.0\" x2=\"192.0\" y2=\"123.0\" stroke=\"#262d38\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"186.0\" y1=\"88.0\" x2=\"185.7\" y2=\"97.0\" stroke=\"#2e6b5d\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"156.7\" y1=\"91.1\" x2=\"186.0\" y2=\"88.0\" stroke=\"#2e6b5d\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"130.0\" y1=\"95.0\" x2=\"156.7\" y2=\"91.1\" stroke=\"#2e6b5d\" stroke-width=\"7.5\" stroke-linecap=\"round\"/><line x1=\"95.4\" y1=\"103.0\" x2=\"95.0\" y2=\"122.0\" stroke=\"#2e6b5d\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"95.0\" y1=\"82.0\" x2=\"95.4\" y2=\"103.0\" stroke=\"#2e6b5d\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><circle cx=\"95.0\" cy=\"122.0\" r=\"3\" fill=\"#2e6b5d\"/><line x1=\"130.0\" y1=\"95.0\" x2=\"95.0\" y2=\"82.0\" stroke=\"#58eba5\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"83.3\" cy=\"77.6\" r=\"7.5\" fill=\"#58eba5\"/><line x1=\"156.0\" y1=\"122.0\" x2=\"165.0\" y2=\"122.0\" stroke=\"#58eba5\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"130.0\" y1=\"122.0\" x2=\"156.0\" y2=\"122.0\" stroke=\"#58eba5\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"130.0\" y1=\"95.0\" x2=\"130.0\" y2=\"122.0\" stroke=\"#58eba5\" stroke-width=\"7.5\" stroke-linecap=\"round\"/><line x1=\"74.2\" y1=\"79.3\" x2=\"55.0\" y2=\"76.0\" stroke=\"#58eba5\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"95.0\" y1=\"82.0\" x2=\"74.2\" y2=\"79.3\" stroke=\"#58eba5\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><circle cx=\"55.0\" cy=\"76.0\" r=\"3\" fill=\"#58eba5\"/><path d=\"M96.0,112.0 Q71.0,107.0 60.0,84.0\" fill=\"none\" stroke=\"#ffb347\" stroke-width=\"2\" stroke-dasharray=\"3 3\"/><polyline points=\"64.7,87.7 60.0,84.0 60.0,90.0\" fill=\"none\" stroke=\"#ffb347\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M150.0,118.0 Q170.0,116.4 178.0,98.0\" fill=\"none\" stroke=\"#ffb347\" stroke-width=\"2\" stroke-dasharray=\"3 3\"/><polyline points=\"178.2,104.0 178.0,98.0 173.5,101.9\" fill=\"none\" stroke=\"#ffb347\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"100\" y=\"46\" font-size=\"8.5\" fill=\"#ffb347\" font-family=\"Inter\" font-weight=\"600\" text-anchor=\"middle\">braccio e gamba opposti</text></svg>", "pallof": "<svg viewBox=\"0 2 200 126\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"96.0\" y=\"6.0\" width=\"20.0\" height=\"12.0\" rx=\"2\" fill=\"#1c222c\" stroke=\"#8e99a8\" stroke-width=\"1.5\"/><circle cx=\"106\" cy=\"12\" r=\"4\" fill=\"#0d1017\" stroke=\"#8e99a8\" stroke-width=\"1.8\"/><ellipse cx=\"96\" cy=\"72\" rx=\"9\" ry=\"21\" fill=\"#58eba5\"/><circle cx=\"100\" cy=\"72\" r=\"8.5\" fill=\"#2b8a72\"/><line x1=\"97.0\" y1=\"55.0\" x2=\"124.0\" y2=\"70.0\" stroke=\"#3a4452\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"97.0\" y1=\"89.0\" x2=\"124.0\" y2=\"74.0\" stroke=\"#3a4452\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"97.0\" y1=\"55.0\" x2=\"152.0\" y2=\"70.0\" stroke=\"#58eba5\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><line x1=\"97.0\" y1=\"89.0\" x2=\"152.0\" y2=\"74.0\" stroke=\"#58eba5\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><circle cx=\"154\" cy=\"72\" r=\"4\" fill=\"#0d1017\" stroke=\"#8e99a8\" stroke-width=\"1.8\"/><line x1=\"106.0\" y1=\"12.0\" x2=\"154.0\" y2=\"70.0\" stroke=\"#6b7686\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M128.0,92.0 Q140.0,92.0 152.0,92.0\" fill=\"none\" stroke=\"#ffb347\" stroke-width=\"2\" stroke-dasharray=\"3 3\"/><polyline points=\"146.6,94.6 152.0,92.0 146.6,89.4\" fill=\"none\" stroke=\"#ffb347\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"140\" y=\"104\" font-size=\"8.5\" fill=\"#ffb347\" font-family=\"Inter\" font-weight=\"600\" text-anchor=\"middle\">mani avanti</text><path d=\"M78,52 A26,26 0 0 0 78,92\" fill=\"none\" stroke=\"#ffb347\" stroke-width=\"2\" stroke-dasharray=\"3 3\"/><line x1=\"66.0\" y1=\"66.0\" x2=\"78.0\" y2=\"78.0\" stroke=\"#ff6b6b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"78.0\" y1=\"66.0\" x2=\"66.0\" y2=\"78.0\" stroke=\"#ff6b6b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"48\" y=\"112\" font-size=\"8.5\" fill=\"#ffb347\" font-family=\"Inter\" font-weight=\"600\" text-anchor=\"middle\">busto non ruota</text><text x=\"8\" y=\"14\" font-size=\"8\" fill=\"#8e99a8\" font-family=\"Inter\">vista dall’alto</text></svg>", "face_pull": "<svg viewBox=\"0 2 200 126\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"8.0\" y1=\"124.0\" x2=\"192.0\" y2=\"124.0\" stroke=\"#262d38\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"177.0\" y=\"6.0\" width=\"10.0\" height=\"118.0\" rx=\"2\" fill=\"#1c222c\" stroke=\"#8e99a8\" stroke-width=\"1.5\"/><circle cx=\"177\" cy=\"24\" r=\"4\" fill=\"#0d1017\" stroke=\"#8e99a8\" stroke-width=\"1.8\"/><line x1=\"95.0\" y1=\"72.0\" x2=\"94.0\" y2=\"36.0\" stroke=\"#3a4452\" stroke-width=\"12\" stroke-linecap=\"round\" opacity=\"0.95\"/><circle cx=\"93.7\" cy=\"23.5\" r=\"7.5\" fill=\"#3a4452\" opacity=\"0.95\"/><line x1=\"106.0\" y1=\"124.0\" x2=\"115.0\" y2=\"124.0\" stroke=\"#3a4452\" stroke-width=\"4.5\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"101.1\" y1=\"98.3\" x2=\"106.0\" y2=\"124.0\" stroke=\"#3a4452\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"95.0\" y1=\"72.0\" x2=\"101.1\" y2=\"98.3\" stroke=\"#3a4452\" stroke-width=\"7.5\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"114.7\" y1=\"32.3\" x2=\"134.0\" y2=\"28.0\" stroke=\"#3a4452\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"94.0\" y1=\"36.0\" x2=\"114.7\" y2=\"32.3\" stroke=\"#3a4452\" stroke-width=\"6.5\" stroke-linecap=\"round\" opacity=\"0.95\"/><circle cx=\"134.0\" cy=\"28.0\" r=\"3\" fill=\"#3a4452\" opacity=\"0.95\"/><line x1=\"84.0\" y1=\"124.0\" x2=\"93.0\" y2=\"124.0\" stroke=\"#2e6b5d\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"89.9\" y1=\"98.5\" x2=\"84.0\" y2=\"124.0\" stroke=\"#2e6b5d\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"95.0\" y1=\"72.0\" x2=\"89.9\" y2=\"98.5\" stroke=\"#2e6b5d\" stroke-width=\"7.5\" stroke-linecap=\"round\"/><line x1=\"95.0\" y1=\"72.0\" x2=\"94.0\" y2=\"36.0\" stroke=\"#58eba5\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"93.7\" cy=\"23.5\" r=\"7.5\" fill=\"#58eba5\"/><line x1=\"106.0\" y1=\"124.0\" x2=\"115.0\" y2=\"124.0\" stroke=\"#58eba5\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"101.1\" y1=\"98.3\" x2=\"106.0\" y2=\"124.0\" stroke=\"#58eba5\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"95.0\" y1=\"72.0\" x2=\"101.1\" y2=\"98.3\" stroke=\"#58eba5\" stroke-width=\"7.5\" stroke-linecap=\"round\"/><line x1=\"78.0\" y1=\"26.0\" x2=\"106.0\" y2=\"18.0\" stroke=\"#58eba5\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"94.0\" y1=\"36.0\" x2=\"78.0\" y2=\"26.0\" stroke=\"#58eba5\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><circle cx=\"106\" cy=\"18\" r=\"3\" fill=\"#58eba5\"/><line x1=\"106.0\" y1=\"18.0\" x2=\"177.0\" y2=\"24.0\" stroke=\"#6b7686\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M146.0,14.0 Q130.6,7.2 114.0,10.0\" fill=\"none\" stroke=\"#ffb347\" stroke-width=\"2\" stroke-dasharray=\"3 3\"/><polyline points=\"118.9,6.5 114.0,10.0 119.8,11.7\" fill=\"none\" stroke=\"#ffb347\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"60\" y=\"14\" font-size=\"8.5\" fill=\"#ffb347\" font-family=\"Inter\" font-weight=\"600\" text-anchor=\"middle\">gomiti alti</text></svg>", "hack_squat": "<svg viewBox=\"0 2 200 126\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"8.0\" y1=\"124.0\" x2=\"192.0\" y2=\"124.0\" stroke=\"#262d38\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"98.2\" y1=\"113.1\" x2=\"110.0\" y2=\"124.0\" stroke=\"#8e99a8\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"142.0\" y1=\"107.0\" x2=\"150.0\" y2=\"124.0\" stroke=\"#8e99a8\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"94.2\" y1=\"110.1\" x2=\"66.2\" y2=\"71.4\" stroke=\"#8e99a8\" stroke-width=\"11\" stroke-linecap=\"round\"/><line x1=\"94.2\" y1=\"110.1\" x2=\"66.2\" y2=\"71.4\" stroke=\"#1c222c\" stroke-width=\"9\" stroke-linecap=\"round\"/><line x1=\"70.0\" y1=\"60.0\" x2=\"79.0\" y2=\"55.0\" stroke=\"#8e99a8\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"70.0\" y1=\"60.0\" x2=\"79.0\" y2=\"55.0\" stroke=\"#1c222c\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"132.0\" y1=\"116.0\" x2=\"152.0\" y2=\"98.0\" stroke=\"#8e99a8\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"88.4\" y1=\"87.2\" x2=\"67.4\" y2=\"58.2\" stroke=\"#3a4452\" stroke-width=\"12\" stroke-linecap=\"round\" opacity=\"0.95\"/><circle cx=\"60.1\" cy=\"48.1\" r=\"7.5\" fill=\"#3a4452\" opacity=\"0.95\"/><line x1=\"140.0\" y1=\"106.0\" x2=\"146.9\" y2=\"100.2\" stroke=\"#3a4452\" stroke-width=\"4.5\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"113.9\" y1=\"96.0\" x2=\"140.0\" y2=\"106.0\" stroke=\"#3a4452\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"88.4\" y1=\"87.2\" x2=\"113.9\" y2=\"96.0\" stroke=\"#3a4452\" stroke-width=\"7.5\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"137.0\" y1=\"108.0\" x2=\"143.9\" y2=\"102.2\" stroke=\"#2e6b5d\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"121.7\" y1=\"87.0\" x2=\"137.0\" y2=\"108.0\" stroke=\"#2e6b5d\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"98.0\" y1=\"100.0\" x2=\"121.7\" y2=\"87.0\" stroke=\"#2e6b5d\" stroke-width=\"7.5\" stroke-linecap=\"round\"/><line x1=\"97.9\" y1=\"68.5\" x2=\"80.0\" y2=\"62.0\" stroke=\"#2e6b5d\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"77.0\" y1=\"71.0\" x2=\"97.9\" y2=\"68.5\" stroke=\"#2e6b5d\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><circle cx=\"80.0\" cy=\"62.0\" r=\"3\" fill=\"#2e6b5d\"/><line x1=\"98.0\" y1=\"100.0\" x2=\"77.0\" y2=\"71.0\" stroke=\"#58eba5\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"69.7\" cy=\"60.9\" r=\"7.5\" fill=\"#58eba5\"/><line x1=\"140.0\" y1=\"106.0\" x2=\"146.9\" y2=\"100.2\" stroke=\"#58eba5\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"121.9\" y1=\"87.4\" x2=\"140.0\" y2=\"106.0\" stroke=\"#58eba5\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"98.0\" y1=\"100.0\" x2=\"121.9\" y2=\"87.4\" stroke=\"#58eba5\" stroke-width=\"7.5\" stroke-linecap=\"round\"/><line x1=\"98.0\" y1=\"70.3\" x2=\"82.0\" y2=\"60.0\" stroke=\"#58eba5\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"77.0\" y1=\"71.0\" x2=\"98.0\" y2=\"70.3\" stroke=\"#58eba5\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><circle cx=\"82.0\" cy=\"60.0\" r=\"3\" fill=\"#58eba5\"/><path d=\"M60.0,50.0 Q66.0,60.0 72.0,70.0\" fill=\"none\" stroke=\"#ffb347\" stroke-width=\"2\" stroke-dasharray=\"3 3\"/><polyline points=\"67.0,66.7 72.0,70.0 71.5,64.0\" fill=\"none\" stroke=\"#ffb347\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"150\" y=\"40\" font-size=\"8.5\" fill=\"#ffb347\" font-family=\"Inter\" font-weight=\"600\" text-anchor=\"middle\">piedi a metà pedana</text></svg>", "hip_thrust": "<svg viewBox=\"0 2 200 126\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"8.0\" y1=\"124.0\" x2=\"192.0\" y2=\"124.0\" stroke=\"#262d38\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"26.0\" y=\"95.0\" width=\"46.0\" height=\"8.0\" rx=\"2\" fill=\"#1c222c\" stroke=\"#8e99a8\" stroke-width=\"1.5\"/><line x1=\"32.0\" y1=\"103.0\" x2=\"32.0\" y2=\"124.0\" stroke=\"#8e99a8\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"66.0\" y1=\"103.0\" x2=\"66.0\" y2=\"124.0\" stroke=\"#8e99a8\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"100.0\" y1=\"116.0\" x2=\"70.0\" y2=\"94.0\" stroke=\"#3a4452\" stroke-width=\"12\" stroke-linecap=\"round\" opacity=\"0.95\"/><circle cx=\"59.9\" cy=\"86.6\" r=\"7.5\" fill=\"#3a4452\" opacity=\"0.95\"/><line x1=\"134.0\" y1=\"123.0\" x2=\"143.0\" y2=\"123.0\" stroke=\"#3a4452\" stroke-width=\"4.5\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"121.8\" y1=\"100.0\" x2=\"134.0\" y2=\"123.0\" stroke=\"#3a4452\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"100.0\" y1=\"116.0\" x2=\"121.8\" y2=\"100.0\" stroke=\"#3a4452\" stroke-width=\"7.5\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"130.0\" y1=\"123.0\" x2=\"139.0\" y2=\"123.0\" stroke=\"#2e6b5d\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"133.8\" y1=\"97.3\" x2=\"130.0\" y2=\"123.0\" stroke=\"#2e6b5d\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"107.0\" y1=\"94.0\" x2=\"133.8\" y2=\"97.3\" stroke=\"#2e6b5d\" stroke-width=\"7.5\" stroke-linecap=\"round\"/><line x1=\"83.9\" y1=\"78.3\" x2=\"102.0\" y2=\"84.0\" stroke=\"#2e6b5d\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"70.0\" y1=\"94.0\" x2=\"83.9\" y2=\"78.3\" stroke=\"#2e6b5d\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><circle cx=\"102.0\" cy=\"84.0\" r=\"3\" fill=\"#2e6b5d\"/><line x1=\"107.0\" y1=\"94.0\" x2=\"70.0\" y2=\"94.0\" stroke=\"#58eba5\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"57.5\" cy=\"94.0\" r=\"7.5\" fill=\"#58eba5\"/><line x1=\"134.0\" y1=\"123.0\" x2=\"143.0\" y2=\"123.0\" stroke=\"#58eba5\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"133.8\" y1=\"97.0\" x2=\"134.0\" y2=\"123.0\" stroke=\"#58eba5\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"107.0\" y1=\"94.0\" x2=\"133.8\" y2=\"97.0\" stroke=\"#58eba5\" stroke-width=\"7.5\" stroke-linecap=\"round\"/><line x1=\"85.5\" y1=\"79.8\" x2=\"104.0\" y2=\"84.0\" stroke=\"#58eba5\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"70.0\" y1=\"94.0\" x2=\"85.5\" y2=\"79.8\" stroke=\"#58eba5\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><circle cx=\"104.0\" cy=\"84.0\" r=\"3\" fill=\"#58eba5\"/><line x1=\"100.0\" y1=\"85.0\" x2=\"114.0\" y2=\"85.0\" stroke=\"#8e99a8\" stroke-width=\"9\" stroke-linecap=\"round\"/><line x1=\"100.0\" y1=\"85.0\" x2=\"114.0\" y2=\"85.0\" stroke=\"#1c222c\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"114.0\" y1=\"85.0\" x2=\"160.0\" y2=\"104.0\" stroke=\"#8e99a8\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"160.0\" y1=\"104.0\" x2=\"160.0\" y2=\"124.0\" stroke=\"#8e99a8\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M116.0,116.0 Q116.0,107.5 116.0,99.0\" fill=\"none\" stroke=\"#ffb347\" stroke-width=\"2\" stroke-dasharray=\"3 3\"/><polyline points=\"118.6,104.4 116.0,99.0 113.4,104.4\" fill=\"none\" stroke=\"#ffb347\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"46\" y=\"72\" font-size=\"8.5\" fill=\"#ffb347\" font-family=\"Inter\" font-weight=\"600\" text-anchor=\"middle\">scapole sul bordo</text></svg>", "rdl": "<svg viewBox=\"0 2 200 126\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"8.0\" y1=\"124.0\" x2=\"192.0\" y2=\"124.0\" stroke=\"#262d38\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"98.0\" y1=\"70.0\" x2=\"99.0\" y2=\"34.0\" stroke=\"#3a4452\" stroke-width=\"12\" stroke-linecap=\"round\" opacity=\"0.95\"/><circle cx=\"99.3\" cy=\"21.5\" r=\"7.5\" fill=\"#3a4452\" opacity=\"0.95\"/><line x1=\"100.0\" y1=\"123.0\" x2=\"109.0\" y2=\"123.0\" stroke=\"#3a4452\" stroke-width=\"4.5\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"99.5\" y1=\"97.0\" x2=\"100.0\" y2=\"123.0\" stroke=\"#3a4452\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"98.0\" y1=\"70.0\" x2=\"99.5\" y2=\"97.0\" stroke=\"#3a4452\" stroke-width=\"7.5\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"93.9\" y1=\"54.4\" x2=\"101.0\" y2=\"72.0\" stroke=\"#3a4452\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"99.0\" y1=\"34.0\" x2=\"93.9\" y2=\"54.4\" stroke=\"#3a4452\" stroke-width=\"6.5\" stroke-linecap=\"round\" opacity=\"0.95\"/><circle cx=\"101.0\" cy=\"72.0\" r=\"3\" fill=\"#3a4452\" opacity=\"0.95\"/><line x1=\"97.0\" y1=\"123.0\" x2=\"106.0\" y2=\"123.0\" stroke=\"#2e6b5d\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"85.6\" y1=\"96.4\" x2=\"97.0\" y2=\"123.0\" stroke=\"#2e6b5d\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"74.0\" y1=\"72.0\" x2=\"85.6\" y2=\"96.4\" stroke=\"#2e6b5d\" stroke-width=\"7.5\" stroke-linecap=\"round\"/><line x1=\"98.4\" y1=\"74.6\" x2=\"103.0\" y2=\"93.0\" stroke=\"#2e6b5d\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"106.0\" y1=\"55.0\" x2=\"98.4\" y2=\"74.6\" stroke=\"#2e6b5d\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><circle cx=\"103.0\" cy=\"93.0\" r=\"3\" fill=\"#2e6b5d\"/><line x1=\"74.0\" y1=\"72.0\" x2=\"106.0\" y2=\"55.0\" stroke=\"#58eba5\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"117.0\" cy=\"49.1\" r=\"7.5\" fill=\"#58eba5\"/><line x1=\"100.0\" y1=\"123.0\" x2=\"109.0\" y2=\"123.0\" stroke=\"#58eba5\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"86.7\" y1=\"95.8\" x2=\"100.0\" y2=\"123.0\" stroke=\"#58eba5\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"74.0\" y1=\"72.0\" x2=\"86.7\" y2=\"95.8\" stroke=\"#58eba5\" stroke-width=\"7.5\" stroke-linecap=\"round\"/><line x1=\"99.8\" y1=\"75.1\" x2=\"106.0\" y2=\"93.0\" stroke=\"#58eba5\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"106.0\" y1=\"55.0\" x2=\"99.8\" y2=\"75.1\" stroke=\"#58eba5\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><circle cx=\"106.0\" cy=\"93.0\" r=\"3\" fill=\"#58eba5\"/><rect x=\"96.0\" y=\"91.5\" width=\"4.5\" height=\"9.0\" rx=\"1\" fill=\"#1c222c\" stroke=\"#8e99a8\" stroke-width=\"1.5\"/><line x1=\"100.0\" y1=\"96.0\" x2=\"112.0\" y2=\"96.0\" stroke=\"#8e99a8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><rect x=\"111.5\" y=\"91.5\" width=\"4.5\" height=\"9.0\" rx=\"1\" fill=\"#1c222c\" stroke=\"#8e99a8\" stroke-width=\"1.5\"/><path d=\"M70.0,48.0 Q69.5,59.5 60.0,66.0\" fill=\"none\" stroke=\"#ffb347\" stroke-width=\"2\" stroke-dasharray=\"3 3\"/><polyline points=\"63.0,60.8 60.0,66.0 65.9,65.1\" fill=\"none\" stroke=\"#ffb347\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"46\" y=\"40\" font-size=\"8.5\" fill=\"#ffb347\" font-family=\"Inter\" font-weight=\"600\" text-anchor=\"middle\">anche indietro</text><text x=\"148\" y=\"96\" font-size=\"8.5\" fill=\"#ffb347\" font-family=\"Inter\" font-weight=\"600\" text-anchor=\"middle\">pesi radenti</text></svg>", "pullover": "<svg viewBox=\"0 2 200 126\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"8.0\" y1=\"124.0\" x2=\"192.0\" y2=\"124.0\" stroke=\"#262d38\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"179.0\" y=\"6.0\" width=\"10.0\" height=\"118.0\" rx=\"2\" fill=\"#1c222c\" stroke=\"#8e99a8\" stroke-width=\"1.5\"/><circle cx=\"179\" cy=\"14\" r=\"4\" fill=\"#0d1017\" stroke=\"#8e99a8\" stroke-width=\"1.8\"/><line x1=\"82.0\" y1=\"72.0\" x2=\"94.0\" y2=\"38.0\" stroke=\"#3a4452\" stroke-width=\"12\" stroke-linecap=\"round\" opacity=\"0.95\"/><circle cx=\"98.2\" cy=\"26.2\" r=\"7.5\" fill=\"#3a4452\" opacity=\"0.95\"/><line x1=\"88.0\" y1=\"123.0\" x2=\"97.0\" y2=\"123.0\" stroke=\"#3a4452\" stroke-width=\"4.5\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"91.6\" y1=\"97.2\" x2=\"88.0\" y2=\"123.0\" stroke=\"#3a4452\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"82.0\" y1=\"72.0\" x2=\"91.6\" y2=\"97.2\" stroke=\"#3a4452\" stroke-width=\"7.5\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"111.9\" y1=\"26.9\" x2=\"131.0\" y2=\"14.0\" stroke=\"#3a4452\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"94.0\" y1=\"38.0\" x2=\"111.9\" y2=\"26.9\" stroke=\"#3a4452\" stroke-width=\"6.5\" stroke-linecap=\"round\" opacity=\"0.95\"/><circle cx=\"131.0\" cy=\"14.0\" r=\"3\" fill=\"#3a4452\" opacity=\"0.95\"/><line x1=\"80.0\" y1=\"123.0\" x2=\"89.0\" y2=\"123.0\" stroke=\"#2e6b5d\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"88.1\" y1=\"98.3\" x2=\"80.0\" y2=\"123.0\" stroke=\"#2e6b5d\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"82.0\" y1=\"72.0\" x2=\"88.1\" y2=\"98.3\" stroke=\"#2e6b5d\" stroke-width=\"7.5\" stroke-linecap=\"round\"/><line x1=\"93.5\" y1=\"59.0\" x2=\"102.0\" y2=\"76.0\" stroke=\"#2e6b5d\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"94.0\" y1=\"38.0\" x2=\"93.5\" y2=\"59.0\" stroke=\"#2e6b5d\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><circle cx=\"102.0\" cy=\"76.0\" r=\"3\" fill=\"#2e6b5d\"/><line x1=\"82.0\" y1=\"72.0\" x2=\"94.0\" y2=\"38.0\" stroke=\"#58eba5\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"98.2\" cy=\"26.2\" r=\"7.5\" fill=\"#58eba5\"/><line x1=\"88.0\" y1=\"123.0\" x2=\"97.0\" y2=\"123.0\" stroke=\"#58eba5\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"91.6\" y1=\"97.2\" x2=\"88.0\" y2=\"123.0\" stroke=\"#58eba5\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"82.0\" y1=\"72.0\" x2=\"91.6\" y2=\"97.2\" stroke=\"#58eba5\" stroke-width=\"7.5\" stroke-linecap=\"round\"/><line x1=\"95.6\" y1=\"58.9\" x2=\"104.0\" y2=\"76.0\" stroke=\"#58eba5\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"94.0\" y1=\"38.0\" x2=\"95.6\" y2=\"58.9\" stroke=\"#58eba5\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><circle cx=\"104.0\" cy=\"76.0\" r=\"3\" fill=\"#58eba5\"/><line x1=\"104.0\" y1=\"76.0\" x2=\"179.0\" y2=\"14.0\" stroke=\"#6b7686\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M140.0,22.0 Q118.0,38.5 118.0,66.0\" fill=\"none\" stroke=\"#ffb347\" stroke-width=\"2\" stroke-dasharray=\"3 3\"/><polyline points=\"115.4,60.6 118.0,66.0 120.6,60.6\" fill=\"none\" stroke=\"#ffb347\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"132\" y=\"112\" font-size=\"8.5\" fill=\"#ffb347\" font-family=\"Inter\" font-weight=\"600\" text-anchor=\"middle\">braccia quasi tese</text></svg>", "chest_row": "<svg viewBox=\"0 2 200 126\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"8.0\" y1=\"124.0\" x2=\"192.0\" y2=\"124.0\" stroke=\"#262d38\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"68.3\" y1=\"89.9\" x2=\"105.8\" y2=\"67.9\" stroke=\"#8e99a8\" stroke-width=\"11\" stroke-linecap=\"round\"/><line x1=\"68.3\" y1=\"89.9\" x2=\"105.8\" y2=\"67.9\" stroke=\"#1c222c\" stroke-width=\"9\" stroke-linecap=\"round\"/><line x1=\"87.1\" y1=\"83.9\" x2=\"90.0\" y2=\"124.0\" stroke=\"#8e99a8\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"62.0\" y1=\"124.0\" x2=\"116.0\" y2=\"124.0\" stroke=\"#8e99a8\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"66.0\" y1=\"82.0\" x2=\"100.0\" y2=\"62.0\" stroke=\"#3a4452\" stroke-width=\"12\" stroke-linecap=\"round\" opacity=\"0.95\"/><circle cx=\"110.8\" cy=\"55.7\" r=\"7.5\" fill=\"#3a4452\" opacity=\"0.95\"/><line x1=\"44.0\" y1=\"123.0\" x2=\"53.0\" y2=\"123.0\" stroke=\"#3a4452\" stroke-width=\"4.5\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"65.9\" y1=\"109.0\" x2=\"44.0\" y2=\"123.0\" stroke=\"#3a4452\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"66.0\" y1=\"82.0\" x2=\"65.9\" y2=\"109.0\" stroke=\"#3a4452\" stroke-width=\"7.5\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"96.1\" y1=\"82.6\" x2=\"101.0\" y2=\"101.0\" stroke=\"#3a4452\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"100.0\" y1=\"62.0\" x2=\"96.1\" y2=\"82.6\" stroke=\"#3a4452\" stroke-width=\"6.5\" stroke-linecap=\"round\" opacity=\"0.95\"/><circle cx=\"101.0\" cy=\"101.0\" r=\"3\" fill=\"#3a4452\" opacity=\"0.95\"/><line x1=\"48.0\" y1=\"123.0\" x2=\"57.0\" y2=\"123.0\" stroke=\"#2e6b5d\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"69.7\" y1=\"108.7\" x2=\"48.0\" y2=\"123.0\" stroke=\"#2e6b5d\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"66.0\" y1=\"82.0\" x2=\"69.7\" y2=\"108.7\" stroke=\"#2e6b5d\" stroke-width=\"7.5\" stroke-linecap=\"round\"/><line x1=\"79.1\" y1=\"64.4\" x2=\"90.0\" y2=\"80.0\" stroke=\"#2e6b5d\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"100.0\" y1=\"62.0\" x2=\"79.1\" y2=\"64.4\" stroke=\"#2e6b5d\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><circle cx=\"90.0\" cy=\"80.0\" r=\"3\" fill=\"#2e6b5d\"/><line x1=\"66.0\" y1=\"82.0\" x2=\"100.0\" y2=\"62.0\" stroke=\"#58eba5\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"110.8\" cy=\"55.7\" r=\"7.5\" fill=\"#58eba5\"/><line x1=\"44.0\" y1=\"123.0\" x2=\"53.0\" y2=\"123.0\" stroke=\"#58eba5\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"65.9\" y1=\"109.0\" x2=\"44.0\" y2=\"123.0\" stroke=\"#58eba5\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"66.0\" y1=\"82.0\" x2=\"65.9\" y2=\"109.0\" stroke=\"#58eba5\" stroke-width=\"7.5\" stroke-linecap=\"round\"/><line x1=\"79.4\" y1=\"65.8\" x2=\"92.0\" y2=\"80.0\" stroke=\"#58eba5\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"100.0\" y1=\"62.0\" x2=\"79.4\" y2=\"65.8\" stroke=\"#58eba5\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><circle cx=\"92.0\" cy=\"80.0\" r=\"3\" fill=\"#58eba5\"/><rect x=\"82.0\" y=\"78.5\" width=\"4.5\" height=\"9.0\" rx=\"1\" fill=\"#1c222c\" stroke=\"#8e99a8\" stroke-width=\"1.5\"/><line x1=\"86.0\" y1=\"83.0\" x2=\"98.0\" y2=\"83.0\" stroke=\"#8e99a8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><rect x=\"97.5\" y=\"78.5\" width=\"4.5\" height=\"9.0\" rx=\"1\" fill=\"#1c222c\" stroke=\"#8e99a8\" stroke-width=\"1.5\"/><path d=\"M114.0,100.0 Q110.0,90.0 106.0,80.0\" fill=\"none\" stroke=\"#ffb347\" stroke-width=\"2\" stroke-dasharray=\"3 3\"/><polyline points=\"110.4,84.0 106.0,80.0 105.6,86.0\" fill=\"none\" stroke=\"#ffb347\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"140\" y=\"46\" font-size=\"8.5\" fill=\"#ffb347\" font-family=\"Inter\" font-weight=\"600\" text-anchor=\"middle\">petto fermo</text></svg>", "overhead_tri": "<svg viewBox=\"0 2 200 126\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"8.0\" y1=\"124.0\" x2=\"192.0\" y2=\"124.0\" stroke=\"#262d38\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"11.0\" y=\"6.0\" width=\"10.0\" height=\"118.0\" rx=\"2\" fill=\"#1c222c\" stroke=\"#8e99a8\" stroke-width=\"1.5\"/><circle cx=\"22\" cy=\"34\" r=\"4\" fill=\"#0d1017\" stroke=\"#8e99a8\" stroke-width=\"1.8\"/><line x1=\"98.0\" y1=\"72.0\" x2=\"111.0\" y2=\"38.0\" stroke=\"#3a4452\" stroke-width=\"12\" stroke-linecap=\"round\" opacity=\"0.95\"/><circle cx=\"115.5\" cy=\"26.3\" r=\"7.5\" fill=\"#3a4452\" opacity=\"0.95\"/><line x1=\"128.0\" y1=\"123.0\" x2=\"137.0\" y2=\"123.0\" stroke=\"#3a4452\" stroke-width=\"4.5\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"112.1\" y1=\"95.0\" x2=\"128.0\" y2=\"123.0\" stroke=\"#3a4452\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"98.0\" y1=\"72.0\" x2=\"112.1\" y2=\"95.0\" stroke=\"#3a4452\" stroke-width=\"7.5\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"114.1\" y1=\"17.2\" x2=\"100.0\" y2=\"30.0\" stroke=\"#3a4452\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"111.0\" y1=\"38.0\" x2=\"114.1\" y2=\"17.2\" stroke=\"#3a4452\" stroke-width=\"6.5\" stroke-linecap=\"round\" opacity=\"0.95\"/><circle cx=\"100.0\" cy=\"30.0\" r=\"3\" fill=\"#3a4452\" opacity=\"0.95\"/><line x1=\"74.0\" y1=\"123.0\" x2=\"83.0\" y2=\"123.0\" stroke=\"#2e6b5d\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"87.0\" y1=\"96.6\" x2=\"74.0\" y2=\"123.0\" stroke=\"#2e6b5d\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"98.0\" y1=\"72.0\" x2=\"87.0\" y2=\"96.6\" stroke=\"#2e6b5d\" stroke-width=\"7.5\" stroke-linecap=\"round\"/><line x1=\"132.0\" y1=\"36.7\" x2=\"144.0\" y2=\"22.0\" stroke=\"#2e6b5d\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"111.0\" y1=\"38.0\" x2=\"132.0\" y2=\"36.7\" stroke=\"#2e6b5d\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><circle cx=\"144.0\" cy=\"22.0\" r=\"3\" fill=\"#2e6b5d\"/><line x1=\"98.0\" y1=\"72.0\" x2=\"111.0\" y2=\"38.0\" stroke=\"#58eba5\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"115.5\" cy=\"26.3\" r=\"7.5\" fill=\"#58eba5\"/><line x1=\"128.0\" y1=\"123.0\" x2=\"137.0\" y2=\"123.0\" stroke=\"#58eba5\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"112.1\" y1=\"95.0\" x2=\"128.0\" y2=\"123.0\" stroke=\"#58eba5\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"98.0\" y1=\"72.0\" x2=\"112.1\" y2=\"95.0\" stroke=\"#58eba5\" stroke-width=\"7.5\" stroke-linecap=\"round\"/><line x1=\"131.0\" y1=\"31.7\" x2=\"146.0\" y2=\"20.0\" stroke=\"#58eba5\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"111.0\" y1=\"38.0\" x2=\"131.0\" y2=\"31.7\" stroke=\"#58eba5\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><circle cx=\"146.0\" cy=\"20.0\" r=\"3\" fill=\"#58eba5\"/><line x1=\"146.0\" y1=\"20.0\" x2=\"22.0\" y2=\"34.0\" stroke=\"#6b7686\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M112.0,8.0 Q130.4,1.8 148.0,10.0\" fill=\"none\" stroke=\"#ffb347\" stroke-width=\"2\" stroke-dasharray=\"3 3\"/><polyline points=\"142.0,10.1 148.0,10.0 144.2,5.4\" fill=\"none\" stroke=\"#ffb347\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"160\" y=\"50\" font-size=\"8.5\" fill=\"#ffb347\" font-family=\"Inter\" font-weight=\"600\" text-anchor=\"middle\">gomiti fermi</text></svg>", "incline_curl": "<svg viewBox=\"0 2 200 126\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"8.0\" y1=\"124.0\" x2=\"192.0\" y2=\"124.0\" stroke=\"#262d38\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"90.3\" y1=\"108.7\" x2=\"67.3\" y2=\"61.3\" stroke=\"#8e99a8\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"90.3\" y1=\"108.7\" x2=\"67.3\" y2=\"61.3\" stroke=\"#1c222c\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"84.0\" y1=\"106.0\" x2=\"122.0\" y2=\"106.0\" stroke=\"#8e99a8\" stroke-width=\"9\" stroke-linecap=\"round\"/><line x1=\"84.0\" y1=\"106.0\" x2=\"122.0\" y2=\"106.0\" stroke=\"#1c222c\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"104.0\" y1=\"106.0\" x2=\"104.0\" y2=\"124.0\" stroke=\"#8e99a8\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"86.0\" y1=\"110.0\" x2=\"70.0\" y2=\"124.0\" stroke=\"#8e99a8\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"94.0\" y1=\"98.0\" x2=\"78.0\" y2=\"65.0\" stroke=\"#3a4452\" stroke-width=\"12\" stroke-linecap=\"round\" opacity=\"0.95\"/><circle cx=\"72.5\" cy=\"53.8\" r=\"7.5\" fill=\"#3a4452\" opacity=\"0.95\"/><line x1=\"128.0\" y1=\"123.0\" x2=\"137.0\" y2=\"123.0\" stroke=\"#3a4452\" stroke-width=\"4.5\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"121.0\" y1=\"98.0\" x2=\"128.0\" y2=\"123.0\" stroke=\"#3a4452\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"94.0\" y1=\"98.0\" x2=\"121.0\" y2=\"98.0\" stroke=\"#3a4452\" stroke-width=\"7.5\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"72.6\" y1=\"85.3\" x2=\"76.0\" y2=\"104.0\" stroke=\"#3a4452\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"78.0\" y1=\"65.0\" x2=\"72.6\" y2=\"85.3\" stroke=\"#3a4452\" stroke-width=\"6.5\" stroke-linecap=\"round\" opacity=\"0.95\"/><circle cx=\"76.0\" cy=\"104.0\" r=\"3\" fill=\"#3a4452\" opacity=\"0.95\"/><line x1=\"124.0\" y1=\"123.0\" x2=\"133.0\" y2=\"123.0\" stroke=\"#2e6b5d\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"121.0\" y1=\"97.2\" x2=\"124.0\" y2=\"123.0\" stroke=\"#2e6b5d\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"94.0\" y1=\"98.0\" x2=\"121.0\" y2=\"97.2\" stroke=\"#2e6b5d\" stroke-width=\"7.5\" stroke-linecap=\"round\"/><line x1=\"97.3\" y1=\"56.7\" x2=\"86.0\" y2=\"72.0\" stroke=\"#2e6b5d\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"78.0\" y1=\"65.0\" x2=\"97.3\" y2=\"56.7\" stroke=\"#2e6b5d\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><circle cx=\"86.0\" cy=\"72.0\" r=\"3\" fill=\"#2e6b5d\"/><line x1=\"94.0\" y1=\"98.0\" x2=\"78.0\" y2=\"65.0\" stroke=\"#58eba5\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"72.5\" cy=\"53.8\" r=\"7.5\" fill=\"#58eba5\"/><line x1=\"128.0\" y1=\"123.0\" x2=\"137.0\" y2=\"123.0\" stroke=\"#58eba5\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"121.0\" y1=\"98.0\" x2=\"128.0\" y2=\"123.0\" stroke=\"#58eba5\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"94.0\" y1=\"98.0\" x2=\"121.0\" y2=\"98.0\" stroke=\"#58eba5\" stroke-width=\"7.5\" stroke-linecap=\"round\"/><line x1=\"94.6\" y1=\"52.2\" x2=\"88.0\" y2=\"70.0\" stroke=\"#58eba5\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"78.0\" y1=\"65.0\" x2=\"94.6\" y2=\"52.2\" stroke=\"#58eba5\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><circle cx=\"88.0\" cy=\"70.0\" r=\"3\" fill=\"#58eba5\"/><rect x=\"78.0\" y=\"65.5\" width=\"4.5\" height=\"9.0\" rx=\"1\" fill=\"#1c222c\" stroke=\"#8e99a8\" stroke-width=\"1.5\"/><line x1=\"82.0\" y1=\"70.0\" x2=\"94.0\" y2=\"70.0\" stroke=\"#8e99a8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><rect x=\"93.5\" y=\"65.5\" width=\"4.5\" height=\"9.0\" rx=\"1\" fill=\"#1c222c\" stroke=\"#8e99a8\" stroke-width=\"1.5\"/><path d=\"M68.0,102.0 Q85.4,96.3 86.0,78.0\" fill=\"none\" stroke=\"#ffb347\" stroke-width=\"2\" stroke-dasharray=\"3 3\"/><polyline points=\"88.4,83.5 86.0,78.0 83.2,83.3\" fill=\"none\" stroke=\"#ffb347\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"160\" y=\"60\" font-size=\"8.5\" fill=\"#ffb347\" font-family=\"Inter\" font-weight=\"600\" text-anchor=\"middle\">braccia dietro</text><text x=\"160\" y=\"70\" font-size=\"8.5\" fill=\"#ffb347\" font-family=\"Inter\" font-weight=\"600\" text-anchor=\"middle\">il busto</text></svg>", "goblet": "<svg viewBox=\"0 2 200 126\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"8.0\" y1=\"124.0\" x2=\"192.0\" y2=\"124.0\" stroke=\"#262d38\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"100.0\" y1=\"70.0\" x2=\"100.0\" y2=\"34.0\" stroke=\"#3a4452\" stroke-width=\"12\" stroke-linecap=\"round\" opacity=\"0.95\"/><circle cx=\"100.0\" cy=\"21.5\" r=\"7.5\" fill=\"#3a4452\" opacity=\"0.95\"/><line x1=\"102.0\" y1=\"123.0\" x2=\"111.0\" y2=\"123.0\" stroke=\"#3a4452\" stroke-width=\"4.5\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"101.5\" y1=\"97.0\" x2=\"102.0\" y2=\"123.0\" stroke=\"#3a4452\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"100.0\" y1=\"70.0\" x2=\"101.5\" y2=\"97.0\" stroke=\"#3a4452\" stroke-width=\"7.5\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"92.6\" y1=\"53.7\" x2=\"110.0\" y2=\"46.0\" stroke=\"#3a4452\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\"0.95\"/><line x1=\"100.0\" y1=\"34.0\" x2=\"92.6\" y2=\"53.7\" stroke=\"#3a4452\" stroke-width=\"6.5\" stroke-linecap=\"round\" opacity=\"0.95\"/><circle cx=\"110.0\" cy=\"46.0\" r=\"3\" fill=\"#3a4452\" opacity=\"0.95\"/><line x1=\"98.0\" y1=\"123.0\" x2=\"107.0\" y2=\"123.0\" stroke=\"#2e6b5d\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"107.0\" y1=\"98.6\" x2=\"98.0\" y2=\"123.0\" stroke=\"#2e6b5d\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"80.0\" y1=\"97.0\" x2=\"107.0\" y2=\"98.6\" stroke=\"#2e6b5d\" stroke-width=\"7.5\" stroke-linecap=\"round\"/><line x1=\"90.8\" y1=\"83.0\" x2=\"101.0\" y2=\"67.0\" stroke=\"#2e6b5d\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"91.0\" y1=\"62.0\" x2=\"90.8\" y2=\"83.0\" stroke=\"#2e6b5d\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><circle cx=\"101.0\" cy=\"67.0\" r=\"3\" fill=\"#2e6b5d\"/><line x1=\"80.0\" y1=\"97.0\" x2=\"91.0\" y2=\"62.0\" stroke=\"#58eba5\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"94.7\" cy=\"50.1\" r=\"7.5\" fill=\"#58eba5\"/><line x1=\"102.0\" y1=\"123.0\" x2=\"111.0\" y2=\"123.0\" stroke=\"#58eba5\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><line x1=\"107.0\" y1=\"97.5\" x2=\"102.0\" y2=\"123.0\" stroke=\"#58eba5\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"80.0\" y1=\"97.0\" x2=\"107.0\" y2=\"97.5\" stroke=\"#58eba5\" stroke-width=\"7.5\" stroke-linecap=\"round\"/><line x1=\"93.3\" y1=\"82.9\" x2=\"102.0\" y2=\"66.0\" stroke=\"#58eba5\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"91.0\" y1=\"62.0\" x2=\"93.3\" y2=\"82.9\" stroke=\"#58eba5\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><circle cx=\"102.0\" cy=\"66.0\" r=\"3\" fill=\"#58eba5\"/><rect x=\"99.5\" y=\"54.0\" width=\"9.0\" height=\"4.5\" rx=\"1\" fill=\"#1c222c\" stroke=\"#8e99a8\" stroke-width=\"1.5\"/><line x1=\"104.0\" y1=\"58.0\" x2=\"104.0\" y2=\"70.0\" stroke=\"#8e99a8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><rect x=\"99.5\" y=\"69.5\" width=\"9.0\" height=\"4.5\" rx=\"1\" fill=\"#1c222c\" stroke=\"#8e99a8\" stroke-width=\"1.5\"/><path d=\"M60.0,72.0 Q66.8,83.2 64.0,96.0\" fill=\"none\" stroke=\"#ffb347\" stroke-width=\"2\" stroke-dasharray=\"3 3\"/><polyline points=\"62.6,90.2 64.0,96.0 67.7,91.3\" fill=\"none\" stroke=\"#ffb347\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"150\" y=\"60\" font-size=\"8.5\" fill=\"#ffb347\" font-family=\"Inter\" font-weight=\"600\" text-anchor=\"middle\">busto alto</text></svg>"}, "figmap": [["Stacco rumeno", "rdl"], ["Hip thrust", "hip_thrust"], ["Hack squat", "hack_squat"], ["Squat con manubrio", "goblet"], ["Rematore con petto", "chest_row"], ["Pullover", "pullover"], ["Face pull", "face_pull"], ["Tricipiti sopra testa", "overhead_tri"], ["Curl su panca inclinata", "incline_curl"], ["Dead bug", "dead_bug"], ["Bird dog", "bird_dog"], ["Pallof", "pallof"]], "cap": {"rdl": {"name": "Stacco rumeno", "how": "Ginocchia appena piegate, spingi le anche indietro con i pesi radenti alle gambe; risali stringendo i glutei.", "err": "schiena che si arrotonda per scendere di più."}, "hip_thrust": {"name": "Hip thrust macchina", "how": "Scapole sul bordo della panca, piedi sotto le ginocchia; sali fino ad allineare spalle, anche e ginocchia.", "err": "inarcare la zona lombare in alto."}, "hack_squat": {"name": "Hack squat macchina", "how": "Schiena e bacino aderenti, piedi a metà pedana alla larghezza delle anche; scendi a profondità comoda.", "err": "talloni che si staccano."}, "goblet": {"name": "Squat con manubrio al petto", "how": "Manubrio verticale contro lo sterno; scendi tra le anche con il busto alto, gomiti verso le ginocchia.", "err": "ginocchia che cedono verso l’interno."}, "chest_row": {"name": "Rematore con petto appoggiato", "how": "Petto fermo sul cuscino inclinato; tira i gomiti indietro verso i fianchi.", "err": "staccare il petto per dare slancio."}, "pullover": {"name": "Pullover ai cavi", "how": "Leggermente inclinato in avanti, braccia quasi tese; porta barra o corda dall’alto fino alle cosce.", "err": "piegare i gomiti trasformandolo in push-down."}, "face_pull": {"name": "Face pull ai cavi", "how": "Carrucola all’altezza del viso; tira la corda verso la fronte aprendo i gomiti, mani accanto alle orecchie.", "err": "tirare con la schiena all’indietro."}, "overhead_tri": {"name": "Tricipiti sopra testa ai cavi", "how": "Di spalle al cavo, un passo avanti; gomiti fermi vicino alla testa, estendi in avanti e in alto.", "err": "aprire i gomiti verso l’esterno."}, "incline_curl": {"name": "Curl su panca inclinata", "how": "Schienale a 45–60°, braccia che pendono dietro il busto; piega senza portare avanti i gomiti.", "err": "carico eccessivo che tira la spalla."}, "dead_bug": {"name": "Dead bug", "how": "Supino, braccia verso il soffitto e gambe a 90°; espirando allunga braccio e gamba opposti, poi cambia.", "err": "zona lombare che si stacca da terra."}, "bird_dog": {"name": "Bird dog", "how": "Mani sotto le spalle, ginocchia sotto le anche; allunga braccio e gamba opposti e tieni 2″.", "err": "bacino che ruota o schiena che si inarca."}, "pallof": {"name": "Pallof press", "how": "Di fianco al cavo, maniglia al petto; spingi le mani avanti e tienile 2″ senza che il busto ruoti.", "err": "ruotare verso la carrucola."}}, "catalog": [{"g": "Petto", "rows": [{"n": "Chest press (piana, inclinata, convergente)", "m": "Pettorali, tricipiti", "k": "Impugnature a metà petto; scapole appoggiate allo schienale.", "fig": null}, {"n": "Panca piana con manubri", "m": "Pettorali, deltoide anteriore, tricipiti", "k": "Polsi sopra i gomiti; scendi finché la spalla resta comoda.", "fig": null}, {"n": "Panca inclinata con manubri", "m": "Petto alto, spalle", "k": "Schienale a 30–45°; bacino sempre sulla panca.", "fig": null}, {"n": "Croci ai cavi · Pec deck", "m": "Pettorali", "k": "Gomiti morbidi e fissi; chiudi come un abbraccio.", "fig": null}]}, {"g": "Schiena", "rows": [{"n": "Rematore alla macchina · macchina supportata", "m": "Dorsali, romboidi", "k": "Petto sul supporto; tira i gomiti indietro.", "fig": null}, {"n": "Rematore ai cavi (pulley)", "m": "Dorsali, trapezio medio", "k": "Busto fermo; maniglia verso l’ombelico.", "fig": null}, {"n": "Rematore manubrio con appoggio · a un braccio", "m": "Dorsali", "k": "Mano e ginocchio sulla panca; gomito verso l’anca.", "fig": null}, {"n": "Rematore con petto appoggiato", "m": "Dorsali, romboidi, deltoide posteriore", "k": "Petto fermo sul cuscino inclinato.", "fig": "chest_row"}, {"n": "Lat machine (avanti, presa neutra, media)", "m": "Gran dorsale, bicipiti", "k": "Tira al petto, mai dietro la nuca.", "fig": null}, {"n": "Trazioni assistite", "m": "Gran dorsale, bicipiti", "k": "Più assistenza = più facile; scendi piano.", "fig": null}, {"n": "Pullover ai cavi · alla macchina", "m": "Gran dorsale", "k": "Braccia quasi tese, dall’alto alle cosce.", "fig": "pullover"}]}, {"g": "Spalle", "rows": [{"n": "Shoulder press (macchina, manubri seduto)", "m": "Deltoidi, tricipiti", "k": "Schiena appoggiata; non inarcare.", "fig": null}, {"n": "Alzate laterali (manubri, cavi, macchina)", "m": "Deltoide laterale", "k": "Fino all’altezza delle spalle, senza slancio.", "fig": null}, {"n": "Reverse fly macchina · aperture posteriori ai cavi", "m": "Deltoide posteriore, romboidi", "k": "Petto al cuscino; apri senza alzare le spalle.", "fig": null}, {"n": "Face pull ai cavi", "m": "Deltoide posteriore, cuffia dei rotatori", "k": "Corda verso la fronte, gomiti alti.", "fig": "face_pull"}]}, {"g": "Braccia", "rows": [{"n": "Push-down ai cavi (barra, corda)", "m": "Tricipiti", "k": "Gomiti incollati ai fianchi.", "fig": null}, {"n": "Tricipiti sopra testa ai cavi", "m": "Tricipiti (capo lungo)", "k": "Di spalle al cavo; gomiti fermi vicino alla testa.", "fig": "overhead_tri"}, {"n": "Curl (manubri, alternato, bilanciere EZ)", "m": "Bicipiti", "k": "Gomiti fermi; niente oscillazioni del busto.", "fig": null}, {"n": "Curl su panca inclinata", "m": "Bicipiti in allungamento", "k": "Braccia dietro il busto; carico leggero.", "fig": "incline_curl"}]}, {"g": "Gambe · spinta", "rows": [{"n": "Leg press (inclinata, orizzontale)", "m": "Quadricipiti, glutei", "k": "Bacino aderente; ginocchia verso le punte, mai bloccate.", "fig": null}, {"n": "Hack squat macchina", "m": "Quadricipiti, glutei", "k": "Schiena aderente; piedi a metà pedana.", "fig": "hack_squat"}, {"n": "Squat con manubrio al petto", "m": "Quadricipiti, glutei, core", "k": "Manubrio contro lo sterno; scendi tra le anche.", "fig": "goblet"}]}, {"g": "Gambe · anca e posteriori", "rows": [{"n": "Stacco rumeno (manubri, cavo)", "m": "Femorali, glutei, lombari", "k": "Anche indietro, schiena neutra.", "fig": "rdl"}, {"n": "Hip thrust macchina · ponte glutei a terra", "m": "Glutei", "k": "Spingi con i talloni; non inarcare in alto.", "fig": "hip_thrust"}, {"n": "Leg curl (seduto, sdraiato)", "m": "Femorali", "k": "Ginocchio allineato al perno della macchina; bacino fermo.", "fig": null}, {"n": "Calf raise (in piedi, alla pressa, seduto)", "m": "Polpacci (seduto: soleo)", "k": "Pausa in alto e in basso, senza rimbalzi.", "fig": null}]}, {"g": "Core", "rows": [{"n": "Plank · sulle ginocchia", "m": "Addome, stabilizzatori", "k": "Linea testa–bacino–talloni; respira.", "fig": null}, {"n": "Plank laterale · sulle ginocchia", "m": "Obliqui", "k": "Gomito sotto la spalla, bacino alto.", "fig": null}, {"n": "Dead bug", "m": "Addome profondo", "k": "Lombare a terra mentre allunghi.", "fig": "dead_bug"}, {"n": "Bird dog", "m": "Stabilizzatori della schiena", "k": "Braccio e gamba opposti, bacino fermo.", "fig": "bird_dog"}, {"n": "Pallof press (cavo, elastico)", "m": "Obliqui, anti-rotazione", "k": "Busto fermo mentre spingi.", "fig": "pallof"}, {"n": "Crunch al cavo · a terra", "m": "Retto dell’addome", "k": "Costole verso il bacino; collo neutro.", "fig": null}]}]};
 const KEY = "fitlab.v2", OLDKEY = "allenamento.v1";
+const SNUM = {A:1,B:2,C:3}, SLET = {1:"A",2:"B",3:"C"};
 const BODYWEIGHT = /^(Dead bug|Bird dog|Plank|Ponte glutei a terra|Crunch a terra)/;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SV = p => `<svg viewBox="0 0 24 24">${p}</svg>`;
 const ICON = {
- note:'<svg viewBox="0 0 24 24"><path d="M5 4h14v12l-4 4H5z"/><path d="M9 9h6M9 13h4"/></svg>',
- swap:'<svg viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>',
- info:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
- list:'<svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>'};
+ note:SV('<path d="M5 4h14v12l-4 4H5z"/><path d="M9 9h6M9 13h4"/>'),
+ swap:SV('<path d="M4 8h14l-3-3M20 16H6l3 3"/>'),
+ info:SV('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'),
+ pause:SV('<path d="M9 6v12M15 6v12"/>'),
+ cal:SV('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'),
+ up:SV('<path d="M4 19l5-6 4 3 7-9"/>'),
+ run:SV('<circle cx="14" cy="5" r="2"/><path d="M8 21l3-6 3 2v5M7 12l3-3 4 1 3 3"/>'),
+ book:SV('<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/>'),
+ body:SV('<circle cx="12" cy="5" r="2"/><path d="M12 7v7M8 21l4-7 4 7M6 10h12"/>'),
+ heart:SV('<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>'),
+ stop:SV('<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>'),
+ leaf:SV('<path d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14zM5 19l7-7"/>'),
+ pill:SV('<rect x="3" y="9" width="18" height="6" rx="3"/><path d="M12 9v6"/>'),
+ drop:SV('<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>')};
 
 // ---------- storage
 function load(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
@@ -154,19 +198,21 @@ const iso = d => d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());
 const today = () => iso(new Date());
 function fmtDate(s,o){ return new Date(s+"T12:00").toLocaleDateString("it-IT",o||{weekday:"short",day:"numeric",month:"short"}); }
 const mmss = s => Math.floor(s/60)+":"+pad2(Math.floor(s%60));
+const fmtKg = v => String(Math.round(v*10)/10).replace(".",",");
 function monthIndex(){
   if(!S.settings.start) return null;
   const a=new Date(S.settings.start+"T12:00"), b=new Date();
   let m=(b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth())+(b.getDate()>=a.getDate()?0:-1);
   return Math.min(12,Math.max(1,m+1));
 }
+function weekIndex(){ if(!S.settings.start) return null; const d=(new Date(today()+"T12:00")-new Date(S.settings.start+"T12:00"))/864e5; return Math.max(1,Math.floor(d/7)+1); }
 function curPhase(){ if(S.settings.phase!=null) return S.settings.phase; const m=monthIndex(); return m?Math.floor((m-1)/2):0; }
 function parseScheme(s){ const m=s.match(/^(\d+)\s*×\s*(.+)$/); return m?{sets:+m[1],txt:m[2].trim()}:{sets:2,txt:s}; }
 const isBW = n => BODYWEIGHT.test(n);
 function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("on"),1800); }
 const vib = ms => { try{ navigator.vibrate && navigator.vibrate(ms); }catch(e){} };
 function exHistory(name){ const out=[]; for(let i=S.log.length-1;i>=0;i--){ const s=S.log[i]; for(const e of s.ex){ if(e.name===name && e.sets.length) out.push({date:s.date,...e}); } } return out; }
-const kgOf = x => parseFloat(x.kg)||0;
+const kgOf = x => parseFloat(String(x.kg).replace(",","."))||0;
 const topKg = e => Math.max(0,...e.sets.map(kgOf));
 function hint(name){
   const h=exHistory(name);
@@ -174,7 +220,27 @@ function hint(name){
   if(h.length && h[0].feel==="pesante") return {t:"= resta con questo peso",c:"am"};
   return null;
 }
+function weekStart(){ const n=new Date(), dow=(n.getDay()+6)%7; const m=new Date(n); m.setDate(n.getDate()-dow); return iso(m); }
+function doneThisWeek(){ const ws=weekStart(); return new Set(S.log.filter(s=>s.date>=ws).map(s=>s.session)); }
 function nextSession(phase){ const last=[...S.log].reverse().find(s=>s.phase===phase); return last?({A:"B",B:"C",C:"A"}[last.session]||"A"):"A"; }
+function figFor(name){ const m=GUIDE.figmap.find(([k])=>name.startsWith(k)); return m?m[1]:null; }
+
+// ---------- quick weights
+function kind(n){
+  if(/manubri|manubrio|Panca (piana|inclinata)/i.test(n)) return "db";
+  if(/Leg press|Hack squat|Calf raise alla pressa/i.test(n)) return "press";
+  if(/Hip thrust|Calf raise (in piedi|seduto)/i.test(n)) return "hip";
+  if(/cavi|cavo|Push-down|Face pull|Pullover|Croci|Pallof|corda|Tricipiti/i.test(n)) return "cable";
+  if(/EZ|bilanciere/i.test(n)) return "bar";
+  return "machine";
+}
+const BASE = {db:[4,6,8,10,12,14], cable:[5,7.5,10,12.5,15,20], press:[40,60,80,100,120,140], hip:[20,30,40,50,60,70], bar:[10,15,20,25,30,35], machine:[20,25,30,35,40,45]};
+const STEP = {db:2, cable:2.5, press:10, hip:5, bar:2.5, machine:5};
+function quickWeights(e, phase){
+  const k=kind(e.name), last=exHistory(e.name)[0], ref=last?topKg(last):0, st=STEP[k];
+  if(ref>0){ const out=[-2,-1,0,1,2,3].map(i=>Math.round((ref+i*st)*2)/2).filter(v=>v>0); while(out.length<6) out.push(out[out.length-1]+st); return out; }
+  const f=1+0.12*phase; return BASE[k].map(v=>{ const x=v*f; return k==="db"?Math.round(x/2)*2:Math.round(x/2.5)*2.5; });
+}
 
 // ---------- draft
 function newDraft(phase, session){
@@ -183,71 +249,70 @@ function newDraft(phase, session){
     ex: rows.map(r=>({name:r.n, alt:false, target:parseScheme(r.s).sets, sets:[], kg:null, feel:null, note:""}))};
 }
 function ensureDraft(){ if(!S.draft){ const p=curPhase(); S.draft=newDraft(p,nextSession(p)); save(); } return S.draft; }
-function suggestedKg(e, setIdx){
-  if(e.kg!=null) return e.kg;
-  const last=exHistory(e.name)[0];
-  if(last){ const x=last.sets[Math.min(setIdx,last.sets.length-1)]; if(x&&x.kg!=="") return kgOf(x); }
-  return 0;
-}
 
 // ---------- views
 let view="train";
 function setView(v){ view=v; document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v)); render(); window.scrollTo(0,0); }
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>setView(b.dataset.v));
 function render(){
-  const ph=DATA.phases[S.draft?S.draft.phase:curPhase()], m=monthIndex();
-  $("#hEb").textContent=ph.mesi+(m?` · mese ${m}`:"");
-  ({train:renderTrain,hist:renderHist,prog:renderProg,set:renderSet})[view]();
+  const ph=DATA.phases[S.draft?S.draft.phase:curPhase()], w=weekIndex();
+  $("#hEb").textContent=(w?`Settimana ${w} · `:"")+ph.mesi;
+  $("#main").classList.toggle("timerpad", $("#timer").classList.contains("on"));
+  ({train:renderTrain,food:renderFood,guide:renderGuide,diary:renderDiary,set:renderSet})[view]();
+}
+
+function weekCard(d){
+  const done=doneThisWeek(), n=SNUM[d.session];
+  return `<button class="card wk" id="wk"><div class="hrow"><span>Allenamento <b class="cy">${n} di 3</b></span><span class="muted">questa settimana ›</span></div>
+   <div class="bars">${[1,2,3].map(i=>`<i class="${done.has(SLET[i])?"d":i===n?"c":""}"></i>`).join("")}</div>
+   <div class="muted">${esc(DATA.sedute[d.session])}</div></button>`;
 }
 
 function renderTrain(){
   const d=ensureDraft(), ph=DATA.phases[d.phase], rows=ph.sedute[d.session], n=rows.length;
   $("#hTitle").textContent=ph.titolo;
   const done = e => e.sets.length>=e.target;
-  let h=`<div class="row"><div class="seg" style="flex:1">${["A","B","C"].map(k=>`<button data-s="${k}" class="${k===d.session?"on":""}">${k}</button>`).join("")}</div>
-   <button class="acts" id="openList" style="margin:0;padding:0;border:0;background:none"><span style="display:flex;border:1px solid var(--bd);border-radius:10px;padding:9px;color:var(--tx)">${ICON.list.replace('<svg','<svg width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"')}</span></button></div>
-  <div class="prog">${d.ex.map((e,i)=>`<i class="${done(e)?"d":i===d.step?"c":""}"></i>`).join("")}</div>`;
-
-  if(d.step<0){ // warm-up
-    h+=`<div class="sub" style="margin-top:6px">${esc(DATA.sedute[d.session])}</div>
-    <div class="exname">Riscaldamento</div><div class="sub">8–10 minuti</div>
-    <div class="card" style="margin-top:12px"><ul class="chk">
+  let h=weekCard(d);
+  if(d.step<0){
+    h+=`<div class="exhead"><div class="sp"><div class="exname">Riscaldamento</div><div class="sub">8–10 minuti, poi si parte</div></div></div>
+    <div class="card" style="margin-top:8px"><ul class="chk">
      <li><b>5′ cardio facile</b><br><span class="muted">bici · ellittica · vogatore · camminata in pendenza</span></li>
      <li><b>Mobilità</b><br><span class="muted">${d.session==="B"?"oscillazioni gamba ×10/lato · ponte glutei ×10 · affondo con rotazione ×5/lato":"circonduzioni braccia ×10 · aperture con elastico ×15 · cat-cow ×8"}</span></li>
      <li><b>Serie di avvicinamento</b><br><span class="muted">${esc(ph.avv)}</span></li></ul></div>
     <button class="btn" id="go">Inizia: ${esc(d.ex[0].name)}</button>`;
-  } else if(d.step>=n){ // cool-down + save
-    h+=`<div class="exname">Fine seduta</div><div class="sub">Defaticamento 5–8′</div>
-    <div class="card" style="margin-top:12px"><ul class="chk">
+  } else if(d.step>=n){
+    h+=`<div class="exhead"><div class="sp"><div class="exname">Fine allenamento</div><div class="sub">Defaticamento 5–8′</div></div></div>
+    <div class="card" style="margin-top:8px"><ul class="chk">
      <li><b>3–5′</b> camminata o bici lenta <span class="muted">· alt.: respirazione diaframmatica da supino</span></li>
      <li><b>Allungamenti 20–30″/lato</b><br><span class="muted">${d.session==="A"?"petto alla parete · spalla davanti al petto":d.session==="B"?"flessori dell’anca · posteriori coscia · polpaccio":"petto alla parete · flessori dell’anca"}</span></li></ul></div>
     <div class="card"><label class="l" style="margin-top:0">Energia</label><div class="scale" data-k="energy">${[...Array(10)].map((_,i)=>`<button class="${d.energy===i+1?"on":""}">${i+1}</button>`).join("")}</div>
      <label class="l">Recupero</label><div class="scale" data-k="recovery">${[...Array(10)].map((_,i)=>`<button class="${d.recovery===i+1?"on":""}">${i+1}</button>`).join("")}</div>
-     <label class="l">Note della seduta</label><textarea id="dNote" placeholder="Come è andata, fastidi, sonno…">${esc(d.note)}</textarea>
+     <label class="l">Note e fastidi</label><textarea id="dNote" placeholder="Come è andata, fastidi, sonno…">${esc(d.note)}</textarea>
      <label class="l">Data</label><input class="f" type="date" id="dDate" value="${d.date}"></div>
-    <button class="btn" id="saveS">Salva seduta</button>
-    <div class="nav2"><button id="prev">‹ Ultimo esercizio</button></div>`;
-  } else { // exercise
+    <button class="btn" id="saveS">Salva allenamento</button>
+    <div class="nav2" style="margin-top:10px"><button id="prev">‹ Ultimo esercizio</button></div>`;
+  } else {
     const i=d.step, r=rows[i], e=d.ex[i], si=Math.min(e.sets.length,e.target), allDone=done(e), bw=isBW(e.name), hn=hint(e.name), last=exHistory(e.name)[0];
-    const sc=parseScheme(r.s); if(e.kg==null && !bw) e.kg=suggestedKg(e,si);
-    h+=`<div class="sub" style="margin-top:6px">Esercizio ${i+1} di ${n}</div>
-    <div class="exname">${esc(e.name)}</div>
-    <div class="sub">${allDone?`${e.sets.length} serie fatte`:`serie ${si+1} di ${e.target}`} · obiettivo <b style="color:var(--tx)">${esc(sc.txt)}</b></div>
-    <div>${e.alt?'<span class="badge cy">alternativa</span>':""}${hn?`<span class="badge ${hn.c}">${hn.t}</span>`:""}</div>
-    ${bw?`<div class="card" style="margin-top:12px;text-align:center"><div class="muted">Corpo libero · nessun carico da segnare</div></div>`:
-    `<div class="card" style="margin-top:12px"><div class="lbl">kg${/manubri|manubrio/i.test(e.name)?" per manubrio":""}</div>
-     <div class="stepper"><button data-k="-1" aria-label="meno">−</button><input id="kg" type="number" inputmode="decimal" step="0.5" value="${e.kg}"><button data-k="1" aria-label="più">+</button></div>
-     <div class="row" style="justify-content:center;gap:16px;margin-top:6px"><button class="lnk" data-k="-0.5">−0,5</button><button class="lnk" data-k="0.5">+0,5</button><button class="lnk" data-k="-2.5">−2,5</button><button class="lnk" data-k="2.5">+2,5</button></div></div>`}
-    <div class="setdots">${Array.from({length:Math.max(e.target,e.sets.length)},(_,j)=>{const x=e.sets[j];return `<span class="${x?"d":j===si?"c":""}">${x?(bw?"✓":kgOf(x)+" kg"):"serie "+(j+1)}</span>`;}).join("")}</div>
-    <div style="margin-top:14px">${allDone?
-      `<div class="card"><div class="lbl" style="text-align:left">Com'è andata? <span style="text-transform:none;font-weight:400">(facoltativo)</span></div>
+    const sc=parseScheme(r.s), qw=bw?[]:quickWeights(e,d.phase);
+    if(e.kg==null && !bw) e.kg = last ? topKg(last) : null;
+    const total=Math.max(e.target,e.sets.length);
+    h+=`<div class="exhead"><div class="sp"><div class="exname">${esc(e.name)}</div>
+       <div class="sub">esercizio ${i+1} di ${n} · ${esc(sc.txt)}${/″/.test(sc.txt)?"":" rip."}</div></div>
+       <div class="serie">${Array.from({length:total},(_,j)=>`<span class="${j<e.sets.length?"d":j===si&&!allDone?"c":""}">S${j+1}</span>`).join("")}</div></div>
+    ${e.alt||hn?`<div>${e.alt?'<span class="badge cy">alternativa</span>':""}${hn?`<span class="badge ${hn.c}">${hn.t}</span>`:""}</div>`:""}
+    ${bw?`<div class="card" style="margin-top:10px;text-align:center"><span class="muted">Corpo libero · nessun peso da segnare</span></div>`:
+    `<div class="kglbl">peso${kind(e.name)==="db"?" per manubrio":""}</div>
+     <div class="kgbox" id="kgbox"><input id="kg" type="text" inputmode="decimal" placeholder="—" value="${e.kg!=null?fmtKg(e.kg):""}" aria-label="Peso in kg"><span>kg</span></div>
+     <div class="chips">${qw.map(v=>`<button data-w="${v}" class="${e.kg===v?"on":""}">${fmtKg(v)}</button>`).join("")}</div>`}
+    <div style="margin-top:12px">${allDone?
+      `<div class="card" style="margin-bottom:8px"><div class="kglbl" style="text-align:left;margin:0">Com'è andata? <span style="text-transform:none;font-weight:400">facoltativo</span></div>
        <div class="feel">${["facile","giusto","pesante"].map(f=>`<button data-f="${f}" class="${e.feel===f?"on":""}">${f}</button>`).join("")}</div></div>
-       <button class="btn" id="next">${i+1<n?"Prossimo: "+esc(d.ex[i+1].name):"Vai al defaticamento"}</button>
-       <button class="lnk" id="extra" style="display:block;margin:8px auto 0">+ aggiungi una serie</button>`
-      :`<button class="btn" id="doneSet">Serie fatta · avvia pausa</button>`}</div>
-    ${last?`<div class="muted" style="text-align:center;margin-top:10px">Ultima volta (${fmtDate(last.date)}): ${bw?last.sets.length+" serie":last.sets.map(kgOf).join(" · ")+" kg"}${last.feel?" · "+last.feel:""}</div>`:""}
-    <div class="acts"><button data-a="note" class="${e.note?"on":""}">${ICON.note}Nota</button>${r.alt?`<button data-a="swap">${ICON.swap}${e.alt?"Originale":"Alternativa"}</button>`:""}<button data-a="cue">${ICON.info}Tecnica</button></div>
-    <div class="nav2"><button id="prev">‹ ${i?"Precedente":"Riscaldamento"}</button><button id="skip">${i+1<n?"Salta ›":"Fine ›"}</button></div>`;
+       <button class="btn" id="next">${i+1<n?"Prossimo ›":"Vai al defaticamento ›"}</button>
+       <button class="lnk" id="extra" style="display:block;margin:6px auto 0">+ aggiungi una serie</button>`
+      :`<button class="btn" id="doneSet">${ICON.pause}Pausa</button>`}</div>
+    <div class="acts"><button data-a="note" class="${e.note?"on":""}">${ICON.note}Nota</button>${r.alt?`<button data-a="swap">${ICON.swap}Alternativa</button>`:""}<button data-a="cue">${ICON.info}Tecnica</button></div>
+    ${last?`<div class="last">Ultima volta (${fmtDate(last.date,{day:"numeric",month:"short"})}): ${bw?last.sets.length+" serie":last.sets.map(x=>fmtKg(kgOf(x))).join(" · ")+" kg"}${last.feel?" · "+last.feel:""}</div>`:""}
+    <div class="nav2"><button id="prev">‹ ${i?"Precedente":"Riscaldamento"}</button><button id="skip">${i+1<n?"Prossimo: "+esc(rows[i+1].n.split(" ").slice(0,2).join(" "))+" ›":"Fine ›"}</button></div>`;
   }
   $("#main").innerHTML=h;
   bindTrain(d,rows);
@@ -256,31 +321,33 @@ function renderTrain(){
 function bindTrain(d,rows){
   const n=rows.length;
   const go = s => { d.step=s; if(s>=n) stopTimer(true); save(); render(); window.scrollTo(0,0); };
-  document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{
-    if(b.dataset.s===d.session) return;
-    if(d.ex.some(e=>e.sets.length) && !confirm("Cambiare seduta? Le serie già segnate in questa bozza andranno perse.")) return;
-    S.draft=newDraft(d.phase,b.dataset.s); save(); render();
-  });
-  $("#openList").onclick=()=>openSheet(`<h3>Seduta ${d.session}</h3>
-    <div class="li" data-go="-1"><span class="ic ${d.step>=0?"d":"c"}"></span>Riscaldamento</div>
-    ${d.ex.map((e,i)=>`<div class="li" data-go="${i}"><span class="ic ${e.sets.length>=e.target?"d":i===d.step?"c":""}"></span><span class="sp">${esc(e.name)}</span><span class="muted">${e.sets.length}/${e.target}</span></div>`).join("")}
-    <div class="li" data-go="${n}"><span class="ic"></span>Defaticamento e salvataggio</div>
-    <button class="lnk" id="discard" style="color:var(--red);margin-top:12px">Scarta la seduta in corso</button>`, sh=>{
-      sh.querySelectorAll("[data-go]").forEach(x=>x.onclick=()=>{ closeSheet(); go(+x.dataset.go); });
-      sh.querySelector("#discard").onclick=()=>{ if(confirm("Scartare la seduta in corso?")){ closeSheet(); stopTimer(false); S.draft=newDraft(d.phase,d.session); save(); render(); } };
-    });
+  $("#wk").onclick=()=>{ const done=doneThisWeek(); openSheet(`<h3>Allenamenti della settimana</h3><p class="muted" style="margin-top:0">Ne fai 3 a settimana, con un giorno di pausa tra uno e l'altro. FitLab ti propone sempre il prossimo.</p>
+    ${["A","B","C"].map(k=>`<div class="li" data-s="${k}"><span class="ic ${done.has(k)?"d":k===d.session?"c":""}"></span><div class="sp"><b>Allenamento ${SNUM[k]}</b><div class="muted">${esc(DATA.sedute[k])}</div></div>${done.has(k)?'<span class="muted">fatto</span>':k===d.session?'<span class="cy" style="font-size:13px">in corso</span>':""}</div>`).join("")}
+    <div style="margin-top:12px" class="li" data-list="1"><span class="sp">Vedi gli esercizi di oggi</span><span class="muted">›</span></div>
+    <button class="lnk" id="discard" style="color:var(--red);margin-top:8px">Ricomincia l'allenamento in corso</button>`, sh=>{
+    sh.querySelectorAll("[data-s]").forEach(x=>x.onclick=()=>{ const k=x.dataset.s; closeSheet(); if(k===d.session) return;
+      if(d.ex.some(e=>e.sets.length) && !confirm("Cambiare allenamento? Le serie già segnate andranno perse.")) return;
+      stopTimer(false); S.draft=newDraft(d.phase,k); save(); render(); });
+    sh.querySelector("[data-list]").onclick=()=>{ closeSheet(); setTimeout(()=>openList(d,go),10); };
+    sh.querySelector("#discard").onclick=()=>{ closeSheet(); if(confirm("Ricominciare l'allenamento in corso?")){ stopTimer(false); S.draft=newDraft(d.phase,d.session); save(); render(); } };
+  }); };
   const q=s=>$("#main").querySelector(s);
   if(q("#go")) q("#go").onclick=()=>go(0);
   if(q("#prev")) q("#prev").onclick=()=>go(d.step-1);
   if(q("#skip")) q("#skip").onclick=()=>go(d.step+1);
   if(d.step>=0 && d.step<n){
     const e=d.ex[d.step], r=rows[d.step], kg=q("#kg");
-    if(kg){ kg.oninput=()=>{ e.kg=parseFloat(kg.value.replace(",","."))||0; save(); };
-      document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{ const v=Math.max(0,Math.round(((parseFloat(kg.value)||0)+ +b.dataset.k)*2)/2); kg.value=v; e.kg=v; save(); }); }
+    if(kg){
+      kg.oninput=()=>{ const v=parseFloat(kg.value.replace(",",".")); e.kg=isNaN(v)?null:v; save(); document.querySelectorAll(".chips button").forEach(b=>b.classList.toggle("on",+b.dataset.w===e.kg)); };
+      kg.onfocus=()=>kg.select();
+      q("#kgbox").onclick=()=>kg.focus();
+      document.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{ e.kg=+b.dataset.w; kg.value=fmtKg(e.kg); kg.blur(); save(); document.querySelectorAll(".chips button").forEach(x=>x.classList.toggle("on",x===b)); });
+    }
     if(q("#doneSet")) q("#doneSet").onclick=()=>{
+      if(!isBW(e.name) && e.kg==null){ toast("Inserisci il peso"); kg && kg.focus(); return; }
       if(!d.t0) d.t0=Date.now();
       closeRest();
-      e.sets.push({kg:isBW(e.name)?"":String(e.kg??""), t:Date.now()});
+      e.sets.push({kg:isBW(e.name)?"":String(e.kg)});
       save(); vib(30);
       startTimer(parseInt(r.p)||90, e.sets[e.sets.length-1]);
       render();
@@ -290,133 +357,182 @@ function bindTrain(d,rows){
     if(q("#next")) q("#next").onclick=()=>go(d.step+1);
     document.querySelectorAll(".acts [data-a]").forEach(b=>b.onclick=()=>{
       const a=b.dataset.a;
-      if(a==="swap"){ if(e.sets.length && !confirm("Hai già segnato serie su questo esercizio. Cambiare comunque?")) return; e.alt=!e.alt; e.name=e.alt?r.alt:r.n; e.kg=null; save(); render(); }
-      if(a==="cue") openSheet(`<h3>${esc(r.n)}</h3><p>${esc(r.cue)}</p>${r.alt?`<p class="muted"><b>Alternativa:</b> ${esc(r.alt)}</p>`:""}<p class="muted">Figure e catalogo completo nella Guida complementare.</p>`);
-      if(a==="note") openSheet(`<h3>Nota · ${esc(e.name)}</h3><textarea id="nT" placeholder="Fastidi, regolazione della macchina, sensazioni…" style="min-height:110px">${esc(e.note)}</textarea><button class="btn" id="nOk" style="margin-top:10px">Salva nota</button>`, sh=>{
-        const t=sh.querySelector("#nT"); setTimeout(()=>t.focus(),50);
-        sh.querySelector("#nOk").onclick=()=>{ e.note=t.value.trim(); save(); closeSheet(); render(); };
-      });
+      if(a==="swap") openSheet(`<h3>Alternativa</h3><p class="muted" style="margin-top:0">Stesso movimento, stesse serie. Usa un peso più facile la prima volta.</p>
+        <div class="li" data-o="0"><span class="ic ${!e.alt?"c":""}"></span><span class="sp">${esc(r.n)}</span>${!e.alt?'<span class="muted">in scheda</span>':""}</div>
+        <div class="li" data-o="1"><span class="ic ${e.alt?"c":""}"></span><span class="sp">${esc(r.alt)}</span>${e.alt?'<span class="muted">scelta</span>':""}</div>`, sh=>{
+          sh.querySelectorAll("[data-o]").forEach(x=>x.onclick=()=>{ const alt=x.dataset.o==="1"; if(alt!==e.alt){ if(e.sets.length && !confirm("Hai già segnato serie su questo esercizio. Cambiare comunque?")) return; e.alt=alt; e.name=alt?r.alt:r.n; e.kg=null; save(); } closeSheet(); render(); }); });
+      if(a==="cue"){ const fk=figFor(e.name)||figFor(r.n), c=fk?GUIDE.cap[fk]:null;
+        openSheet(`<h3>${esc(e.name)}</h3>${fk?`<div class="fig">${GUIDE.figs[fk]}</div><p class="muted" style="margin:2px 0 8px;font-size:12px">chiaro = partenza · verde = arrivo · arancio = movimento</p>`:""}
+          <p style="margin-top:0">${esc(c?c.how:r.cue)}</p>${c?`<p class="muted"><b style="color:var(--amb)">Errore tipico:</b> ${esc(c.err)}</p>`:""}
+          ${r.alt&&!e.alt?`<p class="muted"><b>Alternativa:</b> ${esc(r.alt)}</p>`:""}`); }
+      if(a==="note") openSheet(`<h3>Nota · ${esc(e.name)}</h3><textarea id="nT" placeholder="Fastidi, regolazione della macchina, sensazioni…" style="min-height:110px">${esc(e.note)}</textarea>`, sh=>{
+        const t=sh.querySelector("#nT"); setTimeout(()=>t.focus(),60);
+        t.oninput=()=>{ e.note=t.value.trim(); save(); };
+      }, ()=>render());
     });
   }
   if(d.step>=n){
-    document.querySelectorAll(".scale").forEach(sc=>sc.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{ d[sc.dataset.k]=i+1; save(); render(); }));
+    document.querySelectorAll(".scale").forEach(sc=>sc.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{ d[sc.dataset.k]=i+1; save(); sc.querySelectorAll("button").forEach((x,j)=>x.classList.toggle("on",j===i)); }));
     $("#dNote").oninput=ev=>{ d.note=ev.target.value; save(); };
     $("#dDate").onchange=ev=>{ d.date=ev.target.value; save(); };
     $("#saveS").onclick=()=>{
       if(!d.ex.some(e=>e.sets.length)){ toast("Nessuna serie segnata"); return; }
       stopTimer(false);
       const dur=d.t0?Math.round((Date.now()-d.t0)/60000):null;
-      const rec={id:Date.now(),date:d.date,phase:d.phase,session:d.session,duration:dur,energy:d.energy,recovery:d.recovery,note:d.note,
-        ex:d.ex.map(e=>({name:e.name,alt:e.alt,feel:e.feel,note:e.note,sets:e.sets.map(x=>({kg:x.kg,rest:x.rest??null}))}))};
-      S.log.push(rec); S.log.sort((a,b)=>a.date.localeCompare(b.date));
-      const p=curPhase(); S.draft=newDraft(p,nextSession(p)); save(); toast("Seduta salvata"); setView("hist");
+      S.log.push({id:Date.now(),date:d.date,phase:d.phase,session:d.session,duration:dur,energy:d.energy,recovery:d.recovery,note:d.note,
+        ex:d.ex.map(e=>({name:e.name,alt:e.alt,feel:e.feel,note:e.note,sets:e.sets.map(x=>({kg:x.kg,rest:x.rest??null}))}))});
+      S.log.sort((a,b)=>a.date.localeCompare(b.date));
+      const p=curPhase(); S.draft=newDraft(p,nextSession(p)); save(); toast("Allenamento salvato"); diaryTab="hist"; setView("diary");
     };
   }
 }
+function openList(d,go){
+  openSheet(`<h3>Allenamento ${SNUM[d.session]}</h3>
+    <div class="li" data-go="-1"><span class="ic ${d.step>=0?"d":"c"}"></span>Riscaldamento</div>
+    ${d.ex.map((e,i)=>`<div class="li" data-go="${i}"><span class="ic ${e.sets.length>=e.target?"d":i===d.step?"c":""}"></span><span class="sp">${esc(e.name)}</span><span class="muted">${e.sets.length}/${e.target}</span></div>`).join("")}
+    <div class="li" data-go="${d.ex.length}"><span class="ic"></span>Defaticamento e salvataggio</div>`, sh=>{
+    sh.querySelectorAll("[data-go]").forEach(x=>x.onclick=()=>{ closeSheet(); go(+x.dataset.go); });
+  });
+}
 
-// ---------- sheet
-function openSheet(html, bind){ $("#sheetIn").innerHTML=html; $("#sheet").classList.add("on"); if(bind) bind($("#sheetIn")); }
-function closeSheet(){ $("#sheet").classList.remove("on"); }
-$("#sheet").onclick=ev=>{ if(ev.target.id==="sheet") closeSheet(); };
+// ---------- sheet: closes on any tap except inside text fields
+let sheetClose=null;
+function openSheet(html, bind, onClose){ $("#sheetIn").innerHTML=`<div class="grip"></div>${html}<div class="hint">tocca ovunque per chiudere</div>`; $("#sheet").classList.add("on"); sheetClose=onClose||null; if(bind) bind($("#sheetIn")); }
+function closeSheet(){ if(!$("#sheet").classList.contains("on")) return; $("#sheet").classList.remove("on"); const f=sheetClose; sheetClose=null; if(f) f(); }
+$("#sheet").addEventListener("click",ev=>{ if(ev.target.closest("textarea,input,select,[data-s],[data-go],[data-o],[data-list],#discard")) return; closeSheet(); });
 
-// ---------- smart rest timer (counts up, turns green at target)
+// ---------- smart rest timer
 let T={start:0,target:0,set:null,int:null,ready:false};
-function startTimer(target,set){ T={start:Date.now(),target,set,int:null,ready:false}; $("#timer").classList.add("on"); $("#timer").classList.remove("ready"); clearInterval(T.int); T.int=setInterval(tick,250); tick(); }
+function startTimer(target,set){ T={start:Date.now(),target,set,int:null,ready:false}; $("#timer").classList.add("on"); $("#timer").classList.remove("ready"); $("#main").classList.add("timerpad"); clearInterval(T.int); T.int=setInterval(tick,250); tick(); }
 function tick(){ const s=(Date.now()-T.start)/1000; $("#tVal").textContent=mmss(s);
   if(!T.ready && s>=T.target){ T.ready=true; $("#timer").classList.add("ready"); $("#tLbl").textContent="Pronto per la prossima"; vib([200,100,200]); }
   if(!T.ready) $("#tLbl").textContent="Pausa"; }
-function closeRest(){ if(T.set && T.start){ T.set.rest=Math.round((Date.now()-T.start)/1000); } }
-function stopTimer(record=true){ if(record) closeRest(); clearInterval(T.int); T.set=null; T.start=0; $("#timer").classList.remove("on","ready"); if(S.draft) save(); }
+function closeRest(){ if(T.set && T.start) T.set.rest=Math.round((Date.now()-T.start)/1000); }
+function stopTimer(record=true){ if(record) closeRest(); clearInterval(T.int); T.set=null; T.start=0; $("#timer").classList.remove("on","ready"); $("#main").classList.remove("timerpad"); if(S.draft) save(); }
 $("#tStop").onclick=()=>stopTimer(true);
 
-// ---------- history
-function renderHist(){
-  $("#hTitle").textContent="Storico";
-  // last 2 weeks strip (Mon-based)
-  const now=new Date(), dow=(now.getDay()+6)%7, mon=new Date(now); mon.setDate(now.getDate()-dow-7);
-  const byDate={}; S.log.forEach(s=>byDate[s.date]=(byDate[s.date]||"")+s.session);
+// ---------- food
+const MEALS=[
+ ["Colazione",["Yogurt greco 250 g, avena 60 g, banana, noci 20 g","Pane 80 g, 3 uova, un frutto","Latte o kefir 300 ml, avena 60 g, burro di arachidi 15 g, frutti di bosco"]],
+ ["Pranzo",["Pasta 100 g, pollo 150 g, verdure 200 g, olio 15 g","Riso 90 g, tonno al naturale 160 g, verdure, olio 15 g","Veg: pasta 70 g e legumi cotti 200 g, parmigiano 20 g, verdure, olio 15 g"]],
+ ["Spuntino",["Pane 60 g, ricotta 100 g, un frutto","Yogurt greco 170 g, un frutto, mandorle 15 g","Pane 60 g, bresaola 50 g o 2 uova sode"]],
+ ["Cena",["Salmone 150 g, patate 250 g, verdure 200 g, olio 10 g","Manzo magro 150 g, pane 100 g, verdure, olio 10 g","Frittata di 3 uova con verdure, patate 300 g, olio 10 g"]]];
+let mealSel=[0,0,0,0];
+function renderFood(){
+  $("#hTitle").textContent="Alimentazione";
+  let h=`<div class="kpi k3" style="grid-template-columns:repeat(3,1fr)"><div><span class="muted">kcal/giorno</span><b>2.300–2.500</b></div><div><span class="muted">proteine</span><b>130–160 g</b></div><div><span class="muted">grassi</span><b>65–80 g</b></div></div>
+  <p class="muted" style="margin:-2px 2px 12px">Stime di partenza, non obiettivi rigidi. Il resto dell'energia arriva dai carboidrati: pasta, pane, riso, patate, avena, frutta, legumi.</p>
+  <div class="card"><div class="hrow"><b>Giornata tipo</b><span class="muted">scegli una variante</span></div>
+  ${MEALS.map(([m,opts],i)=>`<div class="meal exrow"><div class="hrow"><b>${m}</b></div><div class="opts">${["Base","Var. 1","Var. 2"].map((t,j)=>`<button data-m="${i}" data-j="${j}" class="${mealSel[i]===j?"on":""}">${t}</button>`).join("")}</div><div class="muted" style="font-size:13.5px;color:var(--tx)">${esc(opts[mealSel[i]])}</div></div>`).join("")}
+  <p class="muted" style="margin:8px 0 0;font-size:12px">Pasta, riso e avena a secco; carne, pesce e patate a crudo. Una pizza a settimana con insalata ci sta.</p></div>
+  ${sec("cal","Adatta alla giornata",`<table class="tbl"><tr><td>Giorno di sala</td><td>Giornata tipo. Mattina: banana o pane e yogurt prima, colazione dopo. Sera: spuntino 1–2 ore prima, cena completa dopo.</td></tr><tr><td>Corso o corsa</td><td>+1 porzione di carboidrati (pane 60 g, oppure banana e avena 40 g) e più acqua.</td></tr><tr><td>Riposo</td><td>Stesse proteine; carboidrati un po’ più piccoli solo se hai meno fame.</td></tr></table>`,true)}
+  ${sec("leaf","Sostituzioni semplici",`<table class="tbl"><tr><td>Carboidrati</td><td>Pasta o riso 80–100 g secchi · pane 100–120 g · patate 300–400 g</td></tr><tr><td>Proteine</td><td>Carne magra 150 g · pesce 150–200 g · uova con latticini o legumi · legumi con cereali e yogurt</td></tr><tr><td>Grassi</td><td>Olio extravergine, frutta secca, semi</td></tr><tr><td>Frutta e verdura</td><td>Almeno 5 porzioni al giorno, colori diversi</td></tr></table>`)}
+  ${sec("pill","Nutrienti da non dimenticare",`<table class="tbl"><tr><td>Calcio</td><td>Latte, yogurt, formaggi, acque ricche di calcio</td></tr><tr><td>Ferro e B12</td><td>Carne, pesce, uova, latticini; ferro anche dai legumi con vitamina C</td></tr><tr><td>Vitamina C, folati</td><td>Agrumi, kiwi, broccoli, spinaci</td></tr><tr><td>Vit. D, omega-3</td><td>Pesce grasso e uova; integrazione solo con il medico</td></tr><tr><td>Magnesio, potassio</td><td>Legumi, noci, verdure, patate, frutta</td></tr></table>`)}
+  ${sec("drop","Abitudini",`<p style="margin:0">Bevi acqua durante tutta la giornata, di più con caldo e sudore. Limita alcol e salumi; alterna carne, pesce e legumi. Nessun integratore è obbligatorio. Se energia, sonno o prestazioni peggiorano, mangia di più e valuta un dietista. Con malattie renali o metaboliche, allergie o farmaci rilevanti, chiedi al medico.</p>`)}`;
+  $("#main").innerHTML=h;
+  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{ mealSel[+b.dataset.m]=+b.dataset.j; renderFood(); });
+}
+function sec(ic,title,body,open){ return `<details class="sec"${open?" open":""}><summary><svg class="ic" viewBox="0 0 24 24">${ICON[ic].replace(/^<svg viewBox="0 0 24 24">|<\/svg>$/g,"")}</svg>${title}</summary><div class="bd">${body}</div></details>`; }
+
+// ---------- guide
+function renderGuide(){
+  $("#hTitle").textContent="Guida";
+  const cat=GUIDE.catalog.map(g=>`<div style="margin-top:10px"><div class="kglbl" style="text-align:left">${esc(g.g)}</div>${g.rows.map(r=>`<div class="exrow" ${r.fig?`data-fig="${r.fig}" style="cursor:pointer"`:""}><b>${esc(r.n)}</b>${r.fig?'<span class="tag">figura ›</span>':""}<div class="muted">${esc(r.m)} · ${esc(r.k)}</div></div>`).join("")}</div>`).join("");
+  $("#main").innerHTML=`
+  ${sec("cal","Settimana tipo e corsi",`<table class="tbl"><tr><td>Lunedì</td><td>Allenamento 1</td></tr><tr><td>Martedì</td><td>Pilates o stretching facile (facoltativo)</td></tr><tr><td>Mercoledì</td><td>Allenamento 2</td></tr><tr><td>Giovedì</td><td>Camminata o riposo</td></tr><tr><td>Venerdì</td><td>Allenamento 3</td></tr><tr><td>Sabato</td><td>Corsa facile o un corso, quando previsto</td></tr><tr><td>Domenica</td><td>Riposo</td></tr></table>
+   <p class="muted">Corsi: mese 1 solo Pilates o stretching; dal mese 3 un corso a scelta; dal mese 7 al massimo uno impegnativo. Se la settimana è piena, togli prima il corso intenso o la corsa, mai la sala.</p>`,true)}
+  ${sec("up","Margine e progressione",`<p style="margin-top:0"><b>Margine</b> = ripetizioni che potresti ancora fare a fine serie. Scegli il peso che lo rispetta.</p><p>Quando un esercizio ti risulta <b>facile</b> per due allenamenti di fila, FitLab ti suggerisce di aumentare del minimo disponibile (2–5%).</p><p style="margin-bottom:0">Stanchezza che dura più allenamenti: per una settimana riduci le serie del 30–50%. Cambia fase solo con tecnica stabile, buon recupero e nessun dolore persistente.</p>`)}
+  ${sec("body","Catalogo esercizi",`<p class="muted" style="margin-top:0">Tutti gli esercizi e le varianti dell'anno. Tocca quelli con la figura per vederla.</p>${cat}`)}
+  ${sec("leaf","Mobilità e lavoro al PC",`<table class="tbl"><tr><td>Spalla davanti al petto</td><td>20–30″/lato</td></tr><tr><td>Petto alla parete</td><td>20–30″/lato</td></tr><tr><td>Posteriori coscia</td><td>20–30″/lato</td></tr><tr><td>Flessori dell’anca</td><td>20–30″/lato</td></tr><tr><td>Polpaccio al muro</td><td>20–30″/lato</td></tr><tr><td>Cat-cow</td><td>8–10</td></tr><tr><td>Rotazione toracica</td><td>6–8/lato</td></tr><tr><td>Respirazione diaframmatica</td><td>5 respiri</td></tr></table><p class="muted">Al PC: ogni 45–60′ alzati 2–5′ (camminata, 8–10 alzate dalla sedia, sollevamenti sulle punte). Sonno: 7–9 ore.</p>`)}
+  ${sec("run","Ritorno alla corsa",`<table class="tbl"><tr><td>Mese 1</td><td>1–2 camminate veloci da 20–25′</td></tr><tr><td>Mese 2</td><td>5′ cammino · 5–6 × (1′ corsa + 2′ cammino) · 5′ cammino</td></tr><tr><td>Mesi 3–4</td><td>Più minuti di corsa, uno step alla volta</td></tr><tr><td>Mesi 5–12</td><td>20–35′ facili, 1–2 volte a settimana</td></tr></table><p class="muted">Ritmo conversazionale. Non aumentare insieme corsa e lavoro delle gambe.</p>`)}
+  ${sec("stop","Quando fermarti",`<p class="warn" style="margin-top:0">Dolore al petto, svenimento, affanno insolito o sintomi neurologici: interrompi e chiama il 112.</p><p style="margin-bottom:0">Dolore articolare acuto o persistente: sospendi il movimento e chiedi un parere medico o fisioterapico. Se riprendi dopo una lunga pausa, fai prima la visita di idoneità.</p>`)}`;
+  document.querySelectorAll("[data-fig]").forEach(x=>x.onclick=()=>{ const k=x.dataset.fig,c=GUIDE.cap[k];
+    openSheet(`<h3>${esc(c.name)}</h3><div class="fig">${GUIDE.figs[k]}</div><p class="muted" style="margin:2px 0 8px;font-size:12px">chiaro = partenza · verde = arrivo · arancio = movimento</p><p style="margin-top:0">${esc(c.how)}</p><p class="muted"><b style="color:var(--amb)">Errore tipico:</b> ${esc(c.err)}</p>`); });
+}
+
+// ---------- diary (history + progress)
+let diaryTab="hist", progEx=null;
+function renderDiary(){
+  $("#hTitle").textContent="Diario";
+  const top=`<div class="seg2"><button data-t="hist" class="${diaryTab==="hist"?"on":""}">Storico</button><button data-t="prog" class="${diaryTab==="prog"?"on":""}">Progressi</button></div>`;
+  $("#main").innerHTML=top+(diaryTab==="hist"?histHTML():progHTML());
+  document.querySelectorAll(".seg2 button").forEach(b=>b.onclick=()=>{ diaryTab=b.dataset.t; renderDiary(); });
+  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{ if(confirm("Eliminare questo allenamento?")){ S.log=S.log.filter(s=>String(s.id)!==b.dataset.del); save(); renderDiary(); } });
+  const ps=$("#pSel"); if(ps) ps.onchange=ev=>{ progEx=ev.target.value; renderDiary(); };
+}
+function histHTML(){
+  const n=new Date(), dow=(n.getDay()+6)%7, mon=new Date(n); mon.setDate(n.getDate()-dow-7);
+  const byDate={}; S.log.forEach(s=>byDate[s.date]=(byDate[s.date]||"")+SNUM[s.session]);
   let wk='<div class="week">'+["L","M","M","G","V","S","D"].map(x=>`<span>${x}</span>`).join("");
   for(let k=0;k<14;k++){ const dd=new Date(mon); dd.setDate(mon.getDate()+k); const key=iso(dd);
     wk+=`<span><b class="${byDate[key]?"on":""} ${key===today()?"td":""}">${byDate[key]||dd.getDate()}</b></span>`; }
   wk+="</div>";
   const thisMonth=S.log.filter(s=>s.date.slice(0,7)===today().slice(0,7)).length;
-  let h=`<div class="card">${wk}<div class="muted" style="margin-top:8px">Questo mese: <b style="color:var(--tx)">${thisMonth}</b> sedute · obiettivo 12–13</div></div>`;
-  if(!S.log.length){ $("#main").innerHTML=h+`<p class="muted">Le sedute salvate compariranno qui con durata, carichi, sensazioni e note.</p>`; return; }
-  h+=[...S.log].reverse().map(s=>{
+  let h=`<div class="card">${wk}<div class="muted" style="margin-top:8px">Questa settimana <b style="color:var(--tx)">${doneThisWeek().size} di 3</b> · questo mese <b style="color:var(--tx)">${thisMonth}</b> allenamenti</div></div>`;
+  if(!S.log.length) return h+`<p class="muted">Gli allenamenti salvati compariranno qui con durata, pesi, sensazioni, pause e note.</p>`;
+  return h+[...S.log].reverse().map(s=>{
     const prev=[...S.log].reverse().find(p=>p.session===s.session && p.date<s.date && p.phase===s.phase);
     let delta=0; if(prev) s.ex.forEach(e=>{ const pe=prev.ex.find(x=>x.name===e.name); if(pe) delta+=topKg(e)-topKg(pe); });
     const nSets=s.ex.reduce((a,e)=>a+e.sets.length,0), notes=s.ex.filter(e=>e.note);
     return `<div class="card hist"><details><summary>
-      <div class="hrow"><b>${fmtDate(s.date)} · Seduta ${s.session}</b>${prev?`<span class="${delta>0?"up":delta<0?"dn":"muted"}">${delta>0?"+":""}${Math.round(delta*10)/10||"="} ${delta?"kg":""}</span>`:""}</div>
+      <div class="hrow"><b>${fmtDate(s.date)} · Allenamento ${SNUM[s.session]}</b>${prev?`<span class="${delta>0?"up":delta<0?"dn":"muted"}">${delta>0?"+":""}${delta?fmtKg(delta)+" kg":"="}</span>`:""}</div>
       <div class="muted">${s.duration?s.duration+" min · ":""}${nSets} serie${s.energy?" · energia "+s.energy:""}${s.recovery?" · recupero "+s.recovery:""}</div>
       ${s.note?`<div class="muted" style="margin-top:4px">“${esc(s.note)}”</div>`:""}${notes.length?`<div class="muted" style="margin-top:2px">${notes.length} note sugli esercizi</div>`:""}
     </summary>
-    <table>${s.ex.filter(e=>e.sets.length||e.note).map(e=>`<tr><td><b>${esc(e.name)}</b>${e.feel?` <span class="muted">· ${e.feel}</span>`:""}${e.note?`<br><span class="muted">${esc(e.note)}</span>`:""}</td><td>${e.sets.every(x=>x.kg==="")?e.sets.length+" serie":e.sets.map(x=>kgOf(x)||"–").join(" · ")+" kg"}${e.sets.some(x=>x.rest)?`<br><span style="font-size:11px">pause ${e.sets.filter(x=>x.rest).map(x=>mmss(x.rest)).join(" · ")}</span>`:""}</td></tr>`).join("")}</table>
-    <button class="lnk" data-del="${s.id}" style="color:var(--red)">Elimina seduta</button></details></div>`;}).join("");
-  $("#main").innerHTML=h;
-  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{ if(confirm("Eliminare questa seduta?")){ S.log=S.log.filter(s=>String(s.id)!==b.dataset.del); save(); render(); } });
+    <table>${s.ex.filter(e=>e.sets.length||e.note).map(e=>`<tr><td><b>${esc(e.name)}</b>${e.feel?` <span class="muted">· ${e.feel}</span>`:""}${e.note?`<br><span class="muted">${esc(e.note)}</span>`:""}</td><td>${e.sets.every(x=>x.kg==="")?e.sets.length+" serie":e.sets.map(x=>kgOf(x)?fmtKg(kgOf(x)):"–").join(" · ")+" kg"}${e.sets.some(x=>x.rest)?`<br><span style="font-size:11px">pause ${e.sets.filter(x=>x.rest).map(x=>mmss(x.rest)).join(" · ")}</span>`:""}</td></tr>`).join("")}</table>
+    <button class="lnk" data-del="${s.id}" style="color:var(--red)">Elimina</button></details></div>`;}).join("");
 }
-
-// ---------- progress
-let progEx=null;
-function renderProg(){
-  $("#hTitle").textContent="Progressi";
+function progHTML(){
   const names=[...new Set(S.log.flatMap(s=>s.ex.filter(e=>e.sets.some(x=>kgOf(x)>0)).map(e=>e.name)))].sort((a,b)=>a.localeCompare(b,"it"));
-  if(!names.length){ $("#main").innerHTML=`<div class="card"><p style="margin:0">Qui vedrai, per ogni esercizio:</p><ul class="chk muted"><li>il carico di oggi e la crescita in % dall'inizio</li><li>il grafico del carico massimo seduta dopo seduta, con il record</li><li>il confronto tra gli esercizi principali</li></ul><p class="muted" style="margin-bottom:0">Compare dopo la prima seduta salvata.</p></div>`; return; }
+  if(!names.length) return `<div class="card"><p style="margin:0">Qui vedrai, per ogni esercizio:</p><ul class="chk muted"><li>il peso di oggi e la crescita in % dall'inizio</li><li>il grafico del peso massimo allenamento dopo allenamento, con il record</li><li>il confronto tra gli esercizi principali</li></ul><p class="muted" style="margin-bottom:0">Compare dopo il primo allenamento salvato.</p></div>`;
   if(!names.includes(progEx)){ const ls=S.log[S.log.length-1]; const f=ls&&ls.ex.find(e=>e.sets.some(x=>kgOf(x)>0)); progEx=f?f.name:names[0]; }
-  const pct = n => { const h=exHistory(n).reverse(); if(h.length<2) return null; const a=topKg(h[0]), b=topKg(h[h.length-1]); return a?Math.round((b-a)/a*100):null; };
-  const pts=exHistory(progEx).reverse().map(e=>({d:e.date,kg:topKg(e)}));
-  const best=Math.max(...pts.map(p=>p.kg)), p0=pct(progEx);
-  let chart="";
-  if(pts.length){
-    const W=320,H=160,P=26, ys=pts.map(p=>p.kg), mn=Math.min(...ys), mx=Math.max(...ys), rg=(mx-mn)||1;
-    const X=i=>P+(pts.length===1?(W-2*P)/2:i*(W-2*P)/(pts.length-1)), Y=v=>H-P-(v-mn)/rg*(H-2*P-10);
-    const bi=ys.lastIndexOf(mx);
-    chart=`<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="0"><stop offset="0" stop-color="#b5f723"/><stop offset="1" stop-color="#01e9f7"/></linearGradient></defs>
-      <line x1="${P}" y1="${H-P}" x2="${W-P}" y2="${H-P}" stroke="#262d38"/>
-      <polyline fill="none" stroke="url(#g)" stroke-width="2.5" stroke-linejoin="round" points="${pts.map((p,i)=>X(i)+","+Y(p.kg)).join(" ")}"/>
-      ${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.kg)}" r="${i===bi?4.5:3}" fill="${i===bi?"#b5f723":"#01e9f7"}"/>`).join("")}
-      <text x="${X(bi)}" y="${Y(mx)-9}" text-anchor="middle" font-size="10" fill="#b5f723">record ${mx}</text>
-      <text x="${P}" y="${H-8}" font-size="10" fill="#8e99a8">${fmtDate(pts[0].d,{day:"numeric",month:"short"})}</text>
-      <text x="${W-P}" y="${H-8}" font-size="10" fill="#8e99a8" text-anchor="end">${fmtDate(pts[pts.length-1].d,{day:"numeric",month:"short"})}</text></svg>`;
-  }
+  const pct=n=>{ const h=exHistory(n).reverse(); if(h.length<2) return null; const a=topKg(h[0]),b=topKg(h[h.length-1]); return a?Math.round((b-a)/a*100):null; };
+  const pts=exHistory(progEx).reverse().map(e=>({d:e.date,kg:topKg(e)})).filter(p=>p.kg>0);
+  const ys=pts.map(p=>p.kg), mx=Math.max(...ys), mn=Math.min(...ys), p0=pct(progEx);
+  const W=320,H=160,P=26,rg=(mx-mn)||1, X=i=>P+(pts.length===1?(W-2*P)/2:i*(W-2*P)/(pts.length-1)), Y=v=>H-P-(v-mn)/rg*(H-2*P-10), bi=ys.lastIndexOf(mx);
+  const chart=`<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="0"><stop offset="0" stop-color="#b5f723"/><stop offset="1" stop-color="#01e9f7"/></linearGradient></defs>
+    <line x1="${P}" y1="${H-P}" x2="${W-P}" y2="${H-P}" stroke="#262d38"/>
+    <polyline fill="none" stroke="url(#g)" stroke-width="2.5" stroke-linejoin="round" points="${pts.map((p,i)=>X(i)+","+Y(p.kg)).join(" ")}"/>
+    ${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.kg)}" r="${i===bi?4.5:3}" fill="${i===bi?"#b5f723":"#01e9f7"}"/>`).join("")}
+    <text x="${X(bi)}" y="${Y(mx)-9}" text-anchor="middle" font-size="10" fill="#b5f723">record ${fmtKg(mx)}</text>
+    <text x="${P}" y="${H-8}" font-size="10" fill="#8e99a8">${fmtDate(pts[0].d,{day:"numeric",month:"short"})}</text>
+    <text x="${W-P}" y="${H-8}" font-size="10" fill="#8e99a8" text-anchor="end">${fmtDate(pts[pts.length-1].d,{day:"numeric",month:"short"})}</text></svg>`;
   const main=["Panca piana con manubri","Rematore con petto appoggiato","Rematore ai cavi (pulley)","Leg press","Stacco rumeno con manubri","Chest press","Lat machine avanti"].filter(n=>names.includes(n));
-  $("#main").innerHTML=`<select class="f" id="pSel">${names.map(n=>`<option ${n===progEx?"selected":""}>${esc(n)}</option>`).join("")}</select>
-   <div class="kpi" style="margin-top:10px"><div><span class="muted">ultimo</span><b>${pts[pts.length-1].kg} kg</b></div><div><span class="muted">dall'inizio</span><b class="${p0>0?"up":""}">${p0==null?"–":(p0>0?"+":"")+p0+"%"}</b></div></div>
-   <div class="card chart">${chart}<div class="muted">Carico massimo per seduta · ${pts.length} sedute · record ${best} kg</div></div>
+  return `<select class="f" id="pSel">${names.map(n=>`<option ${n===progEx?"selected":""}>${esc(n)}</option>`).join("")}</select>
+   <div class="kpi" style="grid-template-columns:1fr 1fr;margin-top:10px"><div><span class="muted">ultimo</span><b>${fmtKg(ys[ys.length-1])} kg</b></div><div><span class="muted">dall'inizio</span><b class="${p0>0?"up":""}">${p0==null?"–":(p0>0?"+":"")+p0+"%"}</b></div></div>
+   <div class="card chart">${chart}<div class="muted">Peso massimo per allenamento · ${pts.length} allenamenti</div></div>
    ${main.length?`<div class="card"><div class="muted" style="margin-bottom:6px">Esercizi principali, dall'inizio</div>${main.map(n=>{const v=pct(n);return `<div class="hrow" style="padding:4px 0"><span>${esc(n)}</span><span class="${v>0?"up":"muted"}">${v==null?"–":(v>0?"+":"")+v+"%"}</span></div>`;}).join("")}</div>`:""}`;
-  $("#pSel").onchange=ev=>{ progEx=ev.target.value; render(); };
 }
 
 // ---------- settings
 function renderSet(){
-  $("#hTitle").textContent="Impostazioni";
+  $("#hTitle").textContent="Opzioni";
   const m=monthIndex();
   $("#main").innerHTML=`<div class="card">
     <label class="l" style="margin-top:0">Data di inizio del percorso</label><input class="f" type="date" id="sStart" value="${S.settings.start||""}">
-    <p class="muted">Il giorno della tua prima seduta. Da qui FitLab calcola il mese e ti mostra la scheda giusta. ${m?`<b style="color:var(--tx)">Oggi sei al mese ${m}.</b>`:""}</p>
+    <p class="muted">Il giorno del tuo primo allenamento. Da qui FitLab calcola settimana e mese e ti mostra la scheda giusta. ${m?`<b style="color:var(--tx)">Oggi: settimana ${weekIndex()}, mese ${m}.</b>`:""}</p>
     <label class="l">Fase</label><select class="f" id="sPhase"><option value="">Automatica (consigliato)</option>${DATA.phases.map((p,i)=>`<option value="${i}" ${S.settings.phase===i?"selected":""}>${p.mesi} · ${p.titolo}</option>`).join("")}</select>
     <p class="muted">Cambiala solo per ripetere o anticipare una fase. ${esc(DATA.phases[curPhase()].rot)}</p>
     ${m?"":'<button class="btn" id="startNow" style="margin-top:6px">Inizio oggi</button>'}</div>
   <div class="card"><b>Backup</b><p class="muted">I dati sono salvati solo su questo telefono. Esporta ogni settimana e salva il file su iCloud Drive.</p>
-    <button class="btn" id="exJ">Esporta backup</button><div style="height:8px"></div>
+    <button class="btn sec" id="exJ">Esporta backup</button><div style="height:8px"></div>
     <button class="btn sec" id="exC">Esporta per Excel (CSV)</button><div style="height:8px"></div>
-    <label class="btn sec" style="display:block;text-align:center">Importa backup<input type="file" id="imJ" accept=".json,application/json" hidden></label></div>
-  <div class="card"><p class="muted" style="margin-top:0">${S.log.length} sedute salvate · FitLab versione ${VERSION}</p><button class="btn dng" id="reset">Cancella tutti i dati</button></div>`;
+    <label class="btn sec" style="text-align:center">Importa backup<input type="file" id="imJ" accept=".json,application/json" hidden></label></div>
+  <div class="card"><p class="muted" style="margin-top:0">${S.log.length} allenamenti salvati · FitLab versione ${VERSION}</p><button class="btn dng" id="reset">Cancella tutti i dati</button></div>`;
   const resetDraft=()=>{ if(S.draft && !S.draft.ex.some(e=>e.sets.length)) S.draft=null; };
   $("#sStart").onchange=ev=>{ S.settings.start=ev.target.value; resetDraft(); save(); render(); };
   if($("#startNow")) $("#startNow").onclick=()=>{ S.settings.start=today(); resetDraft(); save(); toast("Buon inizio!"); setView("train"); };
   $("#sPhase").onchange=ev=>{ S.settings.phase=ev.target.value===""?null:+ev.target.value; resetDraft(); save(); render(); };
   $("#exJ").onclick=()=>download(`fitlab-backup-${today()}.json`,JSON.stringify({app:"FitLab",version:2,...S},null,1),"application/json");
   $("#exC").onclick=()=>{
-    const rows=[["data","fase","seduta","durata min","esercizio","serie","kg","pausa s","sensazione","nota esercizio","energia","recupero","nota seduta"]];
-    S.log.forEach(s=>s.ex.forEach(e=>e.sets.forEach((x,j)=>rows.push([s.date,DATA.phases[s.phase].mesi,s.session,s.duration??"",e.name,j+1,x.kg,x.rest??"",j===0?e.feel||"":"",j===0?e.note:"",s.energy??"",s.recovery??"",s.note]))));
+    const rows=[["data","fase","allenamento","durata min","esercizio","serie","kg","pausa s","sensazione","nota esercizio","energia","recupero","nota"]];
+    S.log.forEach(s=>s.ex.forEach(e=>e.sets.forEach((x,j)=>rows.push([s.date,DATA.phases[s.phase].mesi,SNUM[s.session],s.duration??"",e.name,j+1,x.kg,x.rest??"",j===0?e.feel||"":"",j===0?e.note:"",s.energy??"",s.recovery??"",s.note]))));
     download(`fitlab-${today()}.csv`,"\ufeff"+rows.map(r=>r.map(c=>`"${String(c??"").replace(/"/g,'""')}"`).join(";")).join("\n"),"text/csv");
   };
   $("#imJ").onchange=async ev=>{
     const f=ev.target.files[0]; if(!f) return;
     try{ const o=JSON.parse(await f.text()); if(!Array.isArray(o.log)) throw 0;
-      if(!confirm(`Importare ${o.log.length} sedute? I dati attuali verranno sostituiti.`)) return;
+      if(!confirm(`Importare ${o.log.length} allenamenti? I dati attuali verranno sostituiti.`)) return;
       S={settings:o.settings||S.settings,log:o.log,draft:null}; save(); toast("Backup importato"); render();
     }catch(e){ toast("File non valido"); }
   };
@@ -427,6 +543,10 @@ async function download(name,text,type){
   if(navigator.canShare && navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file],title:name}); return; }catch(e){ if(e.name==="AbortError") return; } }
   const a=document.createElement("a"); a.href=URL.createObjectURL(file); a.download=name; document.body.appendChild(a); a.click(); a.remove();
 }
+
+// ---------- no zoom (double tap / pinch)
+document.addEventListener("gesturestart",e=>e.preventDefault());
+document.addEventListener("dblclick",e=>e.preventDefault());
 
 // ---------- splash
 function hideSplash(){ const s=$("#splash"); if(!s||s.classList.contains("out")) return; s.classList.add("out"); setTimeout(()=>s.remove(),700); }
