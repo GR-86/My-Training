@@ -770,15 +770,22 @@ function playMotion2(text, big, opt){
         <path class="mo2path" fill="none" stroke="url(#mo2g)" stroke-linecap="round" filter="url(#mo2glow)" opacity="0"/></svg>`;
     const bg = host.querySelector(".mo2bg"), logo = host.querySelector(".mo2logo"), tx = host.querySelector(".mo2txt"), path = host.querySelector(".mo2path");
     const letters = [...String(text)].map(ch => { const s = document.createElement("span"); s.textContent = ch === " " ? "\u00a0" : ch; tx.appendChild(s); return s; });
-    let fin = false, raf = 0;
+    let fin = false, raf = 0, SAFE = 0, onHide = null;
     const anims = [];
-    const end = () => { if(fin) return; fin = true; cancelAnimationFrame(raf); anims.forEach(a => { try{ a.cancel(); }catch(e){} }); host.remove(); done(); };
+    const end = () => { if(fin) return; fin = true; cancelAnimationFrame(raf); clearTimeout(SAFE); document.removeEventListener("visibilitychange", onHide); anims.forEach(a => { try{ a.cancel(); }catch(e){} }); host.remove(); done(); };
     host.onclick = () => { if(fin) return; host.animate([{opacity:1},{opacity:0}], {duration:220, fill:"forwards"}).onfinish = end; };
+    SAFE = setTimeout(end, ((big ? 5450 : 2850) * (opt.slow || 1)) + 2500);   // never leave the queue waiting
+    onHide = () => { if(document.hidden) end(); };
+    document.addEventListener("visibilitychange", onHide);
+
     const reduce = typeof reduceMotion === "function" ? reduceMotion() : matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const fontReady = (document.fonts && document.fonts.load) ? Promise.race([document.fonts.load(`40px '${font}'`), new Promise(r => setTimeout(r, 500))]) : Promise.resolve();
     fontReady.then(() => {
       if(fin) return;
+      try{ run(); }catch(err){ try{ tx.style.left = "50%"; tx.style.top = "50%"; tx.style.transform = "translate(-50%,-50%)"; host.animate([{opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.85},{opacity:0}], {duration:2200, fill:"forwards"}).onfinish = end; bg.style.opacity = 1; if(logo) logo.style.opacity = 0; }catch(e){ end(); } }
+    }).catch(end);
+    function run(){
       // ----- layout
       const logoH = big ? Math.min(H * .25, W * .44, 230) : 0;
       const cy = big ? H * .4 : H * .5;
@@ -803,8 +810,14 @@ function playMotion2(text, big, opt){
         d += ` C${cx + R},${cy - R * .55} ${cx + R * 1.25},${cy - R * .95} ${cx + R * 1.9},${cy - R * .95} L${W + 400},${cy - R * .95}`; seg.push(d);
       } else { d += ` L${W + 400},${ty}`; seg.push(d); }
       path.setAttribute("d", d);
-      const meas = s => { const p = document.createElementNS(NS, "path"); p.setAttribute("d", s); return p.getTotalLength(); };
-      const L = seg.map(meas);                                  // cumulative lengths
+      const svgEl = host.querySelector(".mo2svg");
+      const meas = s => { let l = 0; try{ const p = document.createElementNS(NS, "path"); p.setAttribute("d", s); svgEl.appendChild(p); l = p.getTotalLength(); p.remove(); }catch(e){} return l; };
+      let L = seg.map(meas);
+      if(!(L[L.length - 1] > 0)){                          // fallback: lengths worked out by hand
+        const est = [tw]; if(big){ est.push(est[0] + Math.hypot(cx + R - x1, ty - cy) * 1.25); est.push(est[1] + 2 * Math.PI * R); est.push(est[2] + R * 1.6 + (W + 400 - cx - R * 1.9)); }
+        else est.push(tw + (W + 400 - x1));
+        L = est;
+      }                                  // cumulative lengths
       const total = L[L.length - 1];
       const lineW = Math.max(3, fs * .09);
       const setWin = (head, len, w, op) => {                    // visible window [head-len, head] of the path
@@ -813,7 +826,8 @@ function playMotion2(text, big, opt){
         path.setAttribute("stroke-dashoffset", -st);
         path.setAttribute("stroke-width", w); path.setAttribute("opacity", op);
       };
-      const A = (el, k, o) => { const a = el.animate(k, o); anims.push(a); return a; };
+      const SP = opt.slow || 1;                                 // preview only: slow motion
+      const A = (el, k, o) => { o = Object.assign({}, o); if(o.duration) o.duration *= SP; const a = el.animate(k, o); anims.push(a); return a; };
 
       if(reduce){
         A(host, [{opacity:0}, {opacity:1, offset:.12}, {opacity:1, offset:.88}, {opacity:0}], {duration: big ? 2600 : 1800, fill:"forwards"}).onfinish = end;
@@ -823,6 +837,7 @@ function playMotion2(text, big, opt){
       const T = big
         ? {bgIn:0, logoIn:120, lettersIn:520, flat:2650, flatD:280, wrap:2930, wrapD:1350, exit:4280, exitD:1050, out:4750, end:5450}
         : {bgIn:0, logoIn:0, lettersIn:120, flat:1750, flatD:240, wrap:1990, wrapD:0, exit:1990, exitD:760, out:2300, end:2850};
+      Object.keys(T).forEach(k => T[k] *= SP);
       A(bg, [{opacity:0}, {opacity:1}], {duration:260, fill:"forwards"});
       if(logo){
         A(logo, [{opacity:0, transform:"translate(-50%,-50%) scale(.55) rotate(-8deg)", filter:"drop-shadow(0 0 0 rgba(67,224,140,0))"},
@@ -831,7 +846,7 @@ function playMotion2(text, big, opt){
           {duration:720, delay:T.logoIn, easing:"cubic-bezier(.2,.7,.2,1)", fill:"both"});
       }
       // letters: from the left, one after the other, with a short skid as they stop
-      const n = letters.length, stag = Math.min(45, 520 / n);
+      const n = letters.length, stag = Math.min(45, 520 / n) * SP;
       letters.forEach((s, i) => {
         A(s, [{transform:`translateX(${-W * .9 - 40 * i}px) skewX(-28deg)`, opacity:0},
               {transform:"translateX(6px) skewX(8deg)", opacity:1, offset:.78},
@@ -869,12 +884,12 @@ function playMotion2(text, big, opt){
         raf = requestAnimationFrame(loop);
       };
       raf = requestAnimationFrame(loop);
-    });
+    }
   });
 }
 
 // ===== FitLab app v4 (prototype) =====
-const VERSION = "4.8 prototipo · 23/12/2026";
+const VERSION = "4.9 prototipo · 23/12/2026";
 const KEY = "fitlab.v2", OLDKEY = "allenamento.v1", SKEY = "fitlab.sync";
 const SNUM = {A:1,B:2,C:3};
 const $ = s => document.querySelector(s);
