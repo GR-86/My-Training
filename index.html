@@ -444,6 +444,18 @@ body.focus main{padding-bottom:calc(env(safe-area-inset-bottom) + 24px)}
 
 .reps .blbl .mg{display:block;font-size:11.5px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--mu);margin-top:2px}
 .reps .blbl{display:flex;flex-direction:column;align-items:flex-start;flex:1;min-width:0;line-height:1.2}
+/* livello: la scritta entra lettera per lettera, la linea si ferma sotto */
+.lvw{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;margin:0 -18px;padding:0 18px}
+.lvl{color:var(--mu);font-size:15px;margin-bottom:6px}
+.ob .lvt{font-family:FLDisplay,Impact,sans-serif;font-weight:400;font-size:min(23vw,104px);line-height:1.1;letter-spacing:.03em;text-transform:uppercase;margin:0;white-space:nowrap}
+.lvt span{display:inline-block;background-image:linear-gradient(90deg,#c6f23c,#43e08c 50%,#1fd0ea);-webkit-background-clip:text;background-clip:text;color:transparent;animation:lvfly .62s cubic-bezier(.22,.9,.3,1) calc(.15s + var(--i)*.045s) both}
+.lvb{display:block;width:min(62vw,280px);height:5px;border-radius:5px;margin-top:14px;background:linear-gradient(90deg,#c6f23c,#43e08c 50%,#1fd0ea);box-shadow:0 0 14px rgba(67,224,140,.5);transform-origin:0 50%;animation:lvdraw .5s cubic-bezier(.2,.7,.2,1) 1s both}
+.lvw .notice{margin-top:28px;animation:lvin .4s 1.4s both}
+.obin.lv .foot{margin-top:0;animation:lvin .4s 1.4s both}
+@keyframes lvfly{0%{transform:translateX(-90vw) skewX(-28deg);opacity:0}78%{transform:translateX(6px) skewX(8deg);opacity:1}100%{transform:none;opacity:1}}
+@keyframes lvdraw{from{transform:scaleX(0);opacity:0}to{transform:none;opacity:1}}
+@keyframes lvin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.lvt span,.lvb,.lvw .notice,.obin.lv .foot{animation:none}}
 </style>
 </head>
 <body>
@@ -621,10 +633,10 @@ function sessionFor(plan, path, week, k, opt={}){
 }
 function warmFor(focus, sq, mob, ses){
   const first=ses.items.find(x=>x.role==="M");
-  const list = mob ? ["È il primo passo dell’allenamento: la trovi subito dopo"] : focus==="lower" ? ["Oscillazioni della gamba ×10 per lato","Ponte glutei ×10","Affondo indietro con rotazione ×5 per lato"]
+  const list = mob ? ["È il primo passo dell’allenamento"] : focus==="lower" ? ["Oscillazioni della gamba ×10 per lato","Ponte glutei ×10","Affondo indietro con rotazione ×5 per lato"]
     : focus==="upper" ? ["Circonduzioni delle braccia ×10","Aperture con elastico o a vuoto ×15","Cat-cow ×8"] : ["Circonduzioni delle braccia ×10","Squat a vuoto lento ×8","Cat-cow ×8"];
-  return {gen:ses.minimal||mob?"3′":"4′", mob:list, first:sq?null:first?first.name:null,
-    ramp: sq ? "Squat con bilanciere: 3 serie leggere da 8, 5 e 3 ripetizioni, con peso crescente. Altri gruppi grandi: 1–2 serie leggere da 8 sul primo esercizio" : "1–2 serie da 8 ripetizioni con circa metà del peso, sul primo esercizio di ogni gruppo grande"};
+  return {gen:ses.minimal||mob?"3′":"4′", mob:list, first:null,
+    ramp: sq ? "Squat: 8, 5 e 3 ripetizioni leggere, con peso crescente. Altri muscoli: 8 ripetizioni a metà peso" : "8 ripetizioni a metà peso, sul primo esercizio di ogni muscolo"};
 }
 function minimalize(ses){
   const got=new Set(); const keep=ses.items.filter(x=>x.role==="M").filter(x=>{ const g=GRP[x.sch][0]; if(got.has(g) || g==="Polpacci" || (ses.goal==="sal"&&g==="Femorali") || REAR.test(x.name)) return false; got.add(g); return true; }).slice(0,3);
@@ -789,7 +801,7 @@ function playMotion2(text, big, opt){
 }
 
 // ===== FitLab app v4 (prototype) =====
-const VERSION = "6.0 prototipo · 24/12/2026";
+const VERSION = "6.2 prototipo · 24/12/2026";
 const PLANV = 6;   // version of the schedules: a path made with older schedules has to be set up again
 const KEY = "fitlab.v2", OLDKEY = "allenamento.v1", SKEY = "fitlab.sync";
 const SNUM = {A:1,B:2,C:3};
@@ -1033,35 +1045,32 @@ function blockedCard(){
 const warnStop = () => `<p class="muted" style="font-size:12.5px">Dolore al petto, svenimento, affanno improvviso: chiama il 112.</p>`;
 function renderTrain(){
   if(!FREE){
-    if(!S.mode){ $("#hTitle").textContent="FitLab"; $("#main").innerHTML=`<div class="stack"><p class="muted">Imposta il tuo percorso per iniziare.</p><button class="btn" id="obGo">Imposta il percorso</button></div>`; $("#obGo").onclick=()=>startOnboarding("new"); return; }
+    if(!S.mode){ $("#hTitle").textContent="FitLab"; $("#main").innerHTML=`<div class="stack"><button class="btn" id="obGo">Imposta il percorso</button></div>`; $("#obGo").onclick=()=>startOnboarding("new"); return; }
     if(S.mode==="plan" && pending()){ $("#hTitle").textContent="Il tuo percorso"; $("#main").innerHTML=blockedCard(); bindBlocked(); return; }
-    if(S.mode==="plan" && !S.plan){ $("#hTitle").textContent="Il tuo percorso"; $("#main").innerHTML=`<div class="stack">${S.renew?`<div class="card"><p style="margin-top:0"><b>Le schede sono nuove.</b> FitLab ha rifatto tutti i percorsi: imposta il tuo per iniziare. Diario, pesi e progressi restano.</p><p class="muted" style="margin-bottom:0">I pesi che hai già usato saranno proposti anche nelle nuove schede.</p></div>`:"<p>Il percorso non è ancora impostato.</p>"}<button class="btn" id="obGo">Imposta il percorso</button></div>`; $("#obGo").onclick=()=>startOnboarding("plan"); return; }
+    if(S.mode==="plan" && !S.plan){ $("#hTitle").textContent="Il tuo percorso"; $("#main").innerHTML=`<div class="stack">${S.renew?`<div class="card"><p style="margin-top:0"><b>Le schede sono nuove.</b> Imposta il tuo percorso: diario e pesi restano.</p></div>`:"<p>Il percorso non è ancora impostato.</p>"}<button class="btn" id="obGo">Imposta il percorso</button></div>`; $("#obGo").onclick=()=>startOnboarding("plan"); return; }
     if(S.mode==="plan" && planWeek()!=null && planWeek()>S.plan.dur && !S.draft){ $("#hTitle").textContent="Percorso completato";
       $("#main").innerHTML=`<div class="stack"><div class="card" style="text-align:center"><div class="exname">Percorso completato</div><p class="muted">${planLog().length} allenamenti in ${S.plan.dur} settimane. I progressi sono nel Diario.</p></div><button class="btn" id="obGo">Inizia un nuovo percorso</button></div>`; $("#obGo").onclick=()=>startOnboarding("plan"); return; }
     if(S.mode==="plan" && askReturn()) return;
   }
   const {d,free}=ctx(), ses=d.ses, n=ses.items.length;
-  $("#hTitle").textContent=free?"Fuori programma":ses.title;
+  $("#hTitle").textContent=free?"Fuori programma":d.step<0?"Allenamento di oggi":ses.title;
   const isDone=e=>e.sets.length>=e.target;
   let h="";
   if(d.step<0){
-    const w=ses.warm, info=BT[ses.type]?BT[ses.type].d:"";
-    const kindTxt={deload:"Settimana di scarico: meno serie e circa il 10% di peso in meno, per recuperare.", cons:"Ultima settimana: chiudi il percorso con meno serie e pesi più leggeri.", cal:"Settimana di calibrazione: meno serie, per trovare i pesi giusti.", load:ses.first?"Prima settimana della fase: lascia una ripetizione in più del solito e trova i pesi giusti.":""}[ses.kind]||"";
+    const w=ses.warm;
     h=`<div class="stack">${healthOld()?`<div class="notice"><b>È passato un anno</b> dalle domande sulla salute. <button class="lnk" id="hChg2">Rispondi di nuovo</button></div>`:""}
      ${proCard()}
-     <div class="intro"><div class="muted">${ses.minimal?"seduta minima · circa 20′":ses.est?`circa ${ses.est} minuti`:""}</div><div class="exname">${esc(ses.title)}</div>${ses.sub?`<div class="muted" style="margin-top:2px">${esc(ses.sub)}</div>`:""}
-      ${info?`<p class="sub">${esc(info)}</p>`:""}${kindTxt?`<div class="badge cy" style="white-space:normal">${kindTxt}</div>`:""}
-      ${S.ret&&S.ret.until>=today()&&!free?`<div class="badge am" style="white-space:normal">Rientro: meno serie e pesi più leggeri fino al ${fmtDate(S.ret.until,{day:"numeric",month:"short"})}</div>`:""}
-      ${ses.cuts.length?`<details class="cuts"><summary>Adattata a te ›</summary>${ses.cuts.map(c=>`<div>· ${esc(c)}</div>`).join("")}</details>`:""}</div>
+     <div class="intro"><div class="exname">${esc(ses.title)}</div>
+${ses.cuts.length?`<details class="cuts"><summary>Esercizi cambiati per te ›</summary>${ses.cuts.map(c=>`<div>· ${esc(c)}</div>`).join("")}</details>`:""}</div>
      <div class="warm">
       <div class="wh">Riscaldamento <span>${ses.warmMin}′</span></div>
-      <div class="ws"><b>1</b><div><div class="wt">Cardio leggero · ${esc(w.gen)}</div><div class="wd">bici, ellittica, vogatore o camminata veloce</div></div></div>
+      <div class="ws"><b>1</b><div><div class="wt">Cardio leggero · ${esc(w.gen)}</div></div></div>
       <div class="ws"><b>2</b><div><div class="wt">Mobilità</div>${w.mob.map(x=>`<div class="wd">${esc(x)}</div>`).join("")}</div></div>
       <div class="ws"><b>3</b><div><div class="wt">Serie di avvicinamento</div><div class="wd">${esc(w.ramp)}${w.first?` · su <i>${esc(w.first)}</i>`:""}</div></div></div>
      </div>
-     <div class="gozone"><div class="muted">quando hai finito il riscaldamento</div>
+     <div class="gozone">
       <button class="btn" id="go">Inizia: ${esc(d.ex[0]?d.ex[0].name:"")}</button>
-      ${!free&&!ses.minimal&&!d.ex.some(e=>e.sets.length)?`<button class="lnk" id="mini">${ICON.clock.replace("<svg",'<svg class="li16"')} Ho poco tempo: seduta minima da 20′</button>`:""}</div></div>`;
+      ${!free&&!ses.minimal&&!d.ex.some(e=>e.sets.length)?`<button class="lnk" id="mini">${ICON.clock.replace("<svg",'<svg class="li16"')} Ho solo 20′</button>`:""}</div></div>`;
   } else if(d.step>=n){
     h=endScreen(d,ses,free);
   } else {
@@ -1139,11 +1148,11 @@ function specialScreen(d,it,e,i,n,free){
   const iv = it.circuit && it.circuit.intervals;
   const body = iv ? `<div class="tline">${it.circuit.rounds} ripetute · ${restTxt(it.circuit.work)} ${it.circuit.work>60?"a buon ritmo (sforzo 7 su 10)":"forte (sforzo 7–8 su 10)"} e ${restTxt(it.circuit.rest)} facile, senza fermarti</div>
      <div class="card" style="margin:0">${it.circuit.st.map(s=>`<div class="exrow" data-ex="${esc(s)}"><div class="hrow"><b>${esc(s)}</b><span class="tag">tecnica ›</span></div></div>`).join("")}
-     <p class="muted" style="margin-bottom:0">Vuol dire che parli a fatica, non che sei al limite. Se la macchina è occupata, usane un’altra. Fermati se compaiono dolore al petto, capogiri o affanno insolito.</p></div>`
+     <p class="muted" style="margin-bottom:0">Fermati se compaiono dolore al petto, capogiri o affanno insolito.</p></div>`
    : it.circuit ? `<div class="tline">${it.circuit.rounds} giri · ${it.circuit.work}″ di lavoro e ${it.circuit.rest}″ di pausa per stazione · 1′30″ tra i giri</div>
      <div class="card" style="margin:0">${it.circuit.st.map((s,j)=>`<div class="exrow" data-ex="${esc(s)}"><div class="hrow"><b>${j+1}. ${esc(s)}</b><span class="tag">tecnica ›</span></div></div>`).join("")}
-     <p class="muted" style="margin-bottom:0">Intensità: 6–8 su 10. Se la macchina cardio è occupata, usane un’altra. Fermati se compaiono dolore al petto, capogiri o affanno insolito.</p></div>`
-   : `<div class="tline">circa ${it.est||8} minuti${it.turns>1?", due giri":""}: movimenti lenti e controllati, senza tenere a lungo le posizioni</div><div class="card" style="margin:0"><ul class="chk">${(it.list||[]).map(([n,t])=>`<li><b>${esc(n)}</b> ${esc(t)}</li>`).join("")}</ul></div>`;
+     <p class="muted" style="margin-bottom:0">Sforzo 6–8 su 10. Fermati se compaiono dolore al petto, capogiri o affanno insolito.</p></div>`
+   : `<div class="tline">circa ${it.est||8} minuti${it.turns>1?", due giri":""}</div><div class="card" style="margin:0"><ul class="chk">${(it.list||[]).map(([n,t])=>`<li><b>${esc(n)}</b> ${esc(t)}</li>`).join("")}</ul></div>`;
   return `<div class="stack exs"><div>${exDots(d,i,n)}<div class="ttl"><div class="exname">${esc(it.name)}</div></div>${body}</div>
     ${it.circuit?`<div class="sets3" style="grid-template-columns:repeat(${Math.min(e.target,4)},1fr)">${Array.from({length:e.target},(_,j)=>`<button class="${j<e.sets.length?"d":j===e.sets.length?"c":""}"><small>${j+1}${iv?"ª RIPETUTA":"º GIRO"}</small><b>${j<e.sets.length?"fatto ✓":"—"}</b></button>`).join("")}</div>`:""}
     ${done?"":`<button class="pz" id="doneSpecial">${iv?"Ripetuta fatta":it.circuit?"Giro fatto":"Fatto"}</button>`}
@@ -1163,7 +1172,7 @@ function endScreen(d,ses,free){
     <label class="l">Note</label><textarea id="dNote" placeholder="Come è andata, sonno, fastidi…">${esc(d.note)}</textarea>
     <label class="l">Data</label><input class="f" type="date" id="dDate" value="${d.date}"></div>
    <button class="btn" id="saveS">Salva allenamento</button>
-   ${allEx?"":`<p class="muted" style="text-align:center;margin:-14px 0 0">Mancano alcuni esercizi: puoi salvare lo stesso.</p>`}
+   ${allEx?"":`<p class="muted" style="text-align:center;margin:-14px 0 0">Puoi salvare anche se manca qualcosa.</p>`}
    <div class="botnav"><button id="prev">‹ ${esc(d.ex[d.ex.length-1]?d.ex[d.ex.length-1].name:"indietro")}</button><span></span></div></div>`;
 }
 function bindBlocked(){
@@ -1175,10 +1184,10 @@ function askReturn(){
   const l=S.mode==="plan"?planLog():[]; const last=l[l.length-1]; if(!last || S.draft&&S.draft.ex.some(e=>e.sets.length)) return false;
   const gap=days(last.date,today()); if(gap<=14 || S.retFor===last.id) return false;
   $("#hTitle").textContent="Bentornato";
-  $("#main").innerHTML=`<div class="stack"><div class="intro"><div class="exname">Bentornato</div><p class="sub">Sono passati ${gap} giorni dall’ultimo allenamento. Il percorso riparte da dove eri rimasto. Perché ti sei fermato?</p></div>
-    <button class="opt" data-r="hol">Ferie o impegni<small>riprendi con meno serie e pesi più leggeri per 2 settimane</small></button>
-    <button class="opt" data-r="ill">Malattia<small>riprendi solo senza febbre e sintomi da almeno 24 ore</small></button>
-    <button class="opt" data-r="inj">Infortunio, intervento o ricovero<small>prima rispondi di nuovo alle domande sulla salute</small></button></div>`;
+  $("#main").innerHTML=`<div class="stack"><div class="intro"><div class="exname">Bentornato</div><p class="sub">Riparti da dove eri. Perché ti sei fermato?</p></div>
+    <button class="opt" data-r="hol">Ferie o impegni</button>
+    <button class="opt" data-r="ill">Malattia</button>
+    <button class="opt" data-r="inj">Infortunio, intervento o ricovero</button></div>`;
   document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{
     const r=b.dataset.r;
     if(r==="inj"){ S.retFor=last.id; save(); startOnboarding("health"); return; }
@@ -1264,7 +1273,7 @@ function openSwap(d,it,e,free){
     sh.querySelectorAll("[data-o]").forEach(x=>x.onclick=()=>{ const nm=x.dataset.o; if(nm!==e.name){ if(e.sets.length && !confirm("Hai già segnato serie su questo esercizio. Cambiare comunque?")) return; e.name=nm; e.kg=null; e.reps=null; }
       if(!free){ if(st.always){ if(nm===it.orig) delete S.swaps[it.id]; else S.swaps[it.id]=nm; } }
       if(!free) save(); closeSheet(); render(); toast(st.always?"Cambiato da ora in poi":"Cambiato solo per oggi"); }); };
-  openSheet(`<h3>Cambia esercizio</h3><p class="muted" style="margin-top:0">Stesso muscolo e stessa funzione nella seduta. La prima volta usa un peso più facile.</p>
+  openSheet(`<h3>Cambia esercizio</h3>
     ${!free?`<div class="seg2" id="swM"><button data-m="0" class="on">Solo oggi</button><button data-m="1">Da ora in poi</button></div>`:""}<div id="swL"></div>`, sh=>{
     draw(sh); const m=sh.querySelector("#swM"); if(m) m.querySelectorAll("button").forEach(b=>b.onclick=ev=>{ ev.stopPropagation(); st.always=b.dataset.m==="1"; m.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); });
   });
@@ -1308,9 +1317,9 @@ $("#hMenu").onclick=()=>{
   if(!S.mode || (S.mode==="plan"&&(!S.plan||pending()))) return;
   const d=ensureDraft();
   openSheet(`<h3>Allenamento</h3><div class="menu">
-    ${S.mode==="plan"?`<div class="li" data-m="path">${ICON.path}<span class="sp">Il tuo percorso<div class="muted">blocchi, settimane, volume</div></span><span class="muted">›</span></div>`:""}
-    <div class="li" data-m="switch">${ICON.swap}<span class="sp">Cambia allenamento<div class="muted">fai oggi un altro allenamento della settimana</div></span><span class="muted">›</span></div>
-    <div class="li" data-m="free">${ICON.body}<span class="sp">Fuori programma<div class="muted">scegli i muscoli; restano solo durata e fatica</div></span><span class="muted">›</span></div>
+    ${S.mode==="plan"?`<div class="li" data-m="path">${ICON.path}<span class="sp">Il tuo percorso</span><span class="muted">›</span></div>`:""}
+    <div class="li" data-m="switch">${ICON.swap}<span class="sp">Cambia allenamento</span><span class="muted">›</span></div>
+    <div class="li" data-m="free">${ICON.body}<span class="sp">Fuori programma</span><span class="muted">›</span></div>
     <div class="li" data-m="restart">${ICON.stop}<span class="sp" style="color:var(--red)">Ricomincia l’allenamento</span></div></div>${navRow()}`, sh=>{ bindNavRow(sh);
     const P=sh.querySelector("[data-m=path]"); if(P) P.onclick=()=>{ closeSheet(); setTimeout(openPath,10); };
     sh.querySelector("[data-m=switch]").onclick=()=>{ closeSheet(); setTimeout(()=>openSwitch(d),10); };
@@ -1320,7 +1329,7 @@ $("#hMenu").onclick=()=>{
 };
 function openSwitch(d){
   const pr=progress(), opts=dayInfo(S.plan, pathOf(), weekNow()).map((t,k)=>({k, t:t.n, s:t.d, on:d.ses.k===k, dn:pr.done.includes(k)}));
-  openSheet(`<h3>Cambia allenamento</h3><p class="muted" style="margin-top:0">La settimana finisce quando li hai fatti tutti e tre.</p>${opts.map(o=>`<div class="li" data-s="${o.k}"><span class="ic ${o.on?"c":""}"></span><div class="sp"><b>${esc(o.t)}</b><div class="muted">${esc(o.s)}${o.on?" · previsto oggi":o.dn?" · già fatto questa settimana":""}</div></div></div>`).join("")}`, s2=>{
+  openSheet(`<h3>Cambia allenamento</h3>${opts.map(o=>`<div class="li" data-s="${o.k}"><span class="ic ${o.on?"c":""}"></span><div class="sp"><b>${esc(o.t)}</b><div class="muted">${esc(o.s)}${o.on?" · previsto oggi":o.dn?" · già fatto questa settimana":""}</div></div></div>`).join("")}`, s2=>{
     s2.querySelectorAll("[data-s]").forEach(x=>x.onclick=()=>{ const k=x.dataset.s; closeSheet();
       if(d.ex.some(e=>e.sets.length) && !confirm("Cambiare allenamento? Le serie già segnate andranno perse.")) return;
       stopTimer(false); S.draft=newDraft(planSession(+k,false)); save(); render(); toast("Allenamento cambiato"); }); });
@@ -1331,7 +1340,7 @@ function openFreePicker(){
     sh.querySelector("#fpD").innerHTML=[30,45,60].map(m=>`<button data-d="${m}" class="${st.min===m?"on":""}">${m}′</button>`).join("");
     sh.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{ sel.has(b.dataset.g)?sel.delete(b.dataset.g):sel.add(b.dataset.g); draw(sh); });
     sh.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{ st.min=+b.dataset.d; draw(sh); }); };
-  openSheet(`<h3>Fuori programma</h3><p class="muted" style="margin-top:0">Per un allenamento occasionale, fuori dal percorso. Nel Diario restano solo <b>durata e fatica</b>.</p>
+  openSheet(`<h3>Fuori programma</h3>
     <label class="l">Quale zona vuoi allenare o migliorare?</label><div class="grp" id="fpG"></div><label class="l">Durata</label><div class="grp" id="fpD"></div>
     <div style="height:14px"></div><button class="btn" id="fpGo">Crea allenamento</button>`, sh=>{
     draw(sh); sh.querySelector("#fpGo").onclick=()=>{ if(!sel.size){ toast("Scegli almeno un gruppo"); return; } FREE=buildFree([...sel], st.min); closeSheet(); render(); window.scrollTo(0,0); };
@@ -1343,16 +1352,16 @@ function walkCard(P, path, w){
   for(let k=0;k<DAYS;k++){ const s=sessionFor(pl,path,w,k); if(s.cardio) gym+=s.cardio.min; s.items.forEach(i=>{ if(i.circuit) gym+=Math.round(i.circuit.rounds*i.circuit.st.length*(i.circuit.work+i.circuit.rest)/60); }); }
   const rest=Math.max(0,150-gym), free=7-DAYS, per=Math.ceil(rest/free/5)*5;
   return `<label class="l">Movimento della settimana</label><div class="card" style="margin:0 0 12px">
-    <p style="margin-top:0">${gym?`Cardio in palestra: <b>${gym}′</b>. `:""}Per arrivare a <b>150′</b> a settimana ${gym?"mancano":"servono"} <b>${rest}′</b> di camminata veloce: circa <b>${per}′</b> nei ${free} giorni senza allenamento.</p>
-    <p class="muted" style="margin-bottom:0">Se parti da fermo, arrivaci con calma nell’arco di 6–8 settimane.</p></div>`;
+    <p style="margin-top:0">Per arrivare a 150′ di movimento: circa <b>${per}′</b> di camminata veloce nei ${free} giorni liberi.</p>
+    </div>`;
 }
 function openPath(){
   const P=S.plan, path=pathOf(), w=Math.min(weekNow(),P.dur), bl=blocksOf(path);
   const vol=weekVolume(Object.assign({},P,{zones:S.zones,age:(S.profile||{}).age}), path, w);
   openSheet(`<h3>Il tuo percorso</h3>
-    <p class="muted" style="margin-top:0">${GOALS[P.goal]} · livello ${LVN.M} · ${DAYS} allenamenti a settimana da circa 60′ · in palestra</p>
+    <p class="muted" style="margin-top:0">${GOALS[P.goal]}</p>
     <div class="tl">${bl.map(b=>`<div class="tli ${w>=b.from&&w<=b.to?"on":w>b.to?"d":""}"><b>${esc(BT[b.type].n)}</b><span>settimane ${b.from}${b.to>b.from?"–"+b.to:""}</span></div>`).join("")}</div>
-    <p class="muted">Le settimane seguono i tuoi allenamenti, non il calendario: se ti fermi, riparti da dove eri. Lascia almeno un giorno libero tra due sedute.</p>
+    
     <label class="l">Serie dirette per muscolo (settimana ${w})</label>
     <table class="tbl">${VOLM.filter(m=>vol[m]).map(m=>`<tr><td>${m}</td><td>${vol[m]}</td></tr>`).join("")}</table>
     ${walkCard(P, path, w)}`);
@@ -1426,10 +1435,10 @@ function openTech(name){
    <div class="techtxt">
     ${k&&PREP[k]?`<p><span class="lbl2">Prepara l’attrezzo</span>${PREP[k]}</p>`:""}
     <p><span class="lbl2">Posizione</span>${esc(t.t[0])}</p><p><span class="lbl2">Movimento</span>${esc(t.t[1])}</p>
-    ${mus?`<p><span class="lbl2">Lavorano soprattutto</span>${esc(mus)}. Serve come verifica, non come comando: pensa al movimento, non al muscolo.</p>`:""}
-    <p><span class="lbl2">Respiro</span>Espira nella fase di sforzo, inspira tornando. Non trattenere il fiato.</p>
+    ${mus?`<p><span class="lbl2">Lavorano soprattutto</span>${esc(mus)}.</p>`:""}
+    <p><span class="lbl2">Respiro</span>Espira nello sforzo, inspira tornando.</p>
     <p><span class="lbl2" style="color:var(--amb)">Errore tipico</span>${esc(t.t[2].charAt(0).toUpperCase()+t.t[2].slice(1))}</p>
-    ${k?`<p><span class="lbl2">Con che peso inizio</span>La prima volta scegli un peso che solleveresti almeno 15 volte e fai 8 ripetizioni di prova.</p>`:""}
+    ${k?`<p><span class="lbl2">Con che peso inizio</span>Scegli un peso che solleveresti almeno 15 volte.</p>`:""}
     ${e&&e.f.includes("S")?`<p class="warn">Solo con fermi di sicurezza regolati o con assistenza. Altrimenti usa la variante con manubri o alla macchina.</p>`:""}
     <p><span class="lbl2">Fermati se</span>compare dolore a un’articolazione, la tecnica peggiora o il movimento rallenta molto.</p>
     ${easier.length||harder.length?`<p><span class="lbl2">Più facile / più difficile</span>${easier.map(x=>`<a class="xl" data-x="${esc(x.n)}">${esc(x.n)}</a>`).join(" · ")||"—"} / ${harder.map(x=>`<a class="xl" data-x="${esc(x.n)}">${esc(x.n)}</a>`).join(" · ")||"—"}</p>`:""}
@@ -1486,8 +1495,7 @@ function renderFood(){
       <div><label class="l">Peso</label><div class="agebox sm ${p.w?"on":""}"><input id="fW" inputmode="decimal" maxlength="5" placeholder="—" value="${p.w?fmtKg(p.w):""}"><span class="muted">kg</span></div></div></div>
       <label class="l">Il tuo lavoro</label><select class="f" id="fJ">${Object.entries(PALN).map(([k,v])=>`<option value="${k}" ${p.job===k?"selected":""}>${v}</option>`).join("")}</select></div>
       ${en?`<div class="kpi" style="grid-template-columns:1fr 1fr"><div><span class="muted">metabolismo a riposo</span><b>circa ${en.bmr.toLocaleString("it-IT")}</b><span class="muted">kcal al giorno</span></div><div><span class="muted">fabbisogno totale</span><b>${en.lo.toLocaleString("it-IT")}–${en.hi.toLocaleString("it-IT")}</b><span class="muted">kcal al giorno</span></div></div>
-      <div class="card"><p style="margin-top:0"><b>Sono stime, non misure.</b> Il metabolismo a riposo è calcolato con la formula di Mifflin-St Jeor; il fabbisogno totale aggiunge lavoro e allenamenti (${String(en.pal).replace(".",",")}× il metabolismo a riposo). Nella singola persona il valore reale può essere diverso anche di più dell’intervallo mostrato.</p>
-      <p class="muted" style="margin-bottom:0">Il fabbisogno comprende metabolismo a riposo, digestione, movimento quotidiano e allenamento. Per indicazioni personali rivolgiti a un nutrizionista o a un dietista.</p></div>`:`<p class="muted">Inserisci altezza e peso per vedere la stima.</p>`}`;
+      <div class="card"><p style="margin-top:0"><b>Sono stime, non misure</b> (formula Mifflin-St Jeor). Per indicazioni personali rivolgiti a un nutrizionista.</p></div>`:`<p class="muted">Inserisci altezza e peso per vedere la stima.</p>`}`;
   } else if(foodTab==="prin"){
     body=`${sec("leaf","Peso stabile, in calo o in crescita",`<p style="margin-top:0">Il peso cambia quando l’energia che mangi è diversa da quella che consumi. In generale, chi vuole dimagrire mangia circa il <b>10–20% in meno</b> del proprio fabbisogno e perde peso gradualmente; chi vuole aumentare la massa muscolare ne mangia di poco di più.</p><p class="muted" style="margin-bottom:0">Diete molto basse in calorie, sotto circa 1.200 kcal per le donne o 1.500 per gli uomini, vanno seguite da un professionista.</p>`,true)}
      ${sec("body","Proteine",`<p style="margin-top:0">Chi si allena con i pesi in genere ha bisogno di più proteine della media: per molti sportivi le linee guida indicano circa 1,4–2,0 g per kg di peso al giorno, distribuite nei pasti.</p><p class="muted" style="margin-bottom:0">Con malattie dei reni o altre condizioni chiedi al medico.</p>`)}
@@ -1497,10 +1505,10 @@ function renderFood(){
   } else {
     body=`<div class="card"><div class="hrow"><b>Esempi di pasti equilibrati</b><span class="muted">uguali per tutti</span></div>
       ${MEALS.map(([m,opts],i)=>`<div class="meal exrow"><b>${m}</b><div class="opts">${["1","2","3"].map((t,j)=>`<button data-m="${i}" data-j="${j}" class="${mealSel[i]===j?"on":""}">Esempio ${t}</button>`).join("")}</div><div style="font-size:13.5px">${esc(opts[mealSel[i]])}</div></div>`).join("")}
-      <p class="muted" style="margin:8px 0 0;font-size:12px">Idee di composizione, non un piano: le porzioni dipendono da fame, attività e fabbisogno.</p></div>`;
+      <p class="muted" style="margin:8px 0 0;font-size:12px">Idee, non un piano: le porzioni dipendono dal tuo fabbisogno.</p></div>`;
   }
   $("#main").innerHTML=`<div class="seg2"><button data-t="calc" class="${foodTab==="calc"?"on":""}">Fabbisogno</button><button data-t="prin" class="${foodTab==="prin"?"on":""}">Principi</button><button data-t="meal" class="${foodTab==="meal"?"on":""}">Esempi</button></div>`+body
-    +`<p class="muted" style="font-size:12px">Informazioni generali di educazione alimentare: non sono un piano personalizzato e non sostituiscono medico, nutrizionista o dietista.</p>`;
+    +`<p class="muted" style="font-size:12px">Informazioni generali: non sostituiscono medico o nutrizionista.</p>`;
   document.querySelectorAll(".seg2 button").forEach(b=>b.onclick=()=>{ foodTab=b.dataset.t; renderFood(); });
   document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{ mealSel[+b.dataset.m]=+b.dataset.j; renderFood(); });
   const upd=()=>{ S.profile=S.profile||{}; const h=parseInt($("#fH").value), w=parseFloat($("#fW").value.replace(",",".")); S.profile.h=h>=120&&h<=230?h:null; S.profile.w=w>=30&&w<=300?w:null; S.profile.job=$("#fJ").value; save(); markDirty(); };
@@ -1513,9 +1521,9 @@ function renderGuide(){
   const groups=[["Spinte",["ph","pv","pe"]],["Tirate",["th","tv"]],["Spalle e braccia",["sa","bi","tr"]],["Gambe",["sq","hi","gl","lu","qe","lc","ca"]],["Core ed equilibrio",["ae","ar","al","cr","car","bal"]],["Potenza e condizionamento",["pow","cond"]]];
   const cat=groups.map(([g,ss])=>`<div style="margin-top:10px"><div class="kglbl" style="text-align:left">${g}</div>${CAT.filter(e=>ss.includes(e.s) && e.pl!=="h").map(e=>`<div class="exrow" data-ex="${esc(e.n)}" style="cursor:pointer"><div class="hrow"><b>${esc(e.n)}</b><span class="tag">${e.fig?"tecnica ›":"testo ›"}</span></div><div class="muted">${SCH[e.s]}</div></div>`).join("")}</div>`).join("");
   $("#main").innerHTML=`
-  ${sec("up","Margine e progressione",`<p style="margin-top:0"><b>Margine</b> = ripetizioni che potresti ancora fare a fine serie. Ogni esercizio ti dice il margine previsto: scegli il peso che lo rispetta.</p><p>FitLab guarda le ripetizioni che segni: propone il minimo aumento di peso quando arrivi in cima alle ripetizioni in tutte le serie, e lo abbassa se resti sotto. Il margine lo controlli tu.</p><p style="margin-bottom:0">Le ripetizioni sono già compilate: toccale solo se ne hai fatte di più o di meno.</p>`,true)}
-  ${sec("cal","Come funziona il percorso",`<p style="margin-top:0">Il percorso è diviso in <b>fasi</b>, ognuna con uno scopo e i suoi esercizi. Ogni 6–8 settimane circa c’è uno <b>scarico</b>, più leggero, per recuperare. Le settimane seguono i tuoi allenamenti: una finisce quando hai fatto tutte e tre le sedute. Lascia almeno un giorno libero tra l’una e l’altra.</p><p class="muted" style="margin-bottom:0">Se hai poco tempo, la seduta minima da 20′ vale come allenamento fatto. Dopo una pausa lunga riparti da dove eri, con meno serie e pesi più leggeri.</p>`)}
-  ${sec("body","Esercizi e tecnica",`<p class="muted" style="margin-top:0">Tutti gli esercizi, con scheda e figura dove disponibile.</p>${cat}`)}
+  ${sec("up","Margine e progressione",`<p style="margin-top:0"><b>Margine</b> = ripetizioni che potresti ancora fare a fine serie. Scegli il peso che rispetta quello indicato.</p><p style="margin-bottom:0">Quando arrivi al massimo delle ripetizioni in tutte le serie, FitLab propone un piccolo aumento.</p>`,true)}
+  ${sec("cal","Come funziona il percorso",`<p style="margin-top:0">Tre sedute a settimana, con almeno un giorno libero in mezzo. La settimana avanza quando le hai fatte tutte e tre: se ti fermi, riparti da dove eri. Ogni 6–8 settimane c’è uno <b>scarico</b>, più leggero.</p>`)}
+  ${sec("body","Esercizi e tecnica",`${cat}`)}
   ${sec("leaf","Mobilità e lavoro al PC",`<table class="tbl"><tr><td>Spalla davanti al petto</td><td>20–30″/lato</td></tr><tr><td>Petto alla parete</td><td>20–30″/lato</td></tr><tr><td>Posteriori coscia</td><td>20–30″/lato</td></tr><tr><td>Flessori dell’anca</td><td>20–30″/lato</td></tr><tr><td>Cat-cow</td><td>8–10</td></tr><tr><td>Rotazione toracica</td><td>6–8/lato</td></tr></table><p class="muted">Al PC: ogni 45–60′ alzati 2–5′. Sonno: 7–9 ore.</p>`)}
   ${sec("stop","Quando fermarti",`<p class="warn" style="margin-top:0"><b>Chiama il 112</b>: dolore al petto, svenimento, affanno grave e improvviso, debolezza o formicolio improvviso a un lato del corpo, difficoltà a parlare, confusione o malessere forte con il caldo.</p>
     <p><b>Fermati e rivolgiti a un medico</b>: urine scure con dolore o gonfiore muscolare forte nei giorni dopo l’allenamento; mal di schiena con perdita di forza alle gambe, disturbi urinari o intestinali o perdita di sensibilità tra le gambe.</p>
@@ -1542,7 +1550,7 @@ function histHTML(){
   wk+="</div>";
   const ws=weekStart(), thisW=S.log.filter(s=>s.date>=ws&&s.kind!=="free").length, target=DAYS;
   let h=`<div class="card">${wk}<div class="muted" style="margin-top:8px">Questa settimana <b style="color:var(--tx)">${thisW} di ${target}</b> · questo mese <b style="color:var(--tx)">${S.log.filter(s=>s.date.slice(0,7)===today().slice(0,7)).length}</b> allenamenti</div></div>`;
-  if(!S.log.length) return h+`<p class="muted">Gli allenamenti salvati compariranno qui con durata, pesi, ripetizioni, sensazioni e note.</p>`;
+  if(!S.log.length) return h+`<p class="muted">Ancora nessun allenamento.</p>`;
   return h+[...S.log].reverse().map(s=>{
     if(s.kind==="free") return `<div class="card hist"><div class="hrow"><b>${fmtDate(s.date)} · Fuori programma</b></div><div class="muted">${s.duration?s.duration+" min · ":""}${s.rpe?"fatica "+s.rpe+"/10 · ":""}${(s.groups||[]).join(", ")}</div><button class="lnk" data-del="${s.id}" style="color:var(--red)">Elimina</button></div>`;
     const title=s.title||("Allenamento "+(SNUM[s.session]||""));
@@ -1556,7 +1564,7 @@ function histHTML(){
 }
 function progHTML(){
   const names=[...new Set(S.log.flatMap(s=>(s.ex||[]).filter(e=>e.sets.some(x=>kgOf(x)>0)).map(e=>e.name)))].sort((a,b)=>a.localeCompare(b,"it"));
-  if(!names.length) return `<div class="card"><p style="margin:0">Qui vedrai, per ogni esercizio, il peso nel tempo e la crescita dall’inizio. Compare dopo il primo allenamento salvato.</p></div>`;
+  if(!names.length) return `<div class="card"><p style="margin:0">Compare dopo il primo allenamento.</p></div>`;
   if(!names.includes(progEx)){ const ls=S.log.filter(s=>s.ex&&s.ex.length).pop(); const f=ls&&ls.ex.find(e=>e.sets.some(x=>kgOf(x)>0)); progEx=f?f.name:names[0]; }
   const pct=n=>{ const h=exHistory(n).reverse(); if(h.length<2) return null; const a=topKg(h[0]),b=topKg(h[h.length-1]); return a?Math.round((b-a)/a*100):null; };
   const pts=exHistory(progEx).reverse().map(e=>({d:e.date,kg:topKg(e)})).filter(p=>p.kg>0);
@@ -1589,9 +1597,9 @@ function renderSet(){
     <p class="muted">Salute: ${hs}${S.health&&S.health.date?` · domande del ${fmtDate(S.health.date,{day:"numeric",month:"short",year:"numeric"})}`:""}</p>
     <button class="btn sec" id="editProf">Modifica sesso, età, altezza e peso</button><div style="height:8px"></div>
     <button class="btn sec" id="hChg">La mia salute è cambiata</button>
-    <label class="l">Zone che danno fastidio</label>${S.zones.length?S.zones.map(z=>`<span class="badge am">${esc(Object.keys(ZCODE).find(k=>ZCODE[k]===z))} <a data-zr="${z}" style="margin-left:4px">✕</a></span>`).join(""):'<p class="muted" style="margin:0">Nessuna. Si aggiungono quando segnali un dolore durante l’allenamento.</p>'}
+    <label class="l">Zone che danno fastidio</label>${S.zones.length?S.zones.map(z=>`<span class="badge am">${esc(Object.keys(ZCODE).find(k=>ZCODE[k]===z))} <a data-zr="${z}" style="margin-left:4px">✕</a></span>`).join(""):'<p class="muted" style="margin:0">Nessuna.</p>'}
     <label class="l">Alimentazione</label><label class="tg"><input type="checkbox" id="noNum" ${p.noNum?"checked":""}> Modalità senza numeri <span class="muted">(nasconde calorie e stime)</span></label>`)}
-  ${sec("cloud","Salvataggio automatico",`<p class="muted" style="margin-top:0">Dopo ogni allenamento FitLab salva una copia su un tuo repository GitHub <b>privato</b>.</p>
+  ${sec("cloud","Salvataggio automatico",`<p class="muted" style="margin-top:0">Copia su un repository GitHub <b>privato</b>.</p>
     <label class="l">Repository (utente/nome)</label><input class="f" id="syRepo" placeholder="utente/fitlab-dati" value="${esc(SY.repo)}" autocapitalize="off" autocorrect="off" spellcheck="false">
     <label class="l">Token di accesso</label><input class="f" id="syTok" type="password" placeholder="github_pat_…" value="${esc(SY.token)}" autocapitalize="off" autocorrect="off" spellcheck="false">
     <p class="muted" id="syStat">${syStat}</p><button class="btn" id="syGo">${SY.last?"Salva adesso":"Collega e salva"}</button><div style="height:8px"></div><button class="btn sec" id="syRest">Ripristina da GitHub</button>`,false,"secSync")}
@@ -1648,6 +1656,7 @@ const HQ=[
  ["Negli ultimi 6 mesi hai avuto un intervento chirurgico o un infortunio importante?",0],
  ["Hai un dolore alle articolazioni o alla schiena che dura da settimane, oppure l’osteoporosi?",0],
  ["Hai un’altra condizione o prendi farmaci per cui il medico ti ha dato dei limiti?",0]];
+const HQ_SHORT=["Dolore al petto, affanno insolito, palpitazioni, forti capogiri o svenimenti","Malattie di cuore, polmoni o reni, diabete in terapia, ictus, epilessia","Pressione alta non controllata, farmaci per cuore o pressione","Intervento o infortunio importante negli ultimi 6 mesi","Dolore a schiena o articolazioni da settimane, osteoporosi","Limiti all’attività fisica dati da un medico"];
 const HQ_F="Sei in gravidanza o hai partorito negli ultimi 12 mesi?";
 const EXPQ=[
  ["q1","Ti alleni con i pesi adesso?",[["no","No"],["poco","Sì, meno di 2 volte a settimana"],["si","Sì, 2 o più volte a settimana"]]],
@@ -1665,7 +1674,7 @@ let OB=null;
 function startOnboarding(mode){
   const p=S.profile||{}, P=S.plan||{};
   OB={mode, err:"", sex:p.sex||null, age:p.age||"", h:p.h||"", w:p.w?fmtKg(p.w):"",
-    hq:[], preg:null, exp:Object.assign({},P.exp||{}), lv:null, goal:P.goal||null,
+    hq:[], hmode:null, preg:null, exp:Object.assign({},P.exp||{}), lv:null, goal:P.goal||null,
     squat:P.squat==null?null:P.squat, dur:P.dur||12, start:today(), func:[null,null]};
   OB.steps = mode==="new" ? ["welcome","about","body","health","exp","level","func","goal","org","sum"]
     : mode==="plan" ? (S.health&&!S.health.legacy&&S.health.date&&days(S.health.date,today())<=365&&!pending() ? ["exp","level","func","goal","org","sum"] : ["health","exp","level","func","goal","org","sum"])
@@ -1679,64 +1688,61 @@ function closeOB(){ const el=$("#ob"); if(el) el.remove(); OB=null; }
 function obStep(){ let s=OB.steps[OB.i]; if(s==="func" && !(+OB.age>=65 || (S.profile||{}).age>=65)){ OB.steps.splice(OB.i,1); s=OB.steps[OB.i]; } return s; }
 function healthOutcome(){ if(OB.preg) return "pause"; return OB.hq.some(v=>v!=="no") ? "med" : "ok"; }
 function renderOB(){
-  const el=$("#ob"), o=OB, st=obStep(), real=o.steps.filter(s=>s!=="welcome"), num=real.indexOf(st)+1;
+  const el=$("#ob"), o=OB, st=obStep(), real=o.steps.filter(s=>s!=="welcome" && (s!=="func" || +o.age>=65 || (S.profile||{}).age>=65)), num=real.indexOf(st)+1;
   const dots=st==="welcome"?"":`<div class="stp">passo ${num} di ${real.length}</div>`;
   const age=+o.age||(S.profile||{}).age, sex=o.sex||(S.profile||{}).sex;
   let h="", nextTxt="Avanti";
   if(st==="welcome"){
-    h=`<div class="center"><img class="logo" src="logo.png" alt=""><h2>Benvenuto in FitLab</h2><p class="lead">Percorsi di allenamento da 3, 6 o 12 mesi, in palestra, costruiti sul tuo obiettivo.</p></div>`;
+    h=`<div class="center"><img class="logo" src="logo.png" alt=""><h2>Benvenuto in FitLab</h2></div>`;
     nextTxt="Iniziamo";
   } else if(st==="about"){
-    h=`${dots}<h2>Parlaci di te</h2><p class="lead">Serve a stimare i pesi di partenza e il metabolismo. Resta solo su questo telefono${cloudOn()?" e nel tuo backup":""}.</p>
-     <div class="sexes"><button data-x="M" class="${o.sex==="M"?"on":""}">${ICON.male}Uomo</button><button data-x="F" class="${o.sex==="F"?"on":""}">${ICON.female}Donna</button></div>
+    h=`${dots}<h2>Parlaci di te</h2><div class="sexes"><button data-x="M" class="${o.sex==="M"?"on":""}">${ICON.male}Uomo</button><button data-x="F" class="${o.sex==="F"?"on":""}">${ICON.female}Donna</button></div>
      <label class="l" style="margin-top:16px">Età</label><div class="agebox ${o.age?"on":""}"><input id="obAge" type="text" inputmode="numeric" maxlength="2" placeholder="—" value="${esc(o.age)}"><span class="muted">anni</span></div>`;
   } else if(st==="body"){
-    h=`${dots}<h2>Altezza e peso</h2><p class="lead">Facoltativi: se preferisci, lascia vuoto e vai avanti. Servono per la stima del fabbisogno e per seguire l’andamento nel tempo.</p>
-     <div class="two"><div><label class="l">Altezza</label><div class="agebox ${o.h?"on":""}"><input id="obH" inputmode="numeric" maxlength="3" placeholder="—" value="${esc(o.h)}"><span class="muted">cm</span></div></div>
+    h=`${dots}<h2>Altezza e peso</h2><p class="lead">Facoltativi.</p><div class="two"><div><label class="l">Altezza</label><div class="agebox ${o.h?"on":""}"><input id="obH" inputmode="numeric" maxlength="3" placeholder="—" value="${esc(o.h)}"><span class="muted">cm</span></div></div>
      <div><label class="l">Peso</label><div class="agebox ${o.w?"on":""}"><input id="obW" inputmode="decimal" maxlength="5" placeholder="—" value="${esc(o.w)}"><span class="muted">kg</span></div></div></div>`;
     
   } else if(st==="health"){
     const qs=sex==="F"?[...HQ.map(x=>x[0]),HQ_F]:HQ.map(x=>x[0]);
-    h=`${dots}<h2>La tua salute</h2><p class="lead">Rispondi con sincerità: servono a te. Se non sei sicuro, rispondi “non lo so”.</p>
-     ${qs.map((t,i)=>{ const v=i<HQ.length?o.hq[i]:o.preg==null?null:o.preg?"si":"no"; return `<div class="q"><p>${esc(t)}</p><div class="yn">${(i<HQ.length?[["no","No"],["si","Sì"],["ns","Non so"]]:[["no","No"],["si","Sì"]]).map(([k,l])=>`<button data-q="${i}" data-v="${k}" class="${k!=="no"?"y ":""}${v===k?"on":""}">${l}</button>`).join("")}</div></div>`; }).join("")}`;
+        h=`${dots}<h2>La tua salute</h2>
+     ${o.hmode==="q"?"":`<p class="lead">Hai una di queste situazioni?</p><div class="card" style="margin:0 0 14px"><ul class="chk">${[...HQ_SHORT,...(sex==="F"?["Gravidanza, o parto negli ultimi 12 mesi"]:[])].map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`}
+     ${o.hmode==="q"?"":`<button class="opt ${o.hmode==="ok"?"on":""}" data-h="ok">Nessuna: sto bene</button><button class="opt" data-h="q">Sì, o non sono sicuro</button>`}
+     ${o.hmode!=="q"?"":qs.map((t,i)=>{ const v=i<HQ.length?o.hq[i]:o.preg==null?null:o.preg?"si":"no"; return `<div class="q"><p>${esc(t)}</p><div class="yn">${(i<HQ.length?[["no","No"],["si","Sì"],["ns","Non so"]]:[["no","No"],["si","Sì"]]).map(([k,l])=>`<button data-q="${i}" data-v="${k}" class="${k!=="no"?"y ":""}${v===k?"on":""}">${l}</button>`).join("")}</div></div>`; }).join("")}`;
   } else if(st==="exp"){
-    h=`${dots}<h2>La tua esperienza</h2><p class="lead">Serve a proporti il livello di partenza.</p>
+    h=`${dots}<h2>La tua esperienza</h2>
      ${EXPQ.map(([k,t,opts])=>`<label class="l qx" for="ex_${k}">${esc(t)}</label><div class="selw ${o.exp[k]!=null?"on":""}"><select class="f dd" id="ex_${k}" data-e="${k}"><option value="" disabled ${o.exp[k]==null?"selected":""}>Scegli…</option>${opts.map(([v,l])=>`<option value="${v}" ${o.exp[k]===v?"selected":""}>${esc(l)}</option>`).join("")}</select></div>`).join("")}`;
   } else if(st==="level"){
     const prop=proposeLevel(o.exp);
-    h=`${dots}<h2>Il tuo livello</h2><p class="lead">Le schede disponibili oggi sono di livello <b>Medio</b>.</p>
-     <button class="opt on">${LVN.M}<small>Ti alleni o hai ripreso da poco: volume e carichi crescono fase dopo fase.</small></button>
-     ${prop==="C"?`<div class="notice">Dalle tue risposte sei all’inizio, e queste schede sono un gradino sopra. Se vuoi partire lo stesso, le prime 2 settimane sono di <b>calibrazione</b>, con metà e poi il 70% delle serie. Fatti seguire da un istruttore nelle prime sedute.</div>`
-       :prop==="A"?`<div class="notice">Hai già molta esperienza: le schede vanno bene lo stesso, scegliendo pesi adatti a te.</div>`:""}`;
+    h=`${dots}<div class="lvw"><div class="lvl">Il tuo livello</div><h2 class="lvt" aria-label="${LVN.M}">${[...LVN.M].map((c,n,l)=>`<span aria-hidden="true" style="--i:${n};background-size:${l.length*100}% 100%;background-position:${n*100/(l.length-1)}% 0">${c}</span>`).join("")}</h2><i class="lvb"></i>
+     ${prop==="C"?`<div class="notice">È un livello sopra il tuo: parti con 2 settimane leggere e fatti seguire da un istruttore.</div>`:""}</div>`;
   } else if(st==="goal"){
     const b=o.h&&o.w?(+String(o.w).replace(",","."))/((+o.h/100)**2):bmi();
-    h=`${dots}<h2>Il tuo obiettivo</h2><p class="lead">Puoi cambiarlo in qualsiasi momento.</p>
+    h=`${dots}<h2>Il tuo obiettivo</h2>
      ${Object.keys(GOALS).map(g=>{ const why=g==="dim"&&b&&b<18.5?"Non disponibile con il tuo peso attuale.":g==="per"&&age>=65?"Non disponibile dai 65 anni: contiene gesti esplosivi.":o.func.includes(false)&&g!=="sal"?"Con le tue risposte sull’equilibrio è disponibile il percorso Salute.":"", dis=!!why; if(dis&&o.goal===g) o.goal=null; return `<button class="opt ${o.goal===g?"on":""} ${dis?"dis":""}" data-g="${g}" ${dis?"disabled":""}>${GOALS[g]}<small>${why||GOAL_TXT[g]}</small></button>`; }).join("")}`;
   } else if(st==="org"){
     const sq=((o.mode==="org"?S.plan.goal:o.goal)==="for"||o.goal==="per"||(o.mode==="org"&&S.plan.goal==="per")) && !(age>=65);
-    h=`${dots}<h2>${o.mode==="org"?"Squat con bilanciere":"Come ti alleni"}</h2>${o.mode!=="org"?`<p class="lead"><b>3 allenamenti a settimana</b> da circa <b>60′</b>, in palestra, riscaldamento compreso. Lascia almeno un giorno libero tra l’uno e l’altro.</p>`:""}
-     ${sq?`<div class="q"><p><b>Vuoi fare lo squat con bilanciere?</b></p><div class="yn"><button data-s="1" class="${o.squat===true?"on":""}">Sì</button><button data-s="0" class="${o.squat===false?"on":""}">No</button></div></div><p class="muted" style="margin:8px 0 0">Rispondi sì solo se conosci la tecnica e l’hai fatta vedere a un istruttore, hai un rack con fermi di sicurezza e non hai fastidi a schiena, ginocchia, anche o spalle. Con “No” FitLab usa una macchina per lo stesso muscolo. Puoi cambiare idea in Opzioni.</p>`:""}
+    h=`${dots}<h2>${o.mode==="org"?"Squat con bilanciere":"Come ti alleni"}</h2>${o.mode!=="org"?`<p class="lead">3 allenamenti a settimana, con almeno un giorno libero in mezzo.</p>`:""}
+     ${sq?`<div class="q"><p><b>Vuoi fare lo squat con bilanciere?</b></p><div class="yn"><button data-s="1" class="${o.squat===true?"on":""}">Sì</button><button data-s="0" class="${o.squat===false?"on":""}">No</button></div></div><p class="muted" style="margin:8px 0 0">Sì solo se un istruttore ha visto la tua tecnica, hai un rack con fermi e nessun fastidio a schiena, ginocchia, anche o spalle.</p>`:""}
      ${o.mode!=="org"?`<label class="l">Durata del percorso</label><div class="grp">${[[12,"3 mesi"],[24,"6 mesi"],[48,"12 mesi"]].map(([w,l])=>`<button data-w="${w}" class="${o.dur===w?"on":""}">${l}</button>`).join("")}</div>
      <label class="l">Inizio</label><input class="f" type="date" id="obDate" value="${o.start}">`:""}`;
     o.needSq=sq; if(o.mode==="org") nextTxt="Salva";
   } else if(st==="func"){
-    h=`${dots}<h2>Equilibrio e forza</h2><p class="lead">Se non lo sai, rispondi no. Non provarlo da solo senza un appoggio vicino.</p>
+    h=`${dots}<h2>Equilibrio e forza</h2><p class="lead">Se non lo sai, rispondi no.</p>
      ${["Riesci ad alzarti da una sedia 5 volte di fila senza usare le mani?","Riesci a stare su un piede per 10 secondi senza appoggiarti?"].map((t,i)=>`<div class="q"><p>${t}</p><div class="yn"><button data-f="${i}" data-v="1" class="${o.func[i]===true?"on":""}">Sì</button><button data-f="${i}" data-v="0" class="y ${o.func[i]===false?"on":""}">No</button></div></div>`).join("")}`;
   } else if(st==="sum"){
     const plan=planFromOB(), path=buildPath(plan), s0=sessionFor(Object.assign({},plan,{zones:S.zones,age}),path,1,0), bl=blocksOf(path);
-    h=`${dots}<h2>Il tuo percorso</h2><p class="lead">Puoi cambiare tutto in Opzioni.</p>
+    h=`${dots}<h2>Il tuo percorso</h2>
      <div class="card"><div class="muted">Obiettivo e livello</div><b>${GOALS[plan.goal]} · ${LVN[plan.lv]}</b><div class="muted">${plan.dur/4} mesi (${plan.dur} settimane) dal ${fmtDate(plan.start,{day:"numeric",month:"long"})}</div></div>
      <div class="card"><div class="muted">Settimana tipo</div><b>${DAYS} allenamenti da circa 60′</b><div class="muted">${dayInfo(plan,path,1).map((t,i)=>`${i+1}. ${esc(t.n)}${t.own?`: ${esc(t.d)}`:""}`).join("<br>")}</div></div>
      <div class="card"><div class="muted">Le fasi</div><div class="tl sm">${bl.map(b=>`<div class="tli"><b>${esc(BT[b.type].n)}</b><span>sett. ${b.from}–${b.to}</span></div>`).join("")}</div></div>
-     <div class="card"><div class="muted">Primo allenamento · circa ${s0.est}′</div>${s0.items.map(x=>`<div style="font-size:14px;margin-top:4px">${esc(x.name)} <span class="muted">${x.circuit?x.circuit.rounds+" giri":x.mobility?(x.est||10)+"′":x.sets+"×"+(x.hold?x.lo+"–"+x.hi+"″":x.pow?x.lo+"–"+x.hi:x.lo+(x.hi&&x.hi!==x.lo?"–"+x.hi:""))}</span></div>`).join("")}</div>
-     ${S.health&&S.health.st==="medok"||healthOutcome()==="medok"?`<div class="notice">Segui le indicazioni del tuo medico: se ti ha dato limiti, rispettali anche quando la scheda propone di più.</div>`:""}
-     <p class="muted" style="font-size:12px">FitLab propone programmi generali per adulti sani e non sostituisce il parere del medico. Fermati subito in caso di dolore.</p>`;
+     ${S.health&&S.health.st==="medok"||healthOutcome()==="medok"?`<div class="notice">Rispetta sempre i limiti dati dal tuo medico.</div>`:""}
+     <p class="muted" style="font-size:12px">Per adulti sani. Non sostituisce il medico. In caso di dolore, fermati.</p>`;
     nextTxt="Inizia";
   }
-  const back = o.i>0 ? '<button class="lnk back" id="obBack">‹ Indietro</button>' : (o.mode!=="new"?'<button class="lnk back" id="obCancel">Annulla</button>':"");
-  el.innerHTML=`<div class="obin ${st==="welcome"?"wel":""}">${h}<div class="err" id="obErr">${esc(o.err)}</div>
+  const back = o.i>0 || (st==="health"&&o.hmode==="q") ? '<button class="lnk back" id="obBack">‹ Indietro</button>' : (o.mode!=="new"?'<button class="lnk back" id="obCancel">Annulla</button>':"");
+  el.innerHTML=`<div class="obin ${st==="welcome"?"wel":st==="level"?"lv":""}">${h}<div class="err" id="obErr">${esc(o.err)}</div>
     <div class="foot"><button class="btn" id="obNext">${nextTxt}</button>${back}${st==="welcome"?'<button class="lnk back" id="obRestore">Ho già un backup su GitHub</button>':""}</div></div>`;
-  const k=st+"|"+o.i; if(k!==o._k){ el.scrollTop=0; o._k=k; } else el.scrollTop=o._y||0;
+  const k=st+"|"+o.i+(o.hmode==="q"?"q":""); if(k!==o._k){ el.scrollTop=0; o._k=k; } else el.scrollTop=o._y||0;
   el.onscroll=()=>{ o._y=el.scrollTop; };
   bindOB(st);
 }
@@ -1748,12 +1754,13 @@ function planFromOB(){
 }
 function bindOB(st){
   const el=$("#ob"), o=OB, B=s=>el.querySelector(s);
-  if(B("#obBack")) B("#obBack").onclick=()=>{ o.err=""; o.i--; renderOB(); };
+  if(B("#obBack")) B("#obBack").onclick=()=>{ o.err=""; if(st==="health"&&o.hmode==="q"){ o.hmode=null; o.hq=[]; o.preg=null; o._y=0; } else o.i--; renderOB(); };
   if(B("#obCancel")) B("#obCancel").onclick=()=>{ closeOB(); render(); };
   if(B("#obRestore")) B("#obRestore").onclick=()=>obRestore();
   el.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{ o.sex=b.dataset.x; o.err=""; renderOB(); });
   const num=(id,k,re)=>{ const a=B(id); if(a) a.oninput=()=>{ o[k]=a.value.replace(re,""); a.value=o[k]; a.parentNode.classList.toggle("on",!!o[k]); }; };
   num("#obAge","age",/\D/g); num("#obH","h",/\D/g); num("#obW","w",/[^\d,.]/g);
+  el.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{ o.hmode=b.dataset.h; o.err=""; const f=(o.sex||(S.profile||{}).sex)==="F"; if(o.hmode==="ok"){ o.hq=HQ.map(()=>"no"); o.preg=f?false:null; } else { o.hq=[]; o.preg=null; o._y=0; } renderOB(); });
   el.querySelectorAll("[data-q][data-v]").forEach(b=>b.onclick=()=>{ const i=+b.dataset.q; if(i<HQ.length) o.hq[i]=b.dataset.v; else o.preg=b.dataset.v==="si"; o.err=""; renderOB(); });
   el.querySelectorAll("select[data-e]").forEach(b=>b.onchange=()=>{ const v=b.value; o.exp[b.dataset.e]=/^\d+$/.test(v)?+v:v; o.lv=null; o.err=""; renderOB(); });
   el.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{ o.goal=b.dataset.g; o.err=""; renderOB(); });
@@ -1767,7 +1774,7 @@ function bindOB(st){
       S.profile=Object.assign(S.profile||{}, {sex:o.sex, age:a}); }
     if(st==="body"){ const h=+o.h, w=+String(o.w).replace(",","."); if(o.h&&(h<120||h>230)) return err("Controlla l’altezza."); if(o.w&&(w<30||w>300)) return err("Controlla il peso.");
       S.profile=Object.assign(S.profile||{}, {h:h||null, w:w||null}); }
-    if(st==="health"){ const sex=o.sex||(S.profile||{}).sex; if(HQ.some((_,i)=>o.hq[i]==null) || (sex==="F"&&o.preg==null)) return err("Rispondi a tutte le domande.");
+    if(st==="health"){ if(!o.hmode) return err("Scegli una risposta."); const sex=o.sex||(S.profile||{}).sex; if(HQ.some((_,i)=>o.hq[i]==null) || (sex==="F"&&o.preg==null)) return err("Rispondi a tutte le domande.");
       const out=healthOutcome(); S.health={st:out, date:today()};
       if(out!=="ok"){ save(); markDirty(); const m=o.mode; closeOB(); if(m==="new"||m==="plan"){ S.mode="plan"; save(); } setView("train"); return; }
       if(o.mode==="health"){ save(); markDirty(); closeOB(); if(S.mode==="plan"&&!S.plan) startOnboarding("plan"); else { toast("Risposte aggiornate"); render(); } return; } }
@@ -1787,7 +1794,7 @@ function bindOB(st){
 }
 function obRestore(){
   const el=$("#ob");
-  el.innerHTML=`<div class="obin"><div class="stp">ripristino</div><h2>Recupera i tuoi dati</h2><p class="lead">Inserisci il repository privato e il token che usavi per il salvataggio automatico.</p>
+  el.innerHTML=`<div class="obin"><div class="stp">ripristino</div><h2>Recupera i tuoi dati</h2>
    <label class="l">Repository (utente/nome)</label><input class="f" id="rRepo" placeholder="utente/fitlab-dati" value="${esc(SY.repo)}" autocapitalize="off" autocorrect="off" spellcheck="false">
    <label class="l">Token di accesso</label><input class="f" id="rTok" type="password" placeholder="github_pat_…" value="${esc(SY.token)}" autocapitalize="off" autocorrect="off" spellcheck="false">
    <div class="err" id="rErr"></div><div class="foot"><button class="btn" id="rGo">Ripristina</button><button class="lnk back" id="rBack">‹ Indietro</button></div></div>`;
